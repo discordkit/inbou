@@ -2021,3 +2021,75 @@
       why: "はしる is to run. You climb a mountain: のぼる."
   difficulty: 2
   note: "This asks the verb for climbing a mountain: のぼる."
+
+- id: n5-g3-0144
+  type: context
+  status: draft
+  sentence: "あさごはんに （　）を ふたつ たべました。"
+  en: "I ate two pieces of bread for breakfast."
+  answer: パン
+  wrong: [かさ, とけい, ほん]
+  difficulty: 1
+  note: "This asks what you can eat for breakfast: パン, bread."
+
+- id: n5-g3-0145
+  type: context
+  status: draft
+  sentence: "まいにち （　）に のって、がっこうへ いきます。"
+  en: "Every day I take the bus to school."
+  answer: バス
+  wrong: [テレビ, へや, しんぶん]
+  difficulty: 1
+  note: "This asks what you ride to school: a バス, a bus."
+
+- id: n5-g3-0146
+  type: context
+  status: draft
+  sentence: "（　）に かんじを かいて、れんしゅうします。"
+  en: "I practise kanji by writing them in a notebook."
+  answer: ノート
+  wrong: [みず, かぜ, こえ]
+  difficulty: 1
+  note: "This asks what you write kanji in: a ノート, a notebook."
+
+- id: n5-g3-0147
+  type: context
+  status: draft
+  sentence: "すみません、（　）を かして ください。ここに なまえを かきます。"
+  en: "Excuse me, could you lend me a pen? I'll write my name here."
+  answer: ペン
+  wrong: [かさ, とけい, かぎ]
+  difficulty: 1
+  note: "This asks what you borrow to write your name: a ペン, a pen."
+
+- id: n5-g3-0148
+  type: context
+  status: draft
+  sentence: "ちちは くるまの なかで いつも （　）を ききます。"
+  en: "My father always listens to the radio in the car."
+  answer: ラジオ
+  wrong:
+    - option: しんぶん
+      why: "You read a newspaper. ききます means to listen."
+    - option: かさ
+      why: "A かさ is an umbrella. There is nothing to listen to."
+    - option: かみ
+      why: "A かみ is a sheet of paper. There is nothing to listen to."
+  difficulty: 2
+  note: "This asks what you listen to in a car: the ラジオ, the radio."
+
+- id: n5-g3-0149
+  type: context
+  status: draft
+  sentence: "てがみを （　）に いれました。あしたの あさ、ゆうびんきょくの ひとが もって いきます。"
+  en: "I put the letter in the postbox. Tomorrow morning someone from the post office will take it."
+  answer: ポスト
+  wrong:
+    - option: かびん
+      why: "A かびん is a vase, for flowers. The post office does not collect letters from it."
+    - option: かばん
+      why: "The post office does not collect letters from your bag."
+    - option: れいぞうこ
+      why: "A れいぞうこ is a fridge, for food. The post office does not collect letters from it."
+  difficulty: 2
+  note: "This asks where to put a letter so the post office takes it: a ポスト, a postbox."
