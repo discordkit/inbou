@@ -2374,3 +2374,20 @@
   wrong: [のみぶつ, いんもの, のみむの]
   difficulty: 1
   note: "This asks the reading of 飲み物, a drink: のみもの."
+
+- id: n5-g1-0158
+  type: kanji
+  status: draft
+  word: 小さな
+  sentence: "この __小さな__ はこに なにが はいって いますか。"
+  en: "What is in this small box?"
+  answer: ちいさな
+  wrong:
+    - option: しょうさな
+      why: "小 is しょう in words such as しょうがっこう. Before さな, it is ちい."
+    - option: ちさな
+      why: "ちさな has lost an い: 小さな is ちいさな, like ちいさい."
+    - option: こさな
+      why: "小 is こ in a few longer words. 小さな is ちいさな."
+  difficulty: 2
+  note: "This asks the reading of 小さな, small, which comes before a noun: ちいさな."

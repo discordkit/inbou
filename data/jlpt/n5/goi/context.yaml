@@ -2519,3 +2519,223 @@
   wrong: [でんき, かばん, え]
   difficulty: 1
   note: "This asks what you walk along inside a building: a ろうか, a corridor."
+
+- id: n5-g3-0183
+  type: context
+  status: draft
+  sentence: "かわの なかで さかなが （　） います。"
+  en: "Fish are swimming in the river."
+  answer: およいで
+  wrong: [はしって, あるいて, うたって]
+  difficulty: 1
+  note: "This asks what fish do in the water: およぐ, swim."
+
+- id: n5-g3-0184
+  type: context
+  status: draft
+  sentence: "あさ、まどの そとで とりが きれいな こえで （　） います。"
+  en: "In the morning, birds are singing prettily outside the window."
+  answer: ないて
+  wrong: [はしって, ねて, たべて]
+  difficulty: 1
+  note: "This asks what a bird does with its voice: なく, sing or call."
+
+- id: n5-g3-0185
+  type: context
+  status: draft
+  sentence: "やすみの ひに、ともだちと ボールで （　）。"
+  en: "On my day off, I played ball with my friends."
+  answer: あそびました
+  wrong: [ねました, はたらきました, およぎました]
+  difficulty: 1
+  note: "This asks what you do with a ball and friends on a day off: あそぶ, play."
+
+- id: n5-g3-0186
+  type: context
+  status: draft
+  sentence: "あめが ふって いますね。まどを （　）。"
+  en: "It's raining. Let's close the window."
+  answer: しめましょう
+  wrong: [あけましょう, つけましょう, けしましょう]
+  difficulty: 1
+  note: "This asks what you do with a window when it rains: しめる, close."
+
+- id: n5-g3-0187
+  type: context
+  status: draft
+  sentence: "A「その かさは どんな いろですか。」\nB「（　）です。」"
+  en: "A: What colour is that umbrella? B: It's yellow."
+  answer: きいろい
+  wrong: [やすい, ひくい, あたらしい]
+  difficulty: 1
+  note: "This asks a colour, because A asks どんな いろ: きいろい, yellow."
+
+- id: n5-g3-0188
+  type: context
+  status: draft
+  sentence: "まいにちでは ありませんが、（　） りょうりを します。"
+  en: "Not every day, but I sometimes cook."
+  answer: ときどき
+  wrong: [いつも, まいばん, まいあさ]
+  difficulty: 1
+  note: "This asks for something you do, but not every day: ときどき, sometimes."
+
+- id: n5-g3-0189
+  type: context
+  status: draft
+  sentence: "あめの ひは、かさを （　） あるきます。"
+  en: "On rainy days, I walk with my umbrella up."
+  answer: さして
+  wrong:
+    - option: きて
+      why: "きる is for clothes such as a shirt, not an umbrella."
+    - option: はいて
+      why: "はく is for shoes, socks or trousers, not an umbrella."
+    - option: しめて
+      why: "しめる is to close a door or a window. On a rainy day you hold an umbrella up: さす."
+  difficulty: 2
+  note: "This asks the verb for holding up an umbrella: かさを さす."
+
+- id: n5-g3-0190
+  type: context
+  status: draft
+  sentence: "たって いないで、この いすに （　） ください。"
+  en: "Don't stay standing; please sit on this chair."
+  answer: すわって
+  wrong:
+    - option: たって
+      why: "たつ is to stand, and the sentence says たって いないで: don't stay standing."
+    - option: のって
+      why: "のる on a chair would mean standing on it. You sit on a chair: すわる."
+    - option: はいって
+      why: "はいる is to go into a room or a box, not a chair."
+  difficulty: 2
+  note: "This asks what you do on a chair in place of standing: すわる, sit."
+
+- id: n5-g3-0191
+  type: context
+  status: draft
+  sentence: "この かみを かべに （　） ください。みんなが よみますから。"
+  en: "Please put this paper up on the wall, so that everyone reads it."
+  answer: はって
+  wrong:
+    - option: おくって
+      why: "おくる is to send something to a person or a place far away. A paper isn't sent to a wall."
+    - option: あらって
+      why: "あらう is to wash. Washing does not put a paper on a wall."
+    - option: よんで
+      why: "よむ is to read. Everyone reads the paper after it is on the wall."
+  difficulty: 2
+  note: "This asks what you do to put a paper on a wall: はる, stick."
+
+- id: n5-g3-0192
+  type: context
+  status: draft
+  sentence: "あの みせは ゆうめいですから、あさから ひとが （　） まって います。"
+  en: "That shop is famous, so people have been lining up and waiting since the morning."
+  answer: ならんで
+  wrong:
+    - option: はしって
+      why: "はしる is to run. People who are waiting stay where they are."
+    - option: あるいて
+      why: "あるく is to walk. People who are waiting don't walk away."
+    - option: かえって
+      why: "かえる is to go home. Then nobody would be waiting at the shop."
+  difficulty: 2
+  note: "This asks what people do while they wait at a famous shop: ならぶ, line up."
+
+- id: n5-g3-0193
+  type: context
+  status: draft
+  sentence: "きょうは いそがしいですから、あにに いぬの さんぽを （　）。"
+  en: "I'm busy today, so I asked my older brother to walk the dog."
+  answer: たのみました
+  wrong:
+    - option: おしえました
+      why: "おしえる is to teach. When you are busy, you ask someone else to do the job."
+    - option: かしました
+      why: "かす is to lend a thing. A walk is not a thing you lend."
+    - option: あげました
+      why: "あげる is to give a thing, such as a present. You can't give a walk."
+  difficulty: 2
+  note: "This asks what you do when you want someone else to do a job for you: たのむ, ask."
+
+- id: n5-g3-0194
+  type: context
+  status: draft
+  sentence: "まいあさ、にわの はなに みずを （　）。"
+  en: "Every morning I water the flowers in the garden."
+  answer: やります
+  wrong:
+    - option: のみます
+      why: "のむ is to drink, for yourself. You give water to flowers: みずを やる."
+    - option: かします
+      why: "かす is to lend, to a person, who gives the thing back. Flowers don't borrow water."
+    - option: あらいます
+      why: "あらう takes what you wash: はなを あらう. It does not take に."
+  difficulty: 2
+  note: "This asks the verb for giving water to plants or food to animals: やる."
+
+- id: n5-g3-0195
+  type: context
+  status: draft
+  sentence: "まいにち すこし れんしゅうしましたから、（　） じょうずに なりました。"
+  en: "I practised a little every day, so I gradually got better."
+  answer: だんだん
+  wrong:
+    - option: すぐ
+      why: "すぐ is at once. A little practice every day makes you better slowly, not at once."
+    - option: いっしょに
+      why: "いっしょに is together with someone, and no one else is in the sentence."
+    - option: いつも
+      why: "いつも is always, for things you do again and again, not for a change."
+  difficulty: 2
+  note: "This asks how a little practice every day changes you: だんだん, gradually."
+
+- id: n5-g3-0196
+  type: context
+  status: draft
+  sentence: "じゅぎょうの まえに、いすを よこに （　） ください。"
+  en: "Before the class, please set the chairs out side by side."
+  answer: ならべて
+  wrong:
+    - option: ならんで
+      why: "ならぶ is to stand in a row yourself: ひとが ならぶ. You set chairs out: いすを ならべる."
+    - option: すわって
+      why: "すわる is to sit, and you sit on a chair: いすに すわる, not いすを."
+    - option: あらって
+      why: "あらう is to wash. Washing does not put chairs side by side."
+  difficulty: 3
+  note: "This asks the verb for setting things out in a row: ならべる. ならぶ is for people, or things that stand in a row themselves."
+
+- id: n5-g3-0197
+  type: context
+  status: draft
+  sentence: "へやの でんきが （　）、なにも みえません。"
+  en: "The light in the room went out, and I can't see anything."
+  answer: きえて
+  wrong:
+    - option: ついて
+      why: "つく is to come on. With the light on, you could see."
+    - option: けして
+      why: "けす is to turn something off: でんきを けす. With が, the light goes out by itself: きえる."
+    - option: あいて
+      why: "あく is to open, for a door or a window, not a light."
+  difficulty: 3
+  note: "This asks what a light does when it goes out by itself: きえる. けす is what you do to it."
+
+- id: n5-g3-0198
+  type: context
+  status: draft
+  sentence: "さいふから おかねを だして、みせの ひとに （　）。"
+  en: "I took money out of my wallet and handed it to the shop assistant."
+  answer: わたしました
+  wrong:
+    - option: かりました
+      why: "かりる is to borrow from someone. The money came out of your own wallet, so you gave it."
+    - option: ならいました
+      why: "ならう is to learn from someone. You can't learn money."
+    - option: うりました
+      why: "うる is to sell. You sell things for money, not money itself."
+  difficulty: 3
+  note: "This asks what you do when you give money into someone's hand: わたす, hand over."
