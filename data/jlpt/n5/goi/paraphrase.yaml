@@ -1361,7 +1361,7 @@
 
 - id: n5-g4-0090
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "こうばんの まえに おまわりさんが たって います。"
   en: "A police officer is standing in front of the police box."
   answer: "こうばんの まえに けいかんが たって います。"
@@ -1374,7 +1374,7 @@
 
 - id: n5-g4-0091
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "この へんに ぎんこうは ありますか。"
   en: "Is there a bank around here?"
   answer: "この ちかくに ぎんこうは ありますか。"
@@ -1390,7 +1390,7 @@
 
 - id: n5-g4-0092
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "わたしの りょうしんは おおさかに すんで います。"
   en: "My parents live in Osaka."
   answer: "わたしの ちちと ははは おおさかに すんで います。"
@@ -1406,7 +1406,7 @@
 
 - id: n5-g4-0093
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "きのうの ばん、あめが ふりました。"
   en: "It rained last night."
   answer: "きのうの よる、あめが ふりました。"
@@ -1419,7 +1419,7 @@
 
 - id: n5-g4-0094
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "この みせでは くつを うって います。"
   en: "This shop sells shoes."
   answer: "この みせでは あしに はく ものを うって います。"
@@ -1435,7 +1435,7 @@
 
 - id: n5-g4-0095
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "あしたは はれでしょう。"
   en: "It will probably be sunny tomorrow."
   answer: "あしたは いい てんきでしょう。"
@@ -1448,7 +1448,7 @@
 
 - id: n5-g4-0096
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "きょうは くもりです。"
   en: "It's cloudy today."
   answer: "きょうは そらに くもが たくさん あります。"
@@ -1464,7 +1464,7 @@
 
 - id: n5-g4-0097
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "にちようびに へやを そうじしました。"
   en: "I cleaned my room on Sunday."
   answer: "にちようびに へやを きれいに しました。"
@@ -1480,7 +1480,7 @@
 
 - id: n5-g4-0098
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "びょういんの そばに こうえんが あります。"
   en: "There is a park near the hospital."
   answer: "びょういんの ちかくに こうえんが あります。"
@@ -1493,7 +1493,7 @@
 
 - id: n5-g4-0099
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "ぎんこうの よこに ゆうびんきょくが あります。"
   en: "The post office is beside the bank."
   answer: "ぎんこうの となりに ゆうびんきょくが あります。"
@@ -1509,7 +1509,7 @@
 
 - id: n5-g4-0100
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "きょうは しゅくだいが ありません。"
   en: "I have no homework today."
   answer: "きょうは いえで する べんきょうが ありません。"
@@ -1525,7 +1525,7 @@
 
 - id: n5-g4-0101
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "きのう ははの いもうとが あそびに きました。"
   en: "Yesterday my mother's younger sister came to visit."
   answer: "きのう おばさんが あそびに きました。"
@@ -1541,7 +1541,7 @@
 
 - id: n5-g4-0102
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "まいにち ちかてつで かいしゃへ いきます。"
   en: "I go to work by subway every day."
   answer: "まいにち みちの したを はしる でんしゃで かいしゃへ いきます。"
@@ -1557,7 +1557,7 @@
 
 - id: n5-g4-0103
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "わたしは かていで にほんごを はなします。"
   en: "I speak Japanese at home."
   answer: "わたしは いえで にほんごを はなします。"

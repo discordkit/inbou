@@ -2096,7 +2096,7 @@
 
 - id: n5-g3-0150
   type: context
-  status: draft
+  status: reviewed
   sentence: "あには かぞくで いちばん （　）が たかいです。"
   en: "My older brother is the tallest in my family."
   answer: せ
@@ -2106,7 +2106,7 @@
 
 - id: n5-g3-0151
   type: context
-  status: draft
+  status: reviewed
   sentence: "ばんごはんの あとで、だいどころで （　）を あらいました。"
   en: "After dinner, I washed the dishes in the kitchen."
   answer: おさら
@@ -2116,7 +2116,7 @@
 
 - id: n5-g3-0152
   type: context
-  status: draft
+  status: reviewed
   sentence: "この （　）は かんじで どう かきますか。"
   en: "How do you write this word in kanji?"
   answer: ことば
@@ -2126,7 +2126,7 @@
 
 - id: n5-g3-0153
   type: context
-  status: draft
+  status: reviewed
   sentence: "あねは らいげつ （　）して、あたらしい いえに ふたりで すみます。"
   en: "My older sister is getting married next month, and the two of them will live in a new house."
   answer: けっこん
@@ -2142,7 +2142,7 @@
 
 - id: n5-g3-0154
   type: context
-  status: draft
+  status: reviewed
   sentence: "みちの （　）に ゆうびんきょくが あります。この みちを わたって ください。"
   en: "The post office is across the road. Please cross this road."
   answer: むこう
@@ -2158,7 +2158,7 @@
 
 - id: n5-g3-0155
   type: context
-  status: draft
+  status: reviewed
   sentence: "あさは いつも （　）に さとうを いれて のみます。"
   en: "In the morning I always drink black tea with sugar in it."
   answer: こうちゃ
@@ -2168,7 +2168,7 @@
 
 - id: n5-g3-0156
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）は ちゃいろで、からいです。さかなに つけて たべます。"
   en: "Soy sauce is brown and salty. You dip fish in it."
   answer: しょうゆ
@@ -2184,7 +2184,7 @@
 
 - id: n5-g3-0157
   type: context
-  status: draft
+  status: reviewed
   sentence: "にほんでは はたちから （　）を のんでも いいです。"
   en: "In Japan you may drink alcohol from the age of twenty."
   answer: おさけ
@@ -2200,7 +2200,7 @@
 
 - id: n5-g3-0158
   type: context
-  status: draft
+  status: reviewed
   sentence: "がっこうでは まいにち 6じかん （　）が あります。"
   en: "At school there are six hours of lessons every day."
   answer: じゅぎょう
@@ -2210,7 +2210,7 @@
 
 - id: n5-g3-0159
   type: context
-  status: draft
+  status: reviewed
   sentence: "ふゆの ほっかいどうは よく （　）が ふります。"
   en: "It often snows in Hokkaido in winter."
   answer: ゆき
@@ -2226,17 +2226,23 @@
 
 - id: n5-g3-0160
   type: context
-  status: draft
+  status: reviewed
   sentence: "この がっこうには せんせいが 20にん、（　）が 400にん います。"
   en: "This school has 20 teachers and 400 pupils."
   answer: せいと
-  wrong: [へや, こうえん, びょういん]
-  difficulty: 1
+  wrong:
+    - option: へや
+      why: "へや is a room. A room is not a person, so you don't count it with にん."
+    - option: こうえん
+      why: "こうえん is a park. A park is not a person, so you don't count it with にん."
+    - option: びょういん
+      why: "びょういん is a hospital. It is not a person, so you don't count it with にん."
+  difficulty: 2
   note: "This asks who a school has hundreds of, counted with にん: せいと, pupils."
 
 - id: n5-g3-0161
   type: context
-  status: draft
+  status: reviewed
   sentence: "あの （　）を みぎに まがって ください。えきは すぐ そこです。"
   en: "Please turn right at that corner. The station is just there."
   answer: かど
@@ -2246,7 +2252,7 @@
 
 - id: n5-g3-0162
   type: context
-  status: draft
+  status: reviewed
   sentence: "そとは あめですから、（　）で あそばないで ください。"
   en: "It's raining, so please don't play in the garden."
   answer: にわ
@@ -2262,17 +2268,17 @@
 
 - id: n5-g3-0163
   type: context
-  status: draft
-  sentence: "A「でんわの （　）は なんですか。」\nB「090-1234-5678です。」"
+  status: reviewed
+  sentence: "A「でんわ（　）は なんですか。」\nB「090-1234-5678です。」"
   en: "A: What's your phone number? B: It's 090-1234-5678."
   answer: ばんごう
   wrong: [なまえ, しごと, てがみ]
   difficulty: 1
-  note: "This asks what B's answer is: a ばんごう, a number, as in でんわばんごう."
+  note: "This asks the second half of でんわばんごう, phone number. B's answer is a ばんごう, a number."
 
 - id: n5-g3-0164
   type: context
-  status: draft
+  status: reviewed
   sentence: "めの したに （　）が あります。その したに くちが あります。"
   en: "Under your eyes is your nose. Under that is your mouth."
   answer: はな
@@ -2288,7 +2294,7 @@
 
 - id: n5-g3-0165
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）を たくさん いれましたから、この りょうりは からいです。"
   en: "I put in a lot of salt, so this dish is salty."
   answer: しお
@@ -2304,7 +2310,7 @@
 
 - id: n5-g3-0166
   type: context
-  status: draft
+  status: reviewed
   sentence: "はるから なつまで、やまの きは （　）です。あきに なると、あかく なります。"
   en: "From spring to summer the trees on the mountain are green. In autumn they turn red."
   answer: みどり
@@ -2320,7 +2326,7 @@
 
 - id: n5-g3-0167
   type: context
-  status: draft
+  status: reviewed
   sentence: "にほんの しんぶんは、じを うえから したへ （　）に かきます。"
   en: "Japanese newspapers write their text from top to bottom, vertically."
   answer: たて
@@ -2331,12 +2337,12 @@
       why: "まえ is the front. It is not a direction you write in."
     - option: なか
       why: "なか is inside. It is not a direction you write in."
-  difficulty: 2
+  difficulty: 3
   note: "This asks the word for top to bottom: たて, vertical."
 
 - id: n5-g3-0168
   type: context
-  status: draft
+  status: reviewed
   sentence: "この （　）を おして ください。ドアが あきます。"
   en: "Please press this button. The door will open."
   answer: ボタン
@@ -2346,9 +2352,9 @@
 
 - id: n5-g3-0169
   type: context
-  status: draft
+  status: reviewed
   sentence: "うちの （　）は 「にゃあ」と なきます。"
-  en: "Our cat goes \"meow\"."
+  en: 'Our cat goes "meow".'
   answer: ねこ
   wrong: [いぬ, とり, さかな]
   difficulty: 1
@@ -2356,7 +2362,7 @@
 
 - id: n5-g3-0170
   type: context
-  status: draft
+  status: reviewed
   sentence: "ふうとうに いれないで、（　）に きってを はって だしました。"
   en: "I stuck a stamp straight on a postcard and sent it, without an envelope."
   answer: はがき
@@ -2372,7 +2378,7 @@
 
 - id: n5-g3-0171
   type: context
-  status: draft
+  status: reviewed
   sentence: "おかしの （　）を あけて、ひとつ たべました。"
   en: "I opened the box of sweets and ate one."
   answer: はこ
@@ -2382,7 +2388,7 @@
 
 - id: n5-g3-0172
   type: context
-  status: draft
+  status: reviewed
   sentence: "おちゃと いっしょに （　）を たべました。"
   en: "I ate some sweets with my tea."
   answer: おかし
@@ -2392,7 +2398,7 @@
 
 - id: n5-g3-0173
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）を 3こ つかって、ケーキを つくりました。"
   en: "I made a cake with three eggs."
   answer: たまご
@@ -2408,7 +2414,7 @@
 
 - id: n5-g3-0174
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）が たくさん ありますから、くるまで いきましょう。"
   en: "We have a lot of luggage, so let's go by car."
   answer: にもつ
@@ -2418,7 +2424,7 @@
 
 - id: n5-g3-0175
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）に おかねが 3000えん はいって います。"
   en: "There is 3,000 yen in my wallet."
   answer: さいふ
@@ -2428,7 +2434,7 @@
 
 - id: n5-g3-0176
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）を あけて、へやに かぜを いれました。"
   en: "I opened the window and let air into the room."
   answer: まど
@@ -2438,7 +2444,7 @@
 
 - id: n5-g3-0177
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）に ほんが たくさん ならんで います。"
   en: "Lots of books are lined up on the bookshelf."
   answer: ほんだな
@@ -2448,7 +2454,7 @@
 
 - id: n5-g3-0178
   type: context
-  status: draft
+  status: reviewed
   sentence: "そとは あついですから、（　）を かぶって でかけましょう。"
   en: "It's hot outside, so let's wear a hat when we go out."
   answer: ぼうし
@@ -2464,7 +2470,7 @@
 
 - id: n5-g3-0179
   type: context
-  status: draft
+  status: reviewed
   sentence: "ちいさい じが よく みえませんから、（　）を かけました。"
   en: "I couldn't see the small letters well, so I put on my glasses."
   answer: めがね
@@ -2480,7 +2486,7 @@
 
 - id: n5-g3-0180
   type: context
-  status: draft
+  status: reviewed
   sentence: "くつを はく まえに、（　）を はきます。"
   en: "I put on my socks before my shoes."
   answer: くつした
@@ -2496,7 +2502,7 @@
 
 - id: n5-g3-0181
   type: context
-  status: draft
+  status: reviewed
   sentence: "テストは （　）で かいて ください。ペンは だめです。"
   en: "Please write the test in pencil. Pens are not allowed."
   answer: えんぴつ
@@ -2506,7 +2512,7 @@
 
 - id: n5-g3-0182
   type: context
-  status: draft
+  status: reviewed
   sentence: "へやを でて、ながい （　）を あるいて、だいどころへ いきました。"
   en: "I left my room, walked down the long corridor and went to the kitchen."
   answer: ろうか
