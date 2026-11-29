@@ -250,9 +250,6 @@ interface Spoils {
   options: string[];
 }
 
-/** Each item's spoils, worked out once: a test compares them many times, inside the Worker's CPU budget. */
-const SPOILS = new WeakMap<VocabItem, Spoils>();
-
 const worked = (item: VocabItem): Spoils => {
   const options = [item.answer, ...item.wrong.map(optionText)];
   const shown = [
@@ -274,29 +271,41 @@ const worked = (item: VocabItem): Spoils => {
       : { written: [], words: [item.answer], shown, options };
 };
 
-const spoilsOf = (item: VocabItem): Spoils => {
-  const known = SPOILS.get(item);
-  if (known !== undefined) return known;
-  const spoils = worked(item);
-  SPOILS.set(item, spoils);
-  return spoils;
-};
-
 const spoils = (asks: Spoils, shows: Spoils): boolean =>
   asks.written.some((form) => shows.shown.includes(form)) ||
   asks.words.some((word) => shows.options.includes(word));
 
+/** Which vocabulary items give each other's answer away, by id, both ways round. Built by `exam:build` with {@link conflictsOf}. */
+export type Conflicts = Readonly<Partial<Record<string, readonly string[]>>>;
+
 /**
- * Would two cards in one test give each other's answer away?
+ * Which pairs of cards would give each other's answer away in one test?
  *
  * A 漢字読み card reveals 雨 as あめ, so a 表記 card asking あめ minutes later is answered. A counter card explains まい as its wrong option, so a card asking for the counter for paper is too. Either way round counts: within a deck the order is shuffled, and a student sees every reveal before the next card.
+ *
+ * Every pair of the vocabulary, so `exam:build` works it out once and writes it into `corpus.json`. Done in the draw, it took most of a cold draw's CPU (64–76% at 582 items), against the free plan's 10 ms.
  */
-const giveAway = (a: Item, b: Item): boolean => {
-  if (!isVocab(a) || !isVocab(b)) return false;
-  const x = spoilsOf(a);
-  const y = spoilsOf(b);
-  return spoils(x, y) || spoils(y, x);
+export const conflictsOf = (
+  items: readonly Item[]
+): Record<string, string[]> => {
+  const vocab = items
+    .filter(isVocab)
+    .map((item) => ({ id: item.id, spoils: worked(item) }));
+  const conflicts: Record<string, string[]> = {};
+  vocab.forEach((a, i) => {
+    for (const b of vocab.slice(i + 1)) {
+      if (spoils(a.spoils, b.spoils) || spoils(b.spoils, a.spoils)) {
+        (conflicts[a.id] ??= []).push(b.id);
+        (conflicts[b.id] ??= []).push(a.id);
+      }
+    }
+  });
+  return conflicts;
 };
+
+/** Would two cards in one test give each other's answer away? A lookup in the built table: see {@link conflictsOf}. */
+const giveAway = (conflicts: Conflicts, a: Item, b: Item): boolean =>
+  conflicts[a.id]?.includes(b.id) ?? false;
 
 /** A deck whose cards are drawn one by one, by difficulty. */
 type DeckType = MixPlan[`type`] | `short` | `info`;
@@ -349,11 +358,13 @@ export const drawDeck = (
   items: readonly Item[],
   plan: { type: DeckType; mix: Mix },
   random: Random,
-  asked: readonly Item[] = []
+  asked: readonly Item[] = [],
+  /** Only vocabulary has any; {@link drawTest} always passes the corpus's. */
+  conflicts: Conflicts = {}
 ): Array<{ item: Item; index: number }> => {
   // Filtered once against what the test holds, then again only against each new pick, so a draw stays cheap.
   let cards = cardsOf(items, plan.type).filter(
-    (card) => !asked.some((other) => giveAway(card.item, other))
+    (card) => !asked.some((other) => giveAway(conflicts, card.item, other))
   );
   const wanted = LEVELS.flatMap((level) =>
     Array.from({ length: plan.mix[level] }, () => level)
@@ -384,7 +395,8 @@ export const drawDeck = (
     usedItems.add(card.item.id);
     for (const point of card.points) usedPoints.add(point);
     cards = cards.filter(
-      (other) => other.item === card.item || !giveAway(other.item, card.item)
+      (other) =>
+        other.item === card.item || !giveAway(conflicts, other.item, card.item)
     );
   }
 
@@ -884,6 +896,8 @@ export const reviewOf = (
 export const drawTest = (
   test: TestId,
   items: readonly Item[],
+  /** Required: without it, nothing would keep a give-away pair out of a test. */
+  conflicts: Conflicts,
   links: Readonly<Record<string, ReviewLink>>,
   random: Random,
   /** Each hosted 問題6 picture's URL, by item id. */
@@ -950,7 +964,13 @@ export const drawTest = (
       }
       continue;
     }
-    for (const { item, index } of drawDeck(items, plan, random, asked)) {
+    for (const { item, index } of drawDeck(
+      items,
+      plan,
+      random,
+      asked,
+      conflicts
+    )) {
       const number = questions.length + 1;
       if (item.type === `form`) {
         questions.push(formQuestion(item, index, number, random));

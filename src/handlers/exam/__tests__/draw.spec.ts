@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { BLUEPRINTS, type MixPlan } from "../blueprint.js";
 import {
   composeQuestion,
+  conflictsOf,
   drawDeck,
   drawTest,
   formQuestion,
@@ -12,6 +13,7 @@ import {
   reviewOf,
   timeoutFor,
   vocabQuestion,
+  type Conflicts,
   type Random
 } from "../draw.js";
 import {
@@ -259,6 +261,7 @@ describe(`drawing a test`, () => {
       `bunpou`,
       deck({ 1: 5, 2: 5, 3: 5 }),
       {},
+      {},
       seeded(9)
     );
     expect(questions.map((q) => q.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -270,6 +273,7 @@ describe(`drawing a test`, () => {
     const questions = drawTest(
       `bunpou`,
       deck({ 1: 5, 2: 5, 3: 5 }),
+      {},
       {},
       seeded(10)
     );
@@ -287,7 +291,7 @@ describe(`drawing a test`, () => {
           { label: point, url: `https://www.tofugu.com/${point}/` }
         ])
     );
-    const questions = drawTest(`bunpou`, items, links, seeded(9));
+    const questions = drawTest(`bunpou`, items, {}, links, seeded(9));
     expect(questions.length).toBeGreaterThan(0);
     for (const q of questions) {
       expect(q.review).toEqual(q.points.map((point) => links[point]));
@@ -522,7 +526,7 @@ describe(`a full grammar test`, () => {
       })),
       passage
     ];
-    const questions = drawTest(`bunpou`, items, {}, seeded(21));
+    const questions = drawTest(`bunpou`, items, {}, {}, seeded(21));
     expect(questions.map((q) => q.number)).toEqual(
       Array.from({ length: 17 }, (_, i) => i + 1)
     );
@@ -544,6 +548,7 @@ describe(`a full grammar test`, () => {
       const questions = drawTest(
         `bunpou`,
         [...deck({ 1: 5, 2: 5, 3: 5 }), ...passages],
+        {},
         {},
         random
       ).filter((q) => q.mondai === 3);
@@ -612,7 +617,7 @@ describe(`a reading test`, () => {
 
   it(`draws 2 + 2 + 1, numbered 1 to 5, in the paper's order`, () => {
     // WHY: the real paper's reading is two short texts, one longer text with two questions, and one page to search. A student practises that shape.
-    const test = drawTest(`dokkai`, corpus, {}, seeded(3));
+    const test = drawTest(`dokkai`, corpus, {}, {}, seeded(3));
     expect(test.map((q) => q.mondai)).toEqual([4, 4, 5, 5, 6]);
     expect(test.map((q) => q.number)).toEqual([1, 2, 3, 4, 5]);
     // Two short cards, then the long text's two questions on one card, then the page.
@@ -626,7 +631,7 @@ describe(`a reading test`, () => {
     const hardIn = new Set<number>();
     for (let seed = 1; seed <= 40; seed += 1) {
       // Spread out: small seeds give this generator nearly the same first draw.
-      const test = drawTest(`dokkai`, corpus, {}, seeded(seed * 1_000_003));
+      const test = drawTest(`dokkai`, corpus, {}, {}, seeded(seed * 1_000_003));
       expect(test.map((q) => q.difficulty).toSorted((a, b) => a - b)).toEqual([
         1, 1, 2, 2, 3
       ]);
@@ -639,7 +644,7 @@ describe(`a reading test`, () => {
   it(`asks a 問題5 text's two questions in the order the text answers them`, () => {
     // WHY: the paper asks about a long text in reading order. Asked out of order, the second question would send the student back up the text.
     for (let seed = 1; seed <= 20; seed += 1) {
-      const pair = drawTest(`dokkai`, corpus, {}, seeded(seed)).filter(
+      const pair = drawTest(`dokkai`, corpus, {}, {}, seeded(seed)).filter(
         (q) => q.mondai === 5
       );
       expect(pair).toHaveLength(2);
@@ -708,6 +713,7 @@ describe(`a reading test`, () => {
         `dokkai`,
         corpus,
         {},
+        {},
         seeded(seed * 1_000_003),
         hosted
       ).find((q) => q.mondai === 6);
@@ -715,7 +721,7 @@ describe(`a reading test`, () => {
         `https://assets.example/${page?.itemId ?? ``}.webp`
       );
     }
-    const unhosted = drawTest(`dokkai`, corpus, {}, seeded(3)).find(
+    const unhosted = drawTest(`dokkai`, corpus, {}, {}, seeded(3)).find(
       (q) => q.mondai === 6
     );
     expect(unhosted?.image).toBeUndefined();
@@ -828,10 +834,12 @@ describe(`a vocabulary test`, () => {
     ...Array.from({ length: 9 }, (_, i) => context(i + 1, levels[i % 3])),
     ...Array.from({ length: 6 }, (_, i) => paraphrase(i + 1, levels[i % 3]))
   ];
+  /** As `exam:build` writes it into corpus.json. */
+  const conflicts = conflictsOf(corpus);
 
   it(`draws 7 + 5 + 6 + 3, numbered 1 to 21, in the paper's order`, () => {
     // WHY: /goi is the real Section 1, with its own もんだい1–4, so students meet the paper's shape and count.
-    const test = drawTest(`goi`, corpus, {}, seeded(1));
+    const test = drawTest(`goi`, corpus, conflicts, {}, seeded(1));
     expect(test.map((q) => q.number)).toEqual(
       Array.from({ length: 21 }, (_, i) => i + 1)
     );
@@ -846,7 +854,13 @@ describe(`a vocabulary test`, () => {
   it(`never asks 表記 for a word 漢字読み showed in the same test`, () => {
     // WHY: 漢字読み's reveal shows 雨 as あめ, so a 表記 card asking あめ minutes later has had its answer given away. Every word here is in both decks, so only the rule keeps them apart.
     for (let seed = 1; seed <= 40; seed += 1) {
-      const test = drawTest(`goi`, corpus, {}, seeded(seed * 1_000_003));
+      const test = drawTest(
+        `goi`,
+        corpus,
+        conflicts,
+        {},
+        seeded(seed * 1_000_003)
+      );
       const read = new Set(
         test.filter((q) => q.type === `kanji`).map((q) => q.prompt)
       );
@@ -919,14 +933,58 @@ describe(`a vocabulary test`, () => {
       summer,
       winter
     ];
+    const table = conflictsOf(pool);
     for (let seed = 1; seed <= 60; seed += 1) {
       const ids = new Set(
-        drawTest(`goi`, pool, {}, seeded(seed * 1_000_003)).map((q) => q.itemId)
+        drawTest(`goi`, pool, table, {}, seeded(seed * 1_000_003)).map(
+          (q) => q.itemId
+        )
       );
       expect(ids.has(counters[0].id) && ids.has(counters[1].id)).toBe(false);
       expect(ids.has(ear.id) && ids.has(eye.id)).toBe(false);
       expect(ids.has(summer.id) && ids.has(winter.id)).toBe(false);
     }
+  });
+
+  it(`lets the build's table alone decide which cards conflict`, () => {
+    // WHY: comparing every pair of cards took most of a cold draw's CPU (64–76% at 582 items), against the free plan's 10 ms. So `exam:build` works the conflicts out once, and the draw only looks them up. A draw that ignored the table would let give-away pairs into a test; one that worked the rule out again would pay that cost on every /goi start.
+    const [first, second] = corpus.filter((entry) => entry.type === `context`);
+    if (first === undefined || second === undefined) {
+      throw new Error(`the corpus has no 文脈規定 pair`);
+    }
+    // Numbered answers, so by the rule these two give nothing away.
+    const listed: Conflicts = {
+      [first.id]: [second.id],
+      [second.id]: [first.id]
+    };
+    const wordOf = (id: string): string | undefined => {
+      const entry = corpus.find((each) => each.id === id);
+      return entry?.type === `kanji` || entry?.type === `spelling`
+        ? entry.word
+        : undefined;
+    };
+    let sameWord = 0;
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const test = drawTest(
+        `goi`,
+        corpus,
+        listed,
+        {},
+        seeded(seed * 1_000_003)
+      );
+      const ids = new Set(test.map((q) => q.itemId));
+      expect(ids.has(first.id) && ids.has(second.id)).toBe(false);
+      // Not listed, so 漢字読み and 表記 may ask one word, though the rule would keep them apart.
+      const read = new Set(
+        test.filter((q) => q.type === `kanji`).map((q) => wordOf(q.itemId))
+      );
+      if (
+        test.some((q) => q.type === `spelling` && read.has(wordOf(q.itemId)))
+      ) {
+        sameWord += 1;
+      }
+    }
+    expect(sameWord).toBeGreaterThan(0);
   });
 
   it(`keeps each why beside its option, and holds none when nothing is explained`, () => {

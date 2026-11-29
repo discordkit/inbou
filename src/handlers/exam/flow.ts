@@ -2,7 +2,7 @@ import type { Interaction } from "@discordkit/client/interactions/types/Interact
 import { diagnostics } from "../diagnostics.js";
 import type { DiscordEffects, FollowUpEffects, V2Effects } from "../discord.js";
 import type { TestId } from "./blueprint.js";
-import { drawTest, type Random } from "./draw.js";
+import { drawTest, type Conflicts, type Random } from "./draw.js";
 import type { Item, ReviewLink } from "./items.js";
 import {
   answersOf,
@@ -60,6 +60,8 @@ export interface ExamDeps {
   session: ExamPort;
   /** Reviewed items only. Drafts never reach a channel. */
   items: readonly Item[];
+  /** Which of those items give each other's answer away, as `exam:build` worked it out. */
+  conflicts: Conflicts;
   /** Where to read about each grammar point, by point id. */
   review: Readonly<Record<string, ReviewLink>>;
   /** Each hosted 問題6 picture's URL, by item id. Empty when no host is set. */
@@ -151,6 +153,7 @@ export const startTest = async (
   const questions = drawTest(
     test,
     deps.items,
+    deps.conflicts,
     deps.review,
     deps.random,
     deps.pictures
