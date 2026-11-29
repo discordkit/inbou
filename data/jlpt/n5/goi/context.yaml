@@ -2024,7 +2024,7 @@
 
 - id: n5-g3-0144
   type: context
-  status: draft
+  status: reviewed
   sentence: "あさごはんに （　）を ふたつ たべました。"
   en: "I ate two pieces of bread for breakfast."
   answer: パン
@@ -2034,7 +2034,7 @@
 
 - id: n5-g3-0145
   type: context
-  status: draft
+  status: reviewed
   sentence: "まいにち （　）に のって、がっこうへ いきます。"
   en: "Every day I take the bus to school."
   answer: バス
@@ -2044,7 +2044,7 @@
 
 - id: n5-g3-0146
   type: context
-  status: draft
+  status: reviewed
   sentence: "（　）に かんじを かいて、れんしゅうします。"
   en: "I practise kanji by writing them in a notebook."
   answer: ノート
@@ -2054,7 +2054,7 @@
 
 - id: n5-g3-0147
   type: context
-  status: draft
+  status: reviewed
   sentence: "すみません、（　）を かして ください。ここに なまえを かきます。"
   en: "Excuse me, could you lend me a pen? I'll write my name here."
   answer: ペン
@@ -2064,7 +2064,7 @@
 
 - id: n5-g3-0148
   type: context
-  status: draft
+  status: reviewed
   sentence: "ちちは くるまの なかで いつも （　）を ききます。"
   en: "My father always listens to the radio in the car."
   answer: ラジオ
@@ -2080,7 +2080,7 @@
 
 - id: n5-g3-0149
   type: context
-  status: draft
+  status: reviewed
   sentence: "てがみを （　）に いれました。あしたの あさ、ゆうびんきょくの ひとが もって いきます。"
   en: "I put the letter in the postbox. Tomorrow morning someone from the post office will take it."
   answer: ポスト

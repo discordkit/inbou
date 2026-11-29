@@ -2056,7 +2056,7 @@
 
 - id: n5-g1-0137
   type: kanji
-  status: draft
+  status: reviewed
   word: お姉さん
   sentence: "__お姉さん__は どこに すんで いますか。"
   en: "Where does your older sister live?"
@@ -2067,7 +2067,7 @@
 
 - id: n5-g1-0138
   type: kanji
-  status: draft
+  status: reviewed
   word: 一つ
   sentence: "りんごを __一つ__ ください。"
   en: "One apple, please."
@@ -2078,7 +2078,7 @@
 
 - id: n5-g1-0139
   type: kanji
-  status: draft
+  status: reviewed
   word: 三つ
   sentence: "たまごを __三つ__ かって きて ください。"
   en: "Please buy three eggs."
@@ -2095,7 +2095,7 @@
 
 - id: n5-g1-0140
   type: kanji
-  status: draft
+  status: reviewed
   word: 四つ
   sentence: "つくえの うえに はこが __四つ__ あります。"
   en: "There are four boxes on the desk."
@@ -2112,7 +2112,7 @@
 
 - id: n5-g1-0141
   type: kanji
-  status: draft
+  status: reviewed
   word: 六つ
   sentence: "こどもは おかしを __六つ__ たべました。"
   en: "The child ate six sweets."
@@ -2129,7 +2129,7 @@
 
 - id: n5-g1-0142
   type: kanji
-  status: draft
+  status: reviewed
   word: 十日
   sentence: "__十日__に ともだちが あそびに きます。"
   en: "A friend is coming over on the 10th."
@@ -2146,7 +2146,7 @@
 
 - id: n5-g1-0143
   type: kanji
-  status: draft
+  status: reviewed
   word: 外国人
   sentence: "わたしの クラスには __外国人__が ごにん います。"
   en: "There are five foreigners in my class."
@@ -2163,7 +2163,7 @@
 
 - id: n5-g1-0144
   type: kanji
-  status: draft
+  status: reviewed
   word: 黒
   sentence: "わたしは __黒__が いちばん すきです。"
   en: "I like black best."
@@ -2174,7 +2174,7 @@
 
 - id: n5-g1-0145
   type: kanji
-  status: draft
+  status: reviewed
   word: 白
   sentence: "あの いぬは __白__です。"
   en: "That dog is white."
@@ -2185,7 +2185,7 @@
 
 - id: n5-g1-0146
   type: kanji
-  status: draft
+  status: reviewed
   word: 今月
   sentence: "__今月__は しごとが いそがしいです。"
   en: "I'm busy with work this month."
@@ -2202,7 +2202,7 @@
 
 - id: n5-g1-0147
   type: kanji
-  status: draft
+  status: reviewed
   word: 来月
   sentence: "__来月__ くにへ かえります。"
   en: "I'm going home to my country next month."
@@ -2219,7 +2219,7 @@
 
 - id: n5-g1-0148
   type: kanji
-  status: draft
+  status: reviewed
   word: 死ぬ
   sentence: "かって いた さかなが __死にました__。"
   en: "The fish I kept died."
@@ -2236,7 +2236,7 @@
 
 - id: n5-g1-0149
   type: kanji
-  status: draft
+  status: reviewed
   word: 出す
   sentence: "ゆうびんきょくで てがみを __出しました__。"
   en: "I sent a letter at the post office."
@@ -2253,7 +2253,7 @@
 
 - id: n5-g1-0150
   type: kanji
-  status: draft
+  status: reviewed
   word: 始め
   sentence: "えいがの __始め__は つまらなかったです。"
   en: "The beginning of the film was boring."
@@ -2270,7 +2270,7 @@
 
 - id: n5-g1-0151
   type: kanji
-  status: draft
+  status: reviewed
   word: 上げる
   sentence: "わかった ひとは てを __上げて__ ください。"
   en: "If you understand, please raise your hand."
@@ -2287,7 +2287,7 @@
 
 - id: n5-g1-0152
   type: kanji
-  status: draft
+  status: reviewed
   word: 下りる
   sentence: "かいだんを __下りて__、みぎへ まがって ください。"
   en: "Go down the stairs and turn right."
@@ -2304,7 +2304,7 @@
 
 - id: n5-g1-0153
   type: kanji
-  status: draft
+  status: reviewed
   word: 下
   sentence: "つくえの __下__に かばんが あります。"
   en: "There is a bag under the desk."
@@ -2315,7 +2315,7 @@
 
 - id: n5-g1-0154
   type: kanji
-  status: draft
+  status: reviewed
   word: 半分
   sentence: "おべんとうを __半分__ たべました。"
   en: "I ate half of my packed lunch."
@@ -2332,7 +2332,7 @@
 
 - id: n5-g1-0155
   type: kanji
-  status: draft
+  status: reviewed
   word: 百
   sentence: "この ノートは __三百__えんです。"
   en: "This notebook is 300 yen."
@@ -2349,7 +2349,7 @@
 
 - id: n5-g1-0156
   type: kanji
-  status: draft
+  status: reviewed
   word: 万
   sentence: "この とけいは __一万__えんでした。"
   en: "This watch was 10,000 yen."
@@ -2366,7 +2366,7 @@
 
 - id: n5-g1-0157
   type: kanji
-  status: draft
+  status: reviewed
   word: 飲み物
   sentence: "つめたい __飲み物__を ください。"
   en: "A cold drink, please."

@@ -13942,6 +13942,98 @@
       "sentence": "あさ はやく おきて、ふじさんに （　）。"
     },
     {
+      "id": "n5-g3-0144",
+      "status": "reviewed",
+      "en": "I ate two pieces of bread for breakfast.",
+      "answer": "パン",
+      "wrong": ["かさ", "とけい", "ほん"],
+      "difficulty": 1,
+      "note": "This asks what you can eat for breakfast: パン, bread.",
+      "type": "context",
+      "sentence": "あさごはんに （　）を ふたつ たべました。"
+    },
+    {
+      "id": "n5-g3-0145",
+      "status": "reviewed",
+      "en": "Every day I take the bus to school.",
+      "answer": "バス",
+      "wrong": ["テレビ", "へや", "しんぶん"],
+      "difficulty": 1,
+      "note": "This asks what you ride to school: a バス, a bus.",
+      "type": "context",
+      "sentence": "まいにち （　）に のって、がっこうへ いきます。"
+    },
+    {
+      "id": "n5-g3-0146",
+      "status": "reviewed",
+      "en": "I practise kanji by writing them in a notebook.",
+      "answer": "ノート",
+      "wrong": ["みず", "かぜ", "こえ"],
+      "difficulty": 1,
+      "note": "This asks what you write kanji in: a ノート, a notebook.",
+      "type": "context",
+      "sentence": "（　）に かんじを かいて、れんしゅうします。"
+    },
+    {
+      "id": "n5-g3-0147",
+      "status": "reviewed",
+      "en": "Excuse me, could you lend me a pen? I'll write my name here.",
+      "answer": "ペン",
+      "wrong": ["かさ", "とけい", "かぎ"],
+      "difficulty": 1,
+      "note": "This asks what you borrow to write your name: a ペン, a pen.",
+      "type": "context",
+      "sentence": "すみません、（　）を かして ください。ここに なまえを かきます。"
+    },
+    {
+      "id": "n5-g3-0148",
+      "status": "reviewed",
+      "en": "My father always listens to the radio in the car.",
+      "answer": "ラジオ",
+      "wrong": [
+        {
+          "option": "しんぶん",
+          "why": "You read a newspaper. ききます means to listen."
+        },
+        {
+          "option": "かさ",
+          "why": "A かさ is an umbrella. There is nothing to listen to."
+        },
+        {
+          "option": "かみ",
+          "why": "A かみ is a sheet of paper. There is nothing to listen to."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you listen to in a car: the ラジオ, the radio.",
+      "type": "context",
+      "sentence": "ちちは くるまの なかで いつも （　）を ききます。"
+    },
+    {
+      "id": "n5-g3-0149",
+      "status": "reviewed",
+      "en": "I put the letter in the postbox. Tomorrow morning someone from the post office will take it.",
+      "answer": "ポスト",
+      "wrong": [
+        {
+          "option": "かびん",
+          "why": "A かびん is a vase, for flowers. The post office does not collect letters from it."
+        },
+        {
+          "option": "かばん",
+          "why": "The post office does not collect letters from your bag."
+        },
+        {
+          "option": "れいぞうこ",
+          "why": "A れいぞうこ is a fridge, for food. The post office does not collect letters from it."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks where to put a letter so the post office takes it: a ポスト, a postbox.",
+      "type": "context",
+      "sentence": "てがみを （　）に いれました。あしたの あさ、ゆうびんきょくの ひとが もって いきます。"
+    },
+    {
       "id": "n5-g1-0001",
       "status": "reviewed",
       "en": "There is a white notebook on the desk.",
@@ -16768,6 +16860,453 @@
       "type": "kanji",
       "word": "六日",
       "sentence": "__六日__に ははが くにから きます。"
+    },
+    {
+      "id": "n5-g1-0137",
+      "status": "reviewed",
+      "en": "Where does your older sister live?",
+      "answer": "おねえさん",
+      "wrong": ["おねいさん", "おあねさん", "おねさん"],
+      "difficulty": 1,
+      "note": "This asks the reading of お姉さん, someone's older sister: おねえさん.",
+      "type": "kanji",
+      "word": "お姉さん",
+      "sentence": "__お姉さん__は どこに すんで いますか。"
+    },
+    {
+      "id": "n5-g1-0138",
+      "status": "reviewed",
+      "en": "One apple, please.",
+      "answer": "ひとつ",
+      "wrong": ["いちつ", "ひとっつ", "ひいつ"],
+      "difficulty": 1,
+      "note": "This asks the reading of 一つ, one thing: ひとつ.",
+      "type": "kanji",
+      "word": "一つ",
+      "sentence": "りんごを __一つ__ ください。"
+    },
+    {
+      "id": "n5-g1-0139",
+      "status": "reviewed",
+      "en": "Please buy three eggs.",
+      "answer": "みっつ",
+      "wrong": [
+        {
+          "option": "さんつ",
+          "why": "三 is さん when you count, but with つ it is みっつ."
+        },
+        {
+          "option": "みつつ",
+          "why": "みっつ has a small っ, not a big つ."
+        },
+        {
+          "option": "みいつ",
+          "why": "After み comes a small っ, not い: みっつ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 三つ, three things: みっつ.",
+      "type": "kanji",
+      "word": "三つ",
+      "sentence": "たまごを __三つ__ かって きて ください。"
+    },
+    {
+      "id": "n5-g1-0140",
+      "status": "reviewed",
+      "en": "There are four boxes on the desk.",
+      "answer": "よっつ",
+      "wrong": [
+        {
+          "option": "よんつ",
+          "why": "四 is よん when you count, but with つ it is よっつ."
+        },
+        {
+          "option": "しつ",
+          "why": "四 can be し, but with つ it is よっつ."
+        },
+        {
+          "option": "よつつ",
+          "why": "よっつ has a small っ, not a big つ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 四つ, four things: よっつ.",
+      "type": "kanji",
+      "word": "四つ",
+      "sentence": "つくえの うえに はこが __四つ__ あります。"
+    },
+    {
+      "id": "n5-g1-0141",
+      "status": "reviewed",
+      "en": "The child ate six sweets.",
+      "answer": "むっつ",
+      "wrong": [
+        {
+          "option": "ろくつ",
+          "why": "六 is ろく when you count, but with つ it is むっつ."
+        },
+        {
+          "option": "むつつ",
+          "why": "むっつ has a small っ, not a big つ."
+        },
+        {
+          "option": "むいつ",
+          "why": "むい is in むいか, the 6th of the month. With つ it is むっつ."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 六つ, six things: むっつ.",
+      "type": "kanji",
+      "word": "六つ",
+      "sentence": "こどもは おかしを __六つ__ たべました。"
+    },
+    {
+      "id": "n5-g1-0142",
+      "status": "reviewed",
+      "en": "A friend is coming over on the 10th.",
+      "answer": "とおか",
+      "wrong": [
+        {
+          "option": "とうか",
+          "why": "The long sound is written お here: とおか, like おおきい."
+        },
+        {
+          "option": "じゅうにち",
+          "why": "The 10th of the month has its own reading: とおか."
+        },
+        {
+          "option": "とおにち",
+          "why": "日 is か in とおか, as in ふつか and みっか."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 十日, the 10th of the month: とおか.",
+      "type": "kanji",
+      "word": "十日",
+      "sentence": "__十日__に ともだちが あそびに きます。"
+    },
+    {
+      "id": "n5-g1-0143",
+      "status": "reviewed",
+      "en": "There are five foreigners in my class.",
+      "answer": "がいこくじん",
+      "wrong": [
+        {
+          "option": "がいごくじん",
+          "why": "国 is こく here, with no dakuten: がいこく."
+        },
+        {
+          "option": "かいこくじん",
+          "why": "外 is がい, with a dakuten."
+        },
+        {
+          "option": "がいこくにん",
+          "why": "人 is じん after a country: にほんじん, がいこくじん."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 外国人, a foreigner: がいこくじん.",
+      "type": "kanji",
+      "word": "外国人",
+      "sentence": "わたしの クラスには __外国人__が ごにん います。"
+    },
+    {
+      "id": "n5-g1-0144",
+      "status": "reviewed",
+      "en": "I like black best.",
+      "answer": "くろ",
+      "wrong": ["ぐろ", "くる", "くら"],
+      "difficulty": 1,
+      "note": "This asks the reading of 黒, black: くろ.",
+      "type": "kanji",
+      "word": "黒",
+      "sentence": "わたしは __黒__が いちばん すきです。"
+    },
+    {
+      "id": "n5-g1-0145",
+      "status": "reviewed",
+      "en": "That dog is white.",
+      "answer": "しろ",
+      "wrong": ["じろ", "しる", "すろ"],
+      "difficulty": 1,
+      "note": "This asks the reading of 白, white: しろ.",
+      "type": "kanji",
+      "word": "白",
+      "sentence": "あの いぬは __白__です。"
+    },
+    {
+      "id": "n5-g1-0146",
+      "status": "reviewed",
+      "en": "I'm busy with work this month.",
+      "answer": "こんげつ",
+      "wrong": [
+        {
+          "option": "いまげつ",
+          "why": "今 is こん here, as in こんばん."
+        },
+        {
+          "option": "こんがつ",
+          "why": "月 is げつ here. がつ is for months by name, like いちがつ."
+        },
+        {
+          "option": "こんづき",
+          "why": "月 is げつ in こんげつ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 今月, this month: こんげつ.",
+      "type": "kanji",
+      "word": "今月",
+      "sentence": "__今月__は しごとが いそがしいです。"
+    },
+    {
+      "id": "n5-g1-0147",
+      "status": "reviewed",
+      "en": "I'm going home to my country next month.",
+      "answer": "らいげつ",
+      "wrong": [
+        {
+          "option": "らいがつ",
+          "why": "月 is げつ here. がつ is for months by name, like いちがつ."
+        },
+        {
+          "option": "きげつ",
+          "why": "来 is き in きます, but らい here."
+        },
+        {
+          "option": "らいつき",
+          "why": "月 is げつ in らいげつ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 来月, next month: らいげつ.",
+      "type": "kanji",
+      "word": "来月",
+      "sentence": "__来月__ くにへ かえります。"
+    },
+    {
+      "id": "n5-g1-0148",
+      "status": "reviewed",
+      "en": "The fish I kept died.",
+      "answer": "しにました",
+      "wrong": [
+        {
+          "option": "しなました",
+          "why": "死ぬ becomes しにます: ぬ changes to に."
+        },
+        {
+          "option": "じにました",
+          "why": "死 is し, with no dakuten."
+        },
+        {
+          "option": "ちにました",
+          "why": "死 is し, not ち."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 死にました, from 死ぬ, to die: しにました.",
+      "type": "kanji",
+      "word": "死ぬ",
+      "sentence": "かって いた さかなが __死にました__。"
+    },
+    {
+      "id": "n5-g1-0149",
+      "status": "reviewed",
+      "en": "I sent a letter at the post office.",
+      "answer": "だしました",
+      "wrong": [
+        {
+          "option": "でしました",
+          "why": "で is in でます, to go out. To send something is だします: だしました."
+        },
+        {
+          "option": "たしました",
+          "why": "出 is だ here, with a dakuten."
+        },
+        {
+          "option": "だじました",
+          "why": "し has no dakuten here: だしました."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 出しました, from 出す, to send or take out: だしました.",
+      "type": "kanji",
+      "word": "出す",
+      "sentence": "ゆうびんきょくで てがみを __出しました__。"
+    },
+    {
+      "id": "n5-g1-0150",
+      "status": "reviewed",
+      "en": "The beginning of the film was boring.",
+      "answer": "はじめ",
+      "wrong": [
+        {
+          "option": "しめ",
+          "why": "始 is はじ in はじめ."
+        },
+        {
+          "option": "はしめ",
+          "why": "じ has a dakuten here: はじめ."
+        },
+        {
+          "option": "はじま",
+          "why": "始め ends in め: はじめ. はじまる is the verb."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 始め, the beginning: はじめ.",
+      "type": "kanji",
+      "word": "始め",
+      "sentence": "えいがの __始め__は つまらなかったです。"
+    },
+    {
+      "id": "n5-g1-0151",
+      "status": "reviewed",
+      "en": "If you understand, please raise your hand.",
+      "answer": "あげて",
+      "wrong": [
+        {
+          "option": "あがって",
+          "why": "あがって means going up yourself. To raise something is あげて."
+        },
+        {
+          "option": "あけて",
+          "why": "あけて means to open. This あ has a dakuten after it: あげて."
+        },
+        {
+          "option": "うえて",
+          "why": "上 is うえ on its own, but in this verb it is あ: あげて."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 上げて, from 上げる, to raise: あげて.",
+      "type": "kanji",
+      "word": "上げる",
+      "sentence": "わかった ひとは てを __上げて__ ください。"
+    },
+    {
+      "id": "n5-g1-0152",
+      "status": "reviewed",
+      "en": "Go down the stairs and turn right.",
+      "answer": "おりて",
+      "wrong": [
+        {
+          "option": "くだりて",
+          "why": "下 can be くだ in other words, but this verb is おりる: おりて."
+        },
+        {
+          "option": "したりて",
+          "why": "下 is した on its own, but this verb is おりる: おりて."
+        },
+        {
+          "option": "おちて",
+          "why": "おちて means falling. To go down stairs is おりて."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 下りて, from 下りる, to go down: おりて.",
+      "type": "kanji",
+      "word": "下りる",
+      "sentence": "かいだんを __下りて__、みぎへ まがって ください。"
+    },
+    {
+      "id": "n5-g1-0153",
+      "status": "reviewed",
+      "en": "There is a bag under the desk.",
+      "answer": "した",
+      "wrong": ["しだ", "さた", "ちた"],
+      "difficulty": 1,
+      "note": "This asks the reading of 下, under: した.",
+      "type": "kanji",
+      "word": "下",
+      "sentence": "つくえの __下__に かばんが あります。"
+    },
+    {
+      "id": "n5-g1-0154",
+      "status": "reviewed",
+      "en": "I ate half of my packed lunch.",
+      "answer": "はんぶん",
+      "wrong": [
+        {
+          "option": "はんふん",
+          "why": "分 is ぶん after ん, with a dakuten: はんぶん."
+        },
+        {
+          "option": "はぶん",
+          "why": "半 is はん: はんぶん has two ん."
+        },
+        {
+          "option": "はんぼん",
+          "why": "分 is ぶん, not ぼん."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 半分, half: はんぶん.",
+      "type": "kanji",
+      "word": "半分",
+      "sentence": "おべんとうを __半分__ たべました。"
+    },
+    {
+      "id": "n5-g1-0155",
+      "status": "reviewed",
+      "en": "This notebook is 300 yen.",
+      "answer": "さんびゃく",
+      "wrong": [
+        {
+          "option": "さんひゃく",
+          "why": "After さん, ひゃく becomes びゃく: さんびゃく."
+        },
+        {
+          "option": "さんぴゃく",
+          "why": "ぴゃく is in ろっぴゃく and はっぴゃく. After さん it is びゃく."
+        },
+        {
+          "option": "みひゃく",
+          "why": "三 is さん when you count money."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 三百, three hundred: さんびゃく.",
+      "type": "kanji",
+      "word": "百",
+      "sentence": "この ノートは __三百__えんです。"
+    },
+    {
+      "id": "n5-g1-0156",
+      "status": "reviewed",
+      "en": "This watch was 10,000 yen.",
+      "answer": "いちまん",
+      "wrong": [
+        {
+          "option": "いっまん",
+          "why": "一万 has no small っ: いちまん."
+        },
+        {
+          "option": "ひとまん",
+          "why": "一 is いち when you count money."
+        },
+        {
+          "option": "いちばん",
+          "why": "いちばん means the most, or number one. 一万 is いちまん."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 一万, ten thousand: いちまん.",
+      "type": "kanji",
+      "word": "万",
+      "sentence": "この とけいは __一万__えんでした。"
+    },
+    {
+      "id": "n5-g1-0157",
+      "status": "reviewed",
+      "en": "A cold drink, please.",
+      "answer": "のみもの",
+      "wrong": ["のみぶつ", "いんもの", "のみむの"],
+      "difficulty": 1,
+      "note": "This asks the reading of 飲み物, a drink: のみもの.",
+      "type": "kanji",
+      "word": "飲み物",
+      "sentence": "つめたい __飲み物__を ください。"
     },
     {
       "id": "n5-g4-0001",
@@ -21247,6 +21786,339 @@
       "type": "spelling",
       "word": "レコード",
       "sentence": "ちちは よる __れこーど__を ききます。"
+    },
+    {
+      "id": "n5-g2-0123",
+      "status": "reviewed",
+      "en": "My car is red.",
+      "answer": "赤",
+      "wrong": ["亦", "赦", "走"],
+      "difficulty": 1,
+      "note": "This asks how あか, red, is written: 赤.",
+      "type": "spelling",
+      "word": "赤",
+      "sentence": "わたしの くるまの いろは __あか__です。"
+    },
+    {
+      "id": "n5-g2-0124",
+      "status": "reviewed",
+      "en": "Please write with a blue pen.",
+      "answer": "青",
+      "wrong": ["責", "清", "晴"],
+      "difficulty": 1,
+      "note": "This asks how あお, blue, is written: 青.",
+      "type": "spelling",
+      "word": "青",
+      "sentence": "__あお__の ペンで かいて ください。"
+    },
+    {
+      "id": "n5-g2-0125",
+      "status": "reviewed",
+      "en": "My house is in the east of the town.",
+      "answer": "東",
+      "wrong": [
+        {
+          "option": "車",
+          "why": "車 is くるま, a car. 東 has a sun in the middle, inside the tree."
+        },
+        {
+          "option": "束",
+          "why": "束 has no sun in it. 東, east, has a sun inside."
+        },
+        {
+          "option": "果",
+          "why": "果 has its sun at the top. In 東 the sun is in the middle."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how ひがし, east, is written: 東.",
+      "type": "spelling",
+      "word": "東",
+      "sentence": "わたしの いえは まちの __ひがし__に あります。"
+    },
+    {
+      "id": "n5-g2-0126",
+      "status": "reviewed",
+      "en": "There are two men.",
+      "answer": "男",
+      "wrong": ["里", "町", "思"],
+      "difficulty": 1,
+      "note": "This asks how おとこ, a man, is written: 男, a field over strength.",
+      "type": "spelling",
+      "word": "男",
+      "sentence": "__おとこ__の ひとが ふたり います。"
+    },
+    {
+      "id": "n5-g2-0127",
+      "status": "reviewed",
+      "en": "What is in the box?",
+      "answer": "中",
+      "wrong": ["申", "虫", "由"],
+      "difficulty": 1,
+      "note": "This asks how なか, inside, is written: 中.",
+      "type": "spelling",
+      "word": "中",
+      "sentence": "はこの __なか__に なにが ありますか。"
+    },
+    {
+      "id": "n5-g2-0128",
+      "status": "reviewed",
+      "en": "There is a big tree in the garden.",
+      "answer": "木",
+      "wrong": ["未", "末", "朱"],
+      "difficulty": 1,
+      "note": "This asks how き, a tree, is written: 木.",
+      "type": "spelling",
+      "word": "木",
+      "sentence": "にわに おおきい __き__が あります。"
+    },
+    {
+      "id": "n5-g2-0129",
+      "status": "reviewed",
+      "en": "I'm waiting in front of the school gate.",
+      "answer": "門",
+      "wrong": [
+        {
+          "option": "問",
+          "why": "問 is the もん of もんだい, a question. A gate is 門 alone."
+        },
+        {
+          "option": "間",
+          "why": "間 is あいだ, between, or the かん of じかん."
+        },
+        {
+          "option": "聞",
+          "why": "聞 is the き of ききます, to listen."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how もん, a gate, is written: 門.",
+      "type": "spelling",
+      "word": "門",
+      "sentence": "がっこうの __もん__の まえで まって います。"
+    },
+    {
+      "id": "n5-g2-0130",
+      "status": "reviewed",
+      "en": "I heard an interesting story from my teacher.",
+      "answer": "話",
+      "wrong": [
+        {
+          "option": "語",
+          "why": "語 is the ご of えいご, a language. A story is 話."
+        },
+        {
+          "option": "詰",
+          "why": "詰 looks like 話, but its right side is different."
+        },
+        {
+          "option": "活",
+          "why": "活 has water drops on the left. 話 has the kanji for words."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks how はなし, a story or talk, is written: 話.",
+      "type": "spelling",
+      "word": "話",
+      "sentence": "せんせいから おもしろい __はなし__を ききました。"
+    },
+    {
+      "id": "n5-g2-0131",
+      "status": "reviewed",
+      "en": "My new shoes are very light.",
+      "answer": "軽い",
+      "wrong": [
+        {
+          "option": "経い",
+          "why": "経 has thread on the left. 軽 has the kanji for a car on the left."
+        },
+        {
+          "option": "転い",
+          "why": "転 has a car on the left too, but its right side is different."
+        },
+        {
+          "option": "怪い",
+          "why": "怪 has a heart on the left. 軽 has a car."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks how かるい, light, is written: 軽い.",
+      "type": "spelling",
+      "word": "軽い",
+      "sentence": "あたらしい くつは とても __かるい__です。"
+    },
+    {
+      "id": "n5-g2-0132",
+      "status": "reviewed",
+      "en": "The entrance is over there.",
+      "answer": "入り口",
+      "wrong": [
+        {
+          "option": "人り口",
+          "why": "人 is a person. 入 leans the other way: 入り口."
+        },
+        {
+          "option": "八り口",
+          "why": "八 is eight. Its two lines do not meet; 入's do."
+        },
+        {
+          "option": "入り日",
+          "why": "日 is a day or the sun. An entrance is 口, a mouth or opening."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how いりぐち, an entrance, is written: 入り口.",
+      "type": "spelling",
+      "word": "入り口",
+      "sentence": "__いりぐち__は あちらです。"
+    },
+    {
+      "id": "n5-g2-0133",
+      "status": "reviewed",
+      "en": "Would you like to have lunch together?",
+      "answer": "昼ご飯",
+      "wrong": [
+        {
+          "option": "屋ご飯",
+          "why": "屋 is the や of へや, a room. Midday is 昼."
+        },
+        {
+          "option": "尽ご飯",
+          "why": "尽 looks like 昼, but it is a different kanji."
+        },
+        {
+          "option": "昼ご飲",
+          "why": "飲 is the の of のみます, to drink. A meal is 飯."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how ひるごはん, lunch, is written: 昼ご飯.",
+      "type": "spelling",
+      "word": "昼ご飯",
+      "sentence": "いっしょに __ひるごはん__を たべませんか。"
+    },
+    {
+      "id": "n5-g2-0134",
+      "status": "reviewed",
+      "en": "Tonight's dinner is curry.",
+      "answer": "カレー",
+      "wrong": ["ガレー", "カルー", "カレ"],
+      "difficulty": 1,
+      "note": "This asks how かれー, curry, is written: カレー.",
+      "type": "spelling",
+      "word": "カレー",
+      "sentence": "こんばんの ごはんは __かれー__です。"
+    },
+    {
+      "id": "n5-g2-0135",
+      "status": "reviewed",
+      "en": "It's two kilometres from my house to the station.",
+      "answer": "キロ",
+      "wrong": ["キコ", "ギロ", "キロー"],
+      "difficulty": 1,
+      "note": "This asks how きろ, a kilometre or kilogram, is written: キロ.",
+      "type": "spelling",
+      "word": "キロ",
+      "sentence": "いえから えきまで 2 __きろ__ あります。"
+    },
+    {
+      "id": "n5-g2-0136",
+      "status": "reviewed",
+      "en": "How much is this tape?",
+      "answer": "テープ",
+      "wrong": ["デープ", "テーブ", "ラープ"],
+      "difficulty": 1,
+      "note": "This asks how てーぷ, tape, is written: テープ.",
+      "type": "spelling",
+      "word": "テープ",
+      "sentence": "この __てーぷ__は いくらですか。"
+    },
+    {
+      "id": "n5-g2-0137",
+      "status": "reviewed",
+      "en": "I bought shoes at the department store.",
+      "answer": "デパート",
+      "wrong": [
+        {
+          "option": "デバート",
+          "why": "ぱ has a small circle, so it is パ: デパート."
+        },
+        {
+          "option": "テパート",
+          "why": "で has two dots, so it is デ: デパート."
+        },
+        {
+          "option": "デパーナ",
+          "why": "The last sound is と, which is ト: デパート."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how でぱーと, a department store, is written: デパート.",
+      "type": "spelling",
+      "word": "デパート",
+      "sentence": "__でぱーと__で くつを かいました。"
+    },
+    {
+      "id": "n5-g2-0138",
+      "status": "reviewed",
+      "en": "Please cut the apple with this knife.",
+      "answer": "ナイフ",
+      "wrong": [
+        {
+          "option": "メイフ",
+          "why": "な is ナ. メ is the katakana for め."
+        },
+        {
+          "option": "ナイワ",
+          "why": "ふ is フ. ワ is the katakana for わ."
+        },
+        {
+          "option": "ナイブ",
+          "why": "ふ has no dots, so it is フ: ナイフ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how ないふ, a knife, is written: ナイフ.",
+      "type": "spelling",
+      "word": "ナイフ",
+      "sentence": "この __ないふ__で りんごを きって ください。"
+    },
+    {
+      "id": "n5-g2-0139",
+      "status": "reviewed",
+      "en": "Please go and buy a little butter.",
+      "answer": "バター",
+      "wrong": ["パター", "バクー", "ハター"],
+      "difficulty": 1,
+      "note": "This asks how ばたー, butter, is written: バター.",
+      "type": "spelling",
+      "word": "バター",
+      "sentence": "__ばたー__を すこし かって きて ください。"
+    },
+    {
+      "id": "n5-g2-0140",
+      "status": "reviewed",
+      "en": "It's cold, so let's turn on the heater.",
+      "answer": "ストーブ",
+      "wrong": [
+        {
+          "option": "ストープ",
+          "why": "ぶ has two dots, so it is ブ. プ, with a circle, is ぷ."
+        },
+        {
+          "option": "スレーブ",
+          "why": "と is ト. レ is the katakana for れ."
+        },
+        {
+          "option": "ズトーブ",
+          "why": "す has no dots, so it is ス: ストーブ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how すとーぶ, a heater, is written: ストーブ.",
+      "type": "spelling",
+      "word": "ストーブ",
+      "sentence": "さむいですから、__すとーぶ__を つけましょう。"
     }
   ],
   "review": {

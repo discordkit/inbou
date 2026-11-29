@@ -1872,7 +1872,7 @@
 
 - id: n5-g2-0123
   type: spelling
-  status: draft
+  status: reviewed
   word: 赤
   sentence: "わたしの くるまの いろは __あか__です。"
   en: "My car is red."
@@ -1883,7 +1883,7 @@
 
 - id: n5-g2-0124
   type: spelling
-  status: draft
+  status: reviewed
   word: 青
   sentence: "__あお__の ペンで かいて ください。"
   en: "Please write with a blue pen."
@@ -1894,7 +1894,7 @@
 
 - id: n5-g2-0125
   type: spelling
-  status: draft
+  status: reviewed
   word: 東
   sentence: "わたしの いえは まちの __ひがし__に あります。"
   en: "My house is in the east of the town."
@@ -1911,7 +1911,7 @@
 
 - id: n5-g2-0126
   type: spelling
-  status: draft
+  status: reviewed
   word: 男
   sentence: "__おとこ__の ひとが ふたり います。"
   en: "There are two men."
@@ -1922,7 +1922,7 @@
 
 - id: n5-g2-0127
   type: spelling
-  status: draft
+  status: reviewed
   word: 中
   sentence: "はこの __なか__に なにが ありますか。"
   en: "What is in the box?"
@@ -1933,7 +1933,7 @@
 
 - id: n5-g2-0128
   type: spelling
-  status: draft
+  status: reviewed
   word: 木
   sentence: "にわに おおきい __き__が あります。"
   en: "There is a big tree in the garden."
@@ -1944,7 +1944,7 @@
 
 - id: n5-g2-0129
   type: spelling
-  status: draft
+  status: reviewed
   word: 門
   sentence: "がっこうの __もん__の まえで まって います。"
   en: "I'm waiting in front of the school gate."
@@ -1961,7 +1961,7 @@
 
 - id: n5-g2-0130
   type: spelling
-  status: draft
+  status: reviewed
   word: 話
   sentence: "せんせいから おもしろい __はなし__を ききました。"
   en: "I heard an interesting story from my teacher."
@@ -1978,7 +1978,7 @@
 
 - id: n5-g2-0131
   type: spelling
-  status: draft
+  status: reviewed
   word: 軽い
   sentence: "あたらしい くつは とても __かるい__です。"
   en: "My new shoes are very light."
@@ -1995,7 +1995,7 @@
 
 - id: n5-g2-0132
   type: spelling
-  status: draft
+  status: reviewed
   word: 入り口
   sentence: "__いりぐち__は あちらです。"
   en: "The entrance is over there."
@@ -2012,7 +2012,7 @@
 
 - id: n5-g2-0133
   type: spelling
-  status: draft
+  status: reviewed
   word: 昼ご飯
   sentence: "いっしょに __ひるごはん__を たべませんか。"
   en: "Would you like to have lunch together?"
@@ -2029,7 +2029,7 @@
 
 - id: n5-g2-0134
   type: spelling
-  status: draft
+  status: reviewed
   word: カレー
   sentence: "こんばんの ごはんは __かれー__です。"
   en: "Tonight's dinner is curry."
@@ -2040,7 +2040,7 @@
 
 - id: n5-g2-0135
   type: spelling
-  status: draft
+  status: reviewed
   word: キロ
   sentence: "いえから えきまで 2 __きろ__ あります。"
   en: "It's two kilometres from my house to the station."
@@ -2051,7 +2051,7 @@
 
 - id: n5-g2-0136
   type: spelling
-  status: draft
+  status: reviewed
   word: テープ
   sentence: "この __てーぷ__は いくらですか。"
   en: "How much is this tape?"
@@ -2062,7 +2062,7 @@
 
 - id: n5-g2-0137
   type: spelling
-  status: draft
+  status: reviewed
   word: デパート
   sentence: "__でぱーと__で くつを かいました。"
   en: "I bought shoes at the department store."
@@ -2079,7 +2079,7 @@
 
 - id: n5-g2-0138
   type: spelling
-  status: draft
+  status: reviewed
   word: ナイフ
   sentence: "この __ないふ__で りんごを きって ください。"
   en: "Please cut the apple with this knife."
@@ -2096,7 +2096,7 @@
 
 - id: n5-g2-0139
   type: spelling
-  status: draft
+  status: reviewed
   word: バター
   sentence: "__ばたー__を すこし かって きて ください。"
   en: "Please go and buy a little butter."
@@ -2107,7 +2107,7 @@
 
 - id: n5-g2-0140
   type: spelling
-  status: draft
+  status: reviewed
   word: ストーブ
   sentence: "さむいですから、__すとーぶ__を つけましょう。"
   en: "It's cold, so let's turn on the heater."
