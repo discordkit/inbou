@@ -2121,3 +2121,42 @@
       why: "す has no dots, so it is ス: ストーブ."
   difficulty: 2
   note: "This asks how すとーぶ, a heater, is written: ストーブ."
+
+- id: n5-g2-0141
+  type: spelling
+  status: draft
+  word: ワイシャツ
+  sentence: "この __わいしゃつ__は すこし ちいさいです。"
+  en: "This dress shirt is a little small."
+  answer: ワイシャツ
+  wrong:
+    - option: ウイシャツ
+      why: "わ is ワ. ウ, with a short stroke on top, is う."
+    - option: ワイシャシ
+      why: "つ is ツ, its strokes coming down from the top. シ is し."
+    - option: ワイツャツ
+      why: "し is シ, its strokes rising from the left. ツ is つ."
+  difficulty: 2
+  note: "This asks how わいしゃつ, a dress shirt, is written: ワイシャツ, with シャツ at the end."
+
+- id: n5-g2-0142
+  type: spelling
+  status: draft
+  word: キログラム
+  sentence: "この にもつは 5 __きろぐらむ__ です。"
+  en: "This parcel weighs five kilograms."
+  answer: キログラム
+  wrong: [キロクラム, ギログラム, キログラン]
+  difficulty: 1
+  note: "This asks how きろぐらむ, a kilogram, is written: キログラム."
+
+- id: n5-g2-0143
+  type: spelling
+  status: draft
+  word: キロメートル
+  sentence: "うみまで 30 __きろめーとる__ ぐらいです。"
+  en: "It's about thirty kilometres to the sea."
+  answer: キロメートル
+  wrong: [キロメードル, キロメートレ, ギロメートル]
+  difficulty: 1
+  note: "This asks how きろめーとる, a kilometre, is written: キロメートル."

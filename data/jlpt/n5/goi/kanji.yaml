@@ -2391,3 +2391,37 @@
       why: "小 is こ in a few longer words. 小さな is ちいさな."
   difficulty: 2
   note: "This asks the reading of 小さな, small, which comes before a noun: ちいさな."
+
+- id: n5-g1-0159
+  type: kanji
+  status: draft
+  word: 鳥肉
+  sentence: "ひるごはんに __鳥肉__を たべました。"
+  en: "I had chicken for lunch."
+  answer: とりにく
+  wrong:
+    - option: とおりにく
+      why: "とり has a short お: とり, not とおり."
+    - option: どりにく
+      why: "とりにく has no dakuten: とり."
+    - option: とりじく
+      why: "肉 is にく here."
+  difficulty: 2
+  note: "This asks the reading of 鳥肉, chicken: とり, then にく."
+
+- id: n5-g1-0160
+  type: kanji
+  status: draft
+  word: 一月
+  sentence: "なつやすみは __一月__ ぐらい あります。"
+  en: "The summer holidays are about a month long."
+  answer: ひとつき
+  wrong:
+    - option: いっつき
+      why: "一 is ひと here, as in ひとつ: ひとつき."
+    - option: ひとがつ
+      why: "がつ is 月 in the names of months, such as いちがつ, January. For one month, 月 is つき."
+    - option: ひとづき
+      why: "つき has no dakuten here: ひとつき."
+  difficulty: 2
+  note: "This asks the reading of 一月 when it means one month: ひとつき. As the name of a month, January, it is いちがつ."
