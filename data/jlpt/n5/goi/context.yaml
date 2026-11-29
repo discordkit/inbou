@@ -2522,7 +2522,7 @@
 
 - id: n5-g3-0183
   type: context
-  status: draft
+  status: reviewed
   sentence: "かわの なかで さかなが （　） います。"
   en: "Fish are swimming in the river."
   answer: およいで
@@ -2532,7 +2532,7 @@
 
 - id: n5-g3-0184
   type: context
-  status: draft
+  status: reviewed
   sentence: "あさ、まどの そとで とりが きれいな こえで （　） います。"
   en: "In the morning, birds are singing prettily outside the window."
   answer: ないて
@@ -2542,7 +2542,7 @@
 
 - id: n5-g3-0185
   type: context
-  status: draft
+  status: reviewed
   sentence: "やすみの ひに、ともだちと ボールで （　）。"
   en: "On my day off, I played ball with my friends."
   answer: あそびました
@@ -2552,7 +2552,7 @@
 
 - id: n5-g3-0186
   type: context
-  status: draft
+  status: reviewed
   sentence: "あめが ふって いますね。まどを （　）。"
   en: "It's raining. Let's close the window."
   answer: しめましょう
@@ -2562,7 +2562,7 @@
 
 - id: n5-g3-0187
   type: context
-  status: draft
+  status: reviewed
   sentence: "A「その かさは どんな いろですか。」\nB「（　）です。」"
   en: "A: What colour is that umbrella? B: It's yellow."
   answer: きいろい
@@ -2572,7 +2572,7 @@
 
 - id: n5-g3-0188
   type: context
-  status: draft
+  status: reviewed
   sentence: "まいにちでは ありませんが、（　） りょうりを します。"
   en: "Not every day, but I sometimes cook."
   answer: ときどき
@@ -2582,7 +2582,7 @@
 
 - id: n5-g3-0189
   type: context
-  status: draft
+  status: reviewed
   sentence: "あめの ひは、かさを （　） あるきます。"
   en: "On rainy days, I walk with my umbrella up."
   answer: さして
@@ -2598,7 +2598,7 @@
 
 - id: n5-g3-0190
   type: context
-  status: draft
+  status: reviewed
   sentence: "たって いないで、この いすに （　） ください。"
   en: "Don't stay standing; please sit on this chair."
   answer: すわって
@@ -2614,7 +2614,7 @@
 
 - id: n5-g3-0191
   type: context
-  status: draft
+  status: reviewed
   sentence: "この かみを かべに （　） ください。みんなが よみますから。"
   en: "Please put this paper up on the wall, so that everyone reads it."
   answer: はって
@@ -2630,7 +2630,7 @@
 
 - id: n5-g3-0192
   type: context
-  status: draft
+  status: reviewed
   sentence: "あの みせは ゆうめいですから、あさから ひとが （　） まって います。"
   en: "That shop is famous, so people have been lining up and waiting since the morning."
   answer: ならんで
@@ -2646,7 +2646,7 @@
 
 - id: n5-g3-0193
   type: context
-  status: draft
+  status: reviewed
   sentence: "きょうは いそがしいですから、あにに いぬの さんぽを （　）。"
   en: "I'm busy today, so I asked my older brother to walk the dog."
   answer: たのみました
@@ -2662,7 +2662,7 @@
 
 - id: n5-g3-0194
   type: context
-  status: draft
+  status: reviewed
   sentence: "まいあさ、にわの はなに みずを （　）。"
   en: "Every morning I water the flowers in the garden."
   answer: やります
@@ -2678,7 +2678,7 @@
 
 - id: n5-g3-0195
   type: context
-  status: draft
+  status: reviewed
   sentence: "まいにち すこし れんしゅうしましたから、（　） じょうずに なりました。"
   en: "I practised a little every day, so I gradually got better."
   answer: だんだん
@@ -2694,7 +2694,7 @@
 
 - id: n5-g3-0196
   type: context
-  status: draft
+  status: reviewed
   sentence: "じゅぎょうの まえに、いすを よこに （　） ください。"
   en: "Before the class, please set the chairs out side by side."
   answer: ならべて
@@ -2710,7 +2710,7 @@
 
 - id: n5-g3-0197
   type: context
-  status: draft
+  status: reviewed
   sentence: "へやの でんきが （　）、なにも みえません。"
   en: "The light in the room went out, and I can't see anything."
   answer: きえて
@@ -2726,7 +2726,7 @@
 
 - id: n5-g3-0198
   type: context
-  status: draft
+  status: reviewed
   sentence: "さいふから おかねを だして、みせの ひとに （　）。"
   en: "I took money out of my wallet and handed it to the shop assistant."
   answer: わたしました

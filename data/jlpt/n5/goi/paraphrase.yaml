@@ -1570,7 +1570,7 @@
 
 - id: n5-g4-0104
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "ゆうべ ともだちに でんわを しました。"
   en: "I phoned a friend last night."
   answer: "きのうの よる ともだちに でんわを しました。"
@@ -1583,7 +1583,7 @@
 
 - id: n5-g4-0105
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "かぎを わすれましたから、もういちど いえへ かえりました。"
   en: "I forgot my key, so I went back home once more."
   answer: "かぎを わすれましたから、もう いっかい いえへ かえりました。"
@@ -1596,7 +1596,7 @@
 
 - id: n5-g4-0106
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "すみません、もっと やすい かばんは ありませんか。"
   en: "Excuse me, don't you have a cheaper bag?"
   answer: "すみません、これより やすい かばんは ありませんか。"
@@ -1612,7 +1612,7 @@
 
 - id: n5-g4-0107
   type: paraphrase
-  status: draft
+  status: reviewed
   sentence: "この みちは ほそいですから、くるまで いかないで ください。"
   en: "This road is narrow, so please don't go by car."
   answer: "この みちは せまいですから、くるまで いかないで ください。"
