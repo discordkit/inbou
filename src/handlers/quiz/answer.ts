@@ -18,7 +18,7 @@ import { toHiragana } from "wanakana";
 export const normalize = (text: string): string =>
   text
     .normalize(`NFKC`)
-    .replace(/\s+/gu, ``)
+    .replaceAll(/\s+/gu, ``)
     .replace(/[。、.,!?！？]+$/u, ``);
 
 /**
@@ -39,7 +39,7 @@ const looksRomaji = (text: string): boolean => /^[a-z]+$/iu.test(text);
  * Not before a vowel, where `nna` must stay んな.
  */
 const collapseDoubledN = (text: string): string =>
-  text.replace(/nn(?![aiueoy])/giu, `n`);
+  text.replaceAll(/nn(?![aiueoy])/giu, `n`);
 
 /**
  * Fold every spelling of the same sounds onto one string.

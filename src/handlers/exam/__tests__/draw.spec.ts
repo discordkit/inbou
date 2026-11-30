@@ -193,8 +193,9 @@ describe(`a question`, () => {
     expect(new Set(question.options).size).toBe(OPTION_COUNT);
     expect(question.options[question.correct]).toBe(source.slots[0]?.answer);
     const wrong = question.options.filter((_, i) => i !== question.correct);
-    for (const option of wrong)
+    for (const option of wrong) {
       expect(source.slots[0]?.wrong).toContain(option);
+    }
   });
 
   it(`puts the answer in each position about equally often`, () => {

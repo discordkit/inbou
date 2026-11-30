@@ -30,8 +30,9 @@ const registered = (): Record<string, string> => {
     /name: `(?<name>[^`]+)`,\s*description: `(?<description>[^`]+)`/gu
   )) {
     const { name, description } = match.groups ?? {};
-    if (name !== undefined && description !== undefined)
+    if (name !== undefined && description !== undefined) {
       found[name] = description;
+    }
   }
   return found;
 };

@@ -27,8 +27,9 @@ export const calendar = (m: Of<`calendar`>, show: Show): string => {
   ];
   while (cells.length % 7 !== 0) cells.push(null);
   const weeks: Array<Array<number | null>> = [];
-  for (let start = 0; start < cells.length; start += 7)
+  for (let start = 0; start < cells.length; start += 7) {
     weeks.push(cells.slice(start, start + 7));
+  }
   const legendOf = (
     day: number
   ): Of<`calendar`>[`legend`][number] | undefined => {

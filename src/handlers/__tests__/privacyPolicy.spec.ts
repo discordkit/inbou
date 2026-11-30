@@ -23,7 +23,7 @@ const stored = (): { tables: string[]; columns: string[] } => {
   for (const file of readdirSync(`migrations`).filter((n) =>
     n.endsWith(`.sql`)
   )) {
-    const sql = readFileSync(`migrations/${file}`, `utf8`).replace(
+    const sql = readFileSync(`migrations/${file}`, `utf8`).replaceAll(
       /--.*$/gmu,
       ``
     );
@@ -56,7 +56,7 @@ const stored = (): { tables: string[]; columns: string[] } => {
 };
 
 /** How a column reads in prose: `last_played` -> "last played". */
-const asProse = (column: string): string => column.replace(/_/gu, ` `);
+const asProse = (column: string): string => column.replaceAll(`_`, ` `);
 
 describe(`the privacy policy against what is stored`, () => {
   it(`finds the migrations, so this cannot pass vacuously`, () => {

@@ -19,9 +19,9 @@ const db = () => workerEnv.SCORES;
 const applySchema = async (sql: string): Promise<void> => {
   for (const statement of sql
     .split(`;`)
-    .map((line) => line.replace(/^\s*--.*$/gmu, ``).trim())
+    .map((line) => line.replaceAll(/^\s*--.*$/gmu, ``).trim())
     .filter((line) => line !== ``)) {
-    await db().exec(statement.replace(/\s+/gu, ` `));
+    await db().exec(statement.replaceAll(/\s+/gu, ` `));
   }
 };
 

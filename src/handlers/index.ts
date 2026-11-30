@@ -178,33 +178,38 @@ const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
         // say so; the deps just need somewhere to point.
         if (
           await handleExamInteraction(examDepsFor(env, channelId), event.data)
-        )
+        ) {
           break;
+        }
         await handleCommand(commandDepsFor(env, channelId), event.data);
         break;
       }
-      case `MESSAGE_CREATE`:
+      case `MESSAGE_CREATE`: {
         await handleMessage(depsFor(env, event.data.channelId), event.data);
         break;
-      case `SESSION_RESUME`:
+      }
+      case `SESSION_RESUME`: {
         // A pause ended. The question was chosen before the wait, so this
         // only has to open it.
         await handleResume(depsFor(env, event.channelId), event.channelId);
         break;
-      case `SESSION_TIMEOUT`:
+      }
+      case `SESSION_TIMEOUT`: {
         // The Durable Object's alarm fired. It has already closed the
         // question; this posts the reveal and asks the next one, because
         // neither can be done from inside the object — one needs the corpus,
         // the other needs a REST call.
         await handleTimeout(depsFor(env, event.channelId), event.channelId);
         break;
-      case `EXAM_RESUME`:
+      }
+      case `EXAM_RESUME`: {
         await handleExamResume(
           examDepsFor(env, event.channelId),
           event.channelId
         );
         break;
-      case `EXAM_TIMEOUT`:
+      }
+      case `EXAM_TIMEOUT`: {
         // Unlike the quiz, the exam object only forwards: closing the
         // question here returns the final ballot the reveal needs.
         await handleExamTimeout(
@@ -212,6 +217,7 @@ const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
           event.channelId
         );
         break;
+      }
     }
   } catch (error) {
     // Report rather than throw: the bot Worker only forwards, and a failure

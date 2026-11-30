@@ -552,8 +552,9 @@ export const passageQuestions = (
 
   return asked.map((slot, position) => {
     const blank = item.blanks.at(slot - 1);
-    if (blank === undefined)
+    if (blank === undefined) {
       throw new Error(`${item.id} has no blank ${String(slot)}`);
+    }
     const { options, correct } = optionsFor(blank, random);
 
     return {
@@ -713,12 +714,13 @@ const vocabPrompts = (
   const target = (show: (word: string) => string): string =>
     withTarget(item.sentence, show);
   switch (item.type) {
-    case `kanji`:
+    case `kanji`: {
       return {
         prompt: item.sentence,
         answered: target((word) => `__{${word}|${item.answer}}__`)
       };
-    case `spelling`:
+    }
+    case `spelling`: {
       return {
         prompt: item.sentence,
         answered: target((word) =>
@@ -727,16 +729,19 @@ const vocabPrompts = (
             : `__${item.answer}__`
         )
       };
-    case `context`:
+    }
+    case `context`: {
       return {
         prompt: item.sentence,
         answered: item.sentence.replace(BLANK, `__${item.answer}__`)
       };
-    case `paraphrase`:
+    }
+    case `paraphrase`: {
       return {
         prompt: `__${item.sentence}__`,
         answered: `__${item.sentence}__`
       };
+    }
   }
 };
 

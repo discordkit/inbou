@@ -535,20 +535,25 @@ export const handleCommand = async (
 
   if (name === `quiz`) {
     switch (invocation.subcommand) {
-      case `start`:
+      case `start`: {
         await start(deps, interaction, channelId, invocation.options);
         return;
-      case `config`:
+      }
+      case `config`: {
         await config(deps, interaction, invocation.options);
         return;
-      case `end`:
+      }
+      case `end`: {
         await end(deps, interaction, channelId);
         return;
-      case `scores`:
+      }
+      case `scores`: {
         await scores(deps, interaction, channelId, interaction.data?.options);
         return;
-      default:
+      }
+      default: {
         break;
+      }
     }
   }
 

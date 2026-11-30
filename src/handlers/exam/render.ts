@@ -50,7 +50,9 @@ export const CONTENT_MAX = 2000;
  */
 const reviewLinks = (review: readonly ReviewLink[] | undefined): string =>
   (review ?? [])
-    .map(({ label, url }) => `[${label.replace(/[[\]]/gu, `\\$&`)}](<${url}>)`)
+    .map(
+      ({ label, url }) => `[${label.replaceAll(/[[\]]/gu, `\\$&`)}](<${url}>)`
+    )
     .join(` · `);
 
 /** A small line under a teaching note, or nothing when no page covers it. */
@@ -329,7 +331,7 @@ const readingBody = (view: QuestionView, closed: boolean): MessageComponent => {
               items: [
                 {
                   media: { url: first.image },
-                  description: fitAlt(bare(material).replace(/\n/gu, ` / `))
+                  description: fitAlt(bare(material).replaceAll(`\n`, ` / `))
                 }
               ]
             },
@@ -578,7 +580,7 @@ const readingReveal = (
   const several = results.length > 1;
   const parts = results.flatMap(({ question, tally }, index) => {
     const answer = display(question.options.at(question.correct) ?? ``);
-    const stem = bare(question.question ?? ``).replace(/\n/gu, ` `);
+    const stem = bare(question.question ?? ``).replaceAll(`\n`, ` `);
     return [
       ...(index > 0
         ? [

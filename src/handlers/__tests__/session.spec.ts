@@ -264,7 +264,7 @@ describe(`quizSession in the handlers Worker`, () => {
     // The machine leaves `asking` when the alarm fires, which is also what
     // clears the stored alarm.
     await expect
-      .poll(async () => (await stub.current())?.state, { timeout: 5_000 })
+      .poll(async () => (await stub.current())?.state, { timeout: 5000 })
       .toBe(`revealing`);
     expect((await stub.current())?.context.timeoutStreak).toBe(1);
   });

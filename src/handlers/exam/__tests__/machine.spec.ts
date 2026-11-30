@@ -54,10 +54,10 @@ const started = (questions: ExamQuestion[]): ExamActor => {
     guildId: `guild`,
     test: `bunpou`,
     questions,
-    introUntil: 1_000,
+    introUntil: 1000,
     introId: null
   });
-  actor.send({ type: `RESUME`, now: 1_000 });
+  actor.send({ type: `RESUME`, now: 1000 });
   return actor;
 };
 
@@ -109,7 +109,7 @@ describe(`a vote`, () => {
       guildId: null,
       test: `bunpou`,
       questions: [question(1)],
-      introUntil: 1_000,
+      introUntil: 1000,
       introId: null
     });
     expect(vote(actor, `ann`, 0).outcome).toBe(`not-open`);
@@ -165,7 +165,7 @@ describe(`scoring`, () => {
     const actor = started([question(1), question(2), question(3)]);
     vote(actor, `ann`, 0);
     closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 2_000 });
+    actor.send({ type: `NEXT`, now: 2000 });
     vote(actor, `ann`, 0, `tok2`);
     actor.send({ type: `END` });
     const [ann] = resultsOf(viewOf(actor).context);
@@ -178,7 +178,7 @@ describe(`scoring`, () => {
     const actor = started([question(1, 1, 2), question(2, 1, 2)]);
     vote(actor, `ann`, 2);
     closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 2_000 });
+    actor.send({ type: `NEXT`, now: 2000 });
     closeQuestion(actor);
     expect(answersOf(viewOf(actor).context, `ann`)).toEqual([
       { number: 1, chose: 2, correct: true, points: WEIGHT[1] },
@@ -353,7 +353,7 @@ describe(`reply tokens`, () => {
     const actor = started([explained(1), explained(2)]);
     press(actor, `ann`, 1, `secret`);
     closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 2_000 });
+    actor.send({ type: `NEXT`, now: 2000 });
     expect(viewOf(actor).context.replies).toEqual({});
   });
 });

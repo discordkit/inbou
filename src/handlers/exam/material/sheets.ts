@@ -588,25 +588,35 @@ const timetable = (sheet: Sheet, show: Show): string => {
 
 export const sheetHtml = (sheet: Sheet, show: Show): string => {
   switch (sheet.kind) {
-    case `notice`:
+    case `notice`: {
       return notice(sheet, show);
-    case `sign`:
+    }
+    case `sign`: {
       return sign(sheet, show);
-    case `signboard`:
+    }
+    case `signboard`: {
       return signboard(sheet, show);
-    case `poster`:
+    }
+    case `poster`: {
       return poster(sheet, show);
-    case `board`:
+    }
+    case `board`: {
       return board(sheet, show);
-    case `chalkboard`:
+    }
+    case `chalkboard`: {
       return chalkboard(sheet, show);
-    case `flyer`:
+    }
+    case `flyer`: {
       return flyer(sheet, show);
-    case `whiteboard`:
+    }
+    case `whiteboard`: {
       return whiteboard(sheet, show);
-    case `directory`:
+    }
+    case `directory`: {
       return directory(sheet, show);
-    case `timetable`:
+    }
+    case `timetable`: {
       return timetable(sheet, show);
+    }
   }
 };

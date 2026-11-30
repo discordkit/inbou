@@ -31,9 +31,11 @@ describe(`the leaderboard, against a real database`, () => {
     // `exec` takes one statement at a time, and the migration is several.
     for (const statement of schema
       .split(`;`)
-      .map((statement: string) => statement.replace(/^\s*--.*$/gmu, ``).trim())
+      .map((statement: string) =>
+        statement.replaceAll(/^\s*--.*$/gmu, ``).trim()
+      )
       .filter((statement: string) => statement !== ``)) {
-      await db().exec(statement.replace(/\s+/gu, ` `));
+      await db().exec(statement.replaceAll(/\s+/gu, ` `));
     }
   });
 

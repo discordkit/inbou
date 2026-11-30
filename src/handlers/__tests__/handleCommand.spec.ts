@@ -88,9 +88,9 @@ const sessionAt = (
 });
 
 const scoresWith = (top: Standing[] = []): ScorePort => ({
-  record: async () => Promise.resolve(),
-  top: async () => Promise.resolve(top),
-  forUser: async () => Promise.resolve(top[0] ?? null)
+  record: async () => {},
+  top: async () => top,
+  forUser: async () => top[0] ?? null
 });
 
 const word: Word = {

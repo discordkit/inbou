@@ -22,7 +22,7 @@ const migrations = readdirSync(DIR)
     name,
     // Comments explain the schema and mention words like "drop" freely; only
     // statements matter.
-    sql: readFileSync(`${DIR}/${name}`, `utf8`).replace(/--.*$/gmu, ``)
+    sql: readFileSync(`${DIR}/${name}`, `utf8`).replaceAll(/--.*$/gmu, ``)
   }));
 
 /** Statements that remove or repurpose something the old code may still read. */

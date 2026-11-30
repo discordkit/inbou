@@ -25,21 +25,26 @@ export const MATERIAL_MAX_HEIGHT = 1000;
 /** Canvas width in CSS pixels. The build draws at twice this, for sharp phone screens. A phone screen or a receipt is narrow, as the real thing is. */
 export const materialWidth = (material: Material): number => {
   switch (material.kind) {
-    case `stop-timetable`:
+    case `stop-timetable`: {
       return 560;
+    }
     case `departure-board`:
     case `fare-chart`:
     case `station-signs`:
     case `ticket`:
-    case `weather`:
+    case `weather`: {
       return 640;
+    }
     case `route-search`:
-    case `chat`:
+    case `chat`: {
       return 420;
-    case `receipt`:
+    }
+    case `receipt`: {
       return 380;
-    case `medicine-bag`:
+    }
+    case `medicine-bag`: {
       return 520;
+    }
     case `machine`:
     case `stamp-card`:
     case `calendar`:
@@ -53,42 +58,57 @@ export const materialWidth = (material: Material): number => {
     case `flyer`:
     case `whiteboard`:
     case `directory`:
-    case `timetable`:
+    case `timetable`: {
       return SHEET_WIDTH;
+    }
   }
 };
 
 /** The picture's HTML. Takes `show` (`bare` from items.ts) rather than importing it, so the ruby rule stays in one place. */
 export const materialHtml = (material: Material, show: Show): string => {
   switch (material.kind) {
-    case `stop-timetable`:
+    case `stop-timetable`: {
       return stopTimetable(material, show);
-    case `departure-board`:
+    }
+    case `departure-board`: {
       return departureBoard(material, show);
-    case `route-search`:
+    }
+    case `route-search`: {
       return routeSearch(material, show);
-    case `fare-chart`:
+    }
+    case `fare-chart`: {
       return fareChart(material, show);
-    case `station-signs`:
+    }
+    case `station-signs`: {
       return stationSigns(material, show);
-    case `receipt`:
+    }
+    case `receipt`: {
       return receipt(material, show);
-    case `machine`:
+    }
+    case `machine`: {
       return machine(material, show);
-    case `stamp-card`:
+    }
+    case `stamp-card`: {
       return stampCard(material, show);
-    case `ticket`:
+    }
+    case `ticket`: {
       return ticket(material, show);
-    case `calendar`:
+    }
+    case `calendar`: {
       return calendar(material, show);
-    case `weather`:
+    }
+    case `weather`: {
       return weather(material, show);
-    case `medicine-bag`:
+    }
+    case `medicine-bag`: {
       return medicineBag(material, show);
-    case `form`:
+    }
+    case `form`: {
       return form(material, show);
-    case `chat`:
+    }
+    case `chat`: {
       return chat(material, show);
+    }
     case `notice`:
     case `sign`:
     case `signboard`:
@@ -98,7 +118,8 @@ export const materialHtml = (material: Material, show: Show): string => {
     case `flyer`:
     case `whiteboard`:
     case `directory`:
-    case `timetable`:
+    case `timetable`: {
       return sheetHtml(material, show);
+    }
   }
 };

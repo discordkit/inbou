@@ -158,7 +158,9 @@ export const d1Scores = (db: D1Database): ScorePort => ({
  * migration. The quiz plays identically; only the record of it is missing.
  */
 export const noScores: ScorePort = {
-  record: async () => Promise.resolve(),
-  top: async () => Promise.resolve([]),
-  forUser: async () => Promise.resolve(null)
+  record: async () => {},
+  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
+  top: async () => [],
+  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
+  forUser: async () => null
 };

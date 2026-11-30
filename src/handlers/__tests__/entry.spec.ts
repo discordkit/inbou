@@ -53,7 +53,7 @@ describe(`the handlers entry`, () => {
       new Promise<string>((resolve) => {
         setTimeout(() => {
           resolve(`still waiting for the work`);
-        }, 1_000);
+        }, 1000);
       })
     ]);
 

@@ -214,7 +214,7 @@ export const pose = (word: Word, form: Form): Question | null => {
 /** Is this character kana (hiragana, katakana, or the long-vowel mark)? */
 const isKana = (ch: string): boolean => {
   const code = ch.codePointAt(0) ?? 0;
-  return (code >= 0x3040 && code <= 0x30ff) || code === 0x30fc;
+  return (code >= 0x30_40 && code <= 0x30_ff) || code === 0x30_fc;
 };
 
 /**

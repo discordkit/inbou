@@ -128,10 +128,11 @@ const longestCards = (item: Item): ExamQuestion[][] => {
         formQuestion(longest, index, 99, zero)
       ]);
     }
-    case `compose`:
+    case `compose`: {
       return item.windows.map((_, index) => [
         composeQuestion(item, index, 99, zero)
       ]);
+    }
     case `passage`: {
       const blanks = item.blanks.map(longestPool);
       const slots = blanks.map((_, index) => index + 1);
@@ -193,8 +194,9 @@ const longestCards = (item: Item): ExamQuestion[][] => {
     case `kanji`:
     case `spelling`:
     case `context`:
-    case `paraphrase`:
+    case `paraphrase`: {
       return [[vocabQuestion(longestVocab(item), 99, zero)]];
+    }
   }
 };
 
@@ -215,10 +217,12 @@ const longestVocab = (item: VocabItem): VocabItem => ({
 /** Every option an item can offer, whatever the draw. */
 const optionsOf = (item: Item): string[] => {
   switch (item.type) {
-    case `form`:
+    case `form`: {
       return item.slots.flatMap((slot) => [slot.answer, ...slot.wrong]);
-    case `passage`:
+    }
+    case `passage`: {
       return item.blanks.flatMap((slot) => [slot.answer, ...slot.wrong]);
+    }
     case `compose`: {
       const chunks = chunksOf(item.sentence);
       return item.windows.flatMap((window) =>
@@ -231,12 +235,14 @@ const optionsOf = (item: Item): string[] => {
     case `short`:
     case `mid`:
     case `info`:
-    case `paraphrase`:
+    case `paraphrase`: {
       return [];
+    }
     case `kanji`:
     case `spelling`:
-    case `context`:
+    case `context`: {
       return [item.answer, ...item.wrong.map(optionText)];
+    }
   }
 };
 
@@ -285,8 +291,9 @@ describe(`the mock-test corpus`, () => {
       if (typeof value === `string`) {
         return notText.has(key) || value === `` ? [] : [value];
       }
-      if (Array.isArray(value))
+      if (Array.isArray(value)) {
         return value.flatMap((entry) => texts(entry, key));
+      }
       if (typeof value === `object` && value !== null) {
         return Object.entries(value).flatMap(([name, entry]) =>
           texts(entry, name)
@@ -329,10 +336,12 @@ describe(`the mock-test corpus`, () => {
           revealMessage(card.map((question) => ({ question, tally })))
         ]) {
           const { components, text } = measure(message);
-          if (components > COMPONENTS_MAX)
+          if (components > COMPONENTS_MAX) {
             over.push(`${item.id}: ${String(components)} components`);
-          if (text > TEXT_MAX)
+          }
+          if (text > TEXT_MAX) {
             over.push(`${item.id}: ${String(text)} characters`);
+          }
         }
       }
     }

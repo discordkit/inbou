@@ -65,7 +65,10 @@ const statusOf = (error: unknown): number | undefined => {
  * minutes. Found in the first live test, printed whole in the dev log.
  */
 export const redactTokens = (text: string): string =>
-  text.replace(/(\/(?:interactions|webhooks)\/\d+\/)[^/\s'"]+/gu, `$1<token>`);
+  text.replaceAll(
+    /(\/(?:interactions|webhooks)\/\d+\/)[^/\s'"]+/gu,
+    `$1<token>`
+  );
 
 const detailOf = (error: unknown): string =>
   redactTokens(error instanceof Error ? error.message : String(error));

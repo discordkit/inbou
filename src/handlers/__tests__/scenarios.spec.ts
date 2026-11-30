@@ -279,9 +279,9 @@ describe(`the leaderboard under real use`, () => {
     // leaderboard rather than a room leaderboard.
     for (const statement of schema
       .split(`;`)
-      .map((line: string) => line.replace(/^\s*--.*$/gmu, ``).trim())
+      .map((line: string) => line.replaceAll(/^\s*--.*$/gmu, ``).trim())
       .filter((line: string) => line !== ``)) {
-      await workerEnv.SCORES.exec(statement.replace(/\s+/gu, ` `));
+      await workerEnv.SCORES.exec(statement.replaceAll(/\s+/gu, ` `));
     }
     const scores = d1Scores(workerEnv.SCORES);
     await scores.record(`guild-x`, [

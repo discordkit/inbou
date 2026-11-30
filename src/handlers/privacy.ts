@@ -152,10 +152,13 @@ const countAll = async (
  * opt out of, and nothing to erase.
  */
 export const alwaysTracked: PrivacyPort = {
-  isTracked: async () => Promise.resolve(true),
-  setTracking: async () => Promise.resolve(),
-  preview: async () => Promise.resolve([]),
-  forget: async () => Promise.resolve([])
+  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
+  isTracked: async () => true,
+  setTracking: async () => {},
+  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
+  preview: async () => [],
+  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
+  forget: async () => []
 };
 
 /** The `WHERE` fragment and bindings a scope implies. */
