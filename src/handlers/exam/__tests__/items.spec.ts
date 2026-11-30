@@ -98,20 +98,20 @@ describe(`markup`, () => {
   });
 });
 
-describe(`the scoping hint`, () => {
-  const withOptions = (answer: string, wrong: string[]): FormItem =>
-    item({
-      slots: [
-        {
-          answer,
-          wrong,
-          difficulty: 1,
-          points: [`particle-de-means`],
-          note: `n`
-        }
-      ]
-    });
+const withOptions = (answer: string, wrong: string[]): FormItem =>
+  item({
+    slots: [
+      {
+        answer,
+        wrong,
+        difficulty: 1,
+        points: [`particle-de-means`],
+        note: `n`
+      }
+    ]
+  });
 
+describe(`the scoping hint`, () => {
   it(`points out an ending every option shares`, () => {
     // WHY: four options all ending in です make the student read です four
     // times, and lengthen the timer for nothing. It belongs in the sentence.
@@ -261,19 +261,19 @@ describe(`the item checks`, () => {
   });
 });
 
-describe(`★ items`, () => {
-  const compose = (overrides: Partial<ComposeItem> = {}): ComposeItem => ({
-    id: `n5-b2-0001`,
-    type: `compose`,
-    status: `draft`,
-    sentence: `この / かばん/は / わたし/の / です。`,
-    en: `This bag is mine.`,
-    windows: [
-      { start: 1, difficulty: 1, points: [`particle-de-means`], note: `n` }
-    ],
-    ...overrides
-  });
+const compose = (overrides: Partial<ComposeItem> = {}): ComposeItem => ({
+  id: `n5-b2-0001`,
+  type: `compose`,
+  status: `draft`,
+  sentence: `この / かばん/は / わたし/の / です。`,
+  en: `This bag is mine.`,
+  windows: [
+    { start: 1, difficulty: 1, points: [`particle-de-means`], note: `n` }
+  ],
+  ...overrides
+});
 
+describe(`★ items`, () => {
   it(`keeps the spacing written around each slash`, () => {
     // WHY: the reveal shows the sentence as the paper spaces it. Spaces
     // around a / are the only record of where a phrase ends.
@@ -331,11 +331,27 @@ describe(`★ items`, () => {
   });
 });
 
+/** Four blanks, each on its own point, with words between them. */
+const passage = (text: string, points: string[]): PassageItem => ({
+  id: `n5-b3-0001`,
+  type: `passage`,
+  status: `draft`,
+  text,
+  en: `English.`,
+  blanks: points.map((point) => ({
+    answer: `で`,
+    wrong: [`を`, `が`, `と`],
+    difficulty: 1 as const,
+    points: [point],
+    note: `n`
+  }))
+});
+
 describe(`passage items`, () => {
   it(`checks the intro's kanji as well as the passage's`, () => {
     // WHY: the intro is shown above the passage. A kanji there without a
     // reading is as unreadable as one in the passage.
-    const passage: PassageItem = {
+    const withIntro: PassageItem = {
       id: `n5-b3-0001`,
       type: `passage`,
       status: `draft`,
@@ -350,27 +366,12 @@ describe(`passage items`, () => {
         note: `n`
       }))
     };
-    const problems = itemProblems(passage, POINTS);
+    const problems = itemProblems(withIntro, POINTS);
     expect(
       problems.some((p) => p.includes(`intro: kanji 先 has no reading`))
     ).toBe(true);
   });
 
-  /** Four blanks, each on its own point, with words between them. */
-  const passage = (text: string, points: string[]): PassageItem => ({
-    id: `n5-b3-0001`,
-    type: `passage`,
-    status: `draft`,
-    text,
-    en: `English.`,
-    blanks: points.map((point) => ({
-      answer: `で`,
-      wrong: [`を`, `が`, `と`],
-      difficulty: 1 as const,
-      points: [point],
-      note: `n`
-    }))
-  });
   const FOUR = [
     `particle-de-means`,
     `particle-de-place`,
@@ -411,49 +412,87 @@ describe(`passage items`, () => {
   });
 });
 
-describe(`reading items`, () => {
-  const short = (overrides: Partial<ShortItem> = {}): ShortItem => ({
-    id: `n5-d4-0001`,
-    type: `short`,
-    status: `draft`,
-    text: `{今日|きょう}は 6{時|じ}に {帰|かえ}ります。`,
-    en: `I will be home at six today.`,
+const short = (overrides: Partial<ShortItem> = {}): ShortItem => ({
+  id: `n5-d4-0001`,
+  type: `short`,
+  status: `draft`,
+  text: `{今日|きょう}は 6{時|じ}に {帰|かえ}ります。`,
+  en: `I will be home at six today.`,
+  questions: [
+    {
+      question: `{何時|なんじ}に {帰|かえ}りますか。`,
+      options: [`5{時|じ}`, `6{時|じ}`, `7{時|じ}`, `8{時|じ}`],
+      answer: 2,
+      difficulty: 1,
+      note: `6{時|じ}に {帰|かえ}ります.`
+    }
+  ],
+  ...overrides
+});
+
+const infoOf = (material: Material): InfoItem => ({
+  id: `n5-d6-0001`,
+  type: `info`,
+  status: `draft`,
+  material,
+  en: `Bus times.`,
+  questions: [
+    {
+      question: `{何時|なんじ}の バスに {乗|の}りますか。`,
+      answer: `8:10`,
+      wrong: [
+        { option: `7:40`, why: `too early` },
+        { option: `8:40`, why: `too late` },
+        { option: `9:10`, why: `much too late` }
+      ],
+      difficulty: 2,
+      note: `n`
+    }
+  ]
+});
+
+const info = (blocks: Sheet[`blocks`]): InfoItem =>
+  infoOf({ kind: `notice`, title: `バスの {時間|じかん}`, blocks });
+
+const asked = (
+  answer: string,
+  wrong: Option[]
+): ShortItem[`questions`][number] => ({
+  question: `どう しますか。`,
+  answer,
+  wrong,
+  difficulty: 1,
+  note: `n`
+});
+
+const explained = (difficulty: 1 | 2 | 3): ShortItem =>
+  short({
+    questions: [
+      {
+        ...asked(`バスで`, [
+          { option: `{電車|でんしゃ}で`, why: `no train` },
+          `あるいて`,
+          { option: `タクシーで`, why: `no taxi` }
+        ]),
+        difficulty
+      }
+    ]
+  });
+
+const ordered = (options: Option[]): ShortItem =>
+  short({
     questions: [
       {
         question: `{何時|なんじ}に {帰|かえ}りますか。`,
-        options: [`5{時|じ}`, `6{時|じ}`, `7{時|じ}`, `8{時|じ}`],
+        options,
         answer: 2,
-        difficulty: 1,
-        note: `6{時|じ}に {帰|かえ}ります.`
-      }
-    ],
-    ...overrides
-  });
-
-  const infoOf = (material: Material): InfoItem => ({
-    id: `n5-d6-0001`,
-    type: `info`,
-    status: `draft`,
-    material,
-    en: `Bus times.`,
-    questions: [
-      {
-        question: `{何時|なんじ}の バスに {乗|の}りますか。`,
-        answer: `8:10`,
-        wrong: [
-          { option: `7:40`, why: `too early` },
-          { option: `8:40`, why: `too late` },
-          { option: `9:10`, why: `much too late` }
-        ],
         difficulty: 2,
         note: `n`
       }
     ]
   });
 
-  const info = (blocks: Sheet[`blocks`]): InfoItem =>
-    infoOf({ kind: `notice`, title: `バスの {時間|じかん}`, blocks });
-
+describe(`reading items`, () => {
   type Receipt = Extract<Material, { kind: `receipt` }>;
   const till = (overrides: Partial<Receipt> = {}): Receipt => ({
     kind: `receipt`,
@@ -466,17 +505,6 @@ describe(`reading items`, () => {
     paid: { label: `おあずかり`, amount: 300 },
     change: { label: `おつり`, amount: 20 },
     ...overrides
-  });
-
-  const asked = (
-    answer: string,
-    wrong: Option[]
-  ): ShortItem[`questions`][number] => ({
-    question: `どう しますか。`,
-    answer,
-    wrong,
-    difficulty: 1,
-    note: `n`
   });
 
   it(`passes a well-formed text and a well-formed picture`, () => {
@@ -541,19 +569,6 @@ describe(`reading items`, () => {
 
   it(`asks a medium or hard question to say why each wrong option is wrong`, () => {
     // WHY: reading is comprehension, not a grammar point. A student who chose a wrong option at medium or hard needs to see what in the text rules it out; an easy question's note, which says what was asked, is enough.
-    const explained = (difficulty: 1 | 2 | 3): ShortItem =>
-      short({
-        questions: [
-          {
-            ...asked(`バスで`, [
-              { option: `{電車|でんしゃ}で`, why: `no train` },
-              `あるいて`,
-              { option: `タクシーで`, why: `no taxi` }
-            ]),
-            difficulty
-          }
-        ]
-      });
     expect(itemProblems(explained(1), POINTS)).toEqual([]);
     for (const difficulty of [2, 3] as const) {
       expect(itemProblems(explained(difficulty), POINTS)).toEqual([
@@ -564,18 +579,6 @@ describe(`reading items`, () => {
 
   it(`asks for the whys of an ordered question's wrong options, never its answer's`, () => {
     // WHY: an ordered question keeps all four options in one list, so the answer sits among them. A why on the answer would tell the student the right option is wrong.
-    const ordered = (options: Option[]): ShortItem =>
-      short({
-        questions: [
-          {
-            question: `{何時|なんじ}に {帰|かえ}りますか。`,
-            options,
-            answer: 2,
-            difficulty: 2,
-            note: `n`
-          }
-        ]
-      });
     expect(
       itemProblems(
         ordered([
@@ -634,7 +637,7 @@ describe(`reading items`, () => {
       meaning: `by`,
       tofugu: `particle-de`
     };
-    const item = short({
+    const reading = short({
       questions: [
         {
           ...asked(`バスで`, [`あるいて`, `{電車|でんしゃ}で`, `タクシーで`]),
@@ -642,7 +645,7 @@ describe(`reading items`, () => {
         }
       ]
     });
-    expect(Object.keys(reviewLinksOf([point], [item]))).toEqual([
+    expect(Object.keys(reviewLinksOf([point], [reading]))).toEqual([
       `particle-de-means`
     ]);
   });
@@ -868,64 +871,67 @@ describe(`reading items`, () => {
   });
 });
 
-describe(`vocabulary items`, () => {
-  const kanji = (overrides: Partial<KanjiItem> = {}): KanjiItem => ({
-    id: `n5-g1-0001`,
-    type: `kanji`,
-    status: `draft`,
-    word: `先週`,
-    sentence: `__先週__ うみへ いきました。`,
-    en: `I went to the sea last week.`,
-    answer: `せんしゅう`,
-    wrong: [`せんしゅ`, `せんじゅう`, `さきしゅう`],
-    difficulty: 1,
-    note: `This asks the reading of 先週.`,
-    ...overrides
-  });
-  const spelling = (overrides: Partial<SpellingItem> = {}): SpellingItem => ({
-    id: `n5-g2-0001`,
-    type: `spelling`,
-    status: `draft`,
-    word: `学校`,
-    sentence: `ヤンさんの __がっこう__は どこですか。`,
-    en: `Where is Yan's school?`,
-    answer: `学校`,
-    wrong: [`学枚`, `字校`, `字枚`],
-    difficulty: 1,
-    note: `校 is the school; 枚 counts flat things.`,
-    ...overrides
-  });
-  const context = (overrides: Partial<ContextItem> = {}): ContextItem => ({
-    id: `n5-g3-0001`,
-    type: `context`,
-    status: `draft`,
-    sentence: `さむいですから、まどを ${BLANK} ください。`,
-    en: `It is cold, so please close the window.`,
-    answer: `しめて`,
-    wrong: [`あけて`, `つけて`, `きって`],
-    difficulty: 1,
-    note: `A cold room wants the window shut.`,
-    ...overrides
-  });
-  const paraphrase = (
-    overrides: Partial<ParaphraseItem> = {}
-  ): ParaphraseItem => ({
-    id: `n5-g4-0001`,
-    type: `paraphrase`,
-    status: `draft`,
-    sentence: `あには えいごの きょうしです。`,
-    en: `My older brother is an English teacher.`,
-    answer: `あには えいごを おしえて います。`,
-    wrong: [
-      `あには えいごを ならって います。`,
-      `あには えいごが すきです。`,
-      `あには えいごの がくせいです。`
-    ],
-    difficulty: 1,
-    note: `きょうし is a teacher: someone who teaches.`,
-    ...overrides
-  });
+const kanji = (overrides: Partial<KanjiItem> = {}): KanjiItem => ({
+  id: `n5-g1-0001`,
+  type: `kanji`,
+  status: `draft`,
+  word: `先週`,
+  sentence: `__先週__ うみへ いきました。`,
+  en: `I went to the sea last week.`,
+  answer: `せんしゅう`,
+  wrong: [`せんしゅ`, `せんじゅう`, `さきしゅう`],
+  difficulty: 1,
+  note: `This asks the reading of 先週.`,
+  ...overrides
+});
 
+const spelling = (overrides: Partial<SpellingItem> = {}): SpellingItem => ({
+  id: `n5-g2-0001`,
+  type: `spelling`,
+  status: `draft`,
+  word: `学校`,
+  sentence: `ヤンさんの __がっこう__は どこですか。`,
+  en: `Where is Yan's school?`,
+  answer: `学校`,
+  wrong: [`学枚`, `字校`, `字枚`],
+  difficulty: 1,
+  note: `校 is the school; 枚 counts flat things.`,
+  ...overrides
+});
+
+const context = (overrides: Partial<ContextItem> = {}): ContextItem => ({
+  id: `n5-g3-0001`,
+  type: `context`,
+  status: `draft`,
+  sentence: `さむいですから、まどを ${BLANK} ください。`,
+  en: `It is cold, so please close the window.`,
+  answer: `しめて`,
+  wrong: [`あけて`, `つけて`, `きって`],
+  difficulty: 1,
+  note: `A cold room wants the window shut.`,
+  ...overrides
+});
+
+const paraphrase = (
+  overrides: Partial<ParaphraseItem> = {}
+): ParaphraseItem => ({
+  id: `n5-g4-0001`,
+  type: `paraphrase`,
+  status: `draft`,
+  sentence: `あには えいごの きょうしです。`,
+  en: `My older brother is an English teacher.`,
+  answer: `あには えいごを おしえて います。`,
+  wrong: [
+    `あには えいごを ならって います。`,
+    `あには えいごが すきです。`,
+    `あには えいごの がくせいです。`
+  ],
+  difficulty: 1,
+  note: `きょうし is a teacher: someone who teaches.`,
+  ...overrides
+});
+
+describe(`vocabulary items`, () => {
   it(`passes a well-formed item of each type`, () => {
     for (const each of [kanji(), spelling(), context(), paraphrase()]) {
       expect(itemProblems(each, POINTS)).toEqual([]);
@@ -1055,6 +1061,34 @@ describe(`vocabulary items`, () => {
   });
 });
 
+const read = (overrides: Partial<KanjiItem> = {}): KanjiItem => ({
+  id: `n5-g1-0001`,
+  type: `kanji`,
+  status: `draft`,
+  word: `大人`,
+  sentence: `__大人__の きっぷは いくらですか。`,
+  en: `How much is an adult ticket?`,
+  answer: `おとな`,
+  wrong: [`おおと`, `おとうな`, `おどな`],
+  difficulty: 1,
+  note: `n`,
+  ...overrides
+});
+
+const spell = (overrides: Partial<SpellingItem> = {}): SpellingItem => ({
+  id: `n5-g2-0001`,
+  type: `spelling`,
+  status: `draft`,
+  word: `橋`,
+  sentence: `この __はし__を わたります。`,
+  en: `I cross this bridge.`,
+  answer: `橋`,
+  wrong: [`矯`, `槁`, `喬`],
+  difficulty: 1,
+  note: `n`,
+  ...overrides
+});
+
 describe(`the word list`, () => {
   const LIST: VocabList = {
     source: `test`,
@@ -1073,33 +1107,6 @@ describe(`the word list`, () => {
       港: [`みなと`]
     }
   };
-  const read = (overrides: Partial<KanjiItem> = {}): KanjiItem => ({
-    id: `n5-g1-0001`,
-    type: `kanji`,
-    status: `draft`,
-    word: `大人`,
-    sentence: `__大人__の きっぷは いくらですか。`,
-    en: `How much is an adult ticket?`,
-    answer: `おとな`,
-    wrong: [`おおと`, `おとうな`, `おどな`],
-    difficulty: 1,
-    note: `n`,
-    ...overrides
-  });
-  const spell = (overrides: Partial<SpellingItem> = {}): SpellingItem => ({
-    id: `n5-g2-0001`,
-    type: `spelling`,
-    status: `draft`,
-    word: `橋`,
-    sentence: `この __はし__を わたります。`,
-    en: `I cross this bridge.`,
-    answer: `橋`,
-    wrong: [`矯`, `槁`, `喬`],
-    difficulty: 1,
-    note: `n`,
-    ...overrides
-  });
-
   it(`passes words on the list, read and written as JMdict has them`, () => {
     expect(wordProblems([read(), spell()], LIST)).toEqual([]);
   });

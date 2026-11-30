@@ -85,7 +85,7 @@ const DECKS = [`bunpou`, `dokkai`, `goi`];
 const items = DECKS.flatMap((deck) =>
   readdirSync(`${ROOT}/${deck}`)
     .filter((file) => file.endsWith(`.yaml`))
-    .sort()
+    .toSorted()
     .flatMap((file) =>
       parseOrExit(
         itemsSchema,

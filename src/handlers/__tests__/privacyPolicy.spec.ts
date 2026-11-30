@@ -23,7 +23,7 @@ const stored = (): { tables: string[]; columns: string[] } => {
   for (const file of readdirSync(`migrations`).filter((n) =>
     n.endsWith(`.sql`)
   )) {
-    const sql = readFileSync(`migrations/${file}`, `utf8`).replace(
+    const sql = readFileSync(`migrations/${file}`, `utf8`).replaceAll(
       /--.*$/gmu,
       ``
     );
@@ -33,8 +33,8 @@ const stored = (): { tables: string[]; columns: string[] } => {
       const table = match.groups?.table ?? ``;
       tables.push(table);
       for (const line of (match.groups?.body ?? ``).split(`,`)) {
-        const column = /^\s*(?<name>\w+)\s+(TEXT|INTEGER)/iu.exec(line)?.groups
-          ?.name;
+        const column = /^\s*(?<name>\w+)\s+(?:TEXT|INTEGER)/iu.exec(line)
+          ?.groups?.name;
         // Composite key declarations are not columns.
         if (column !== undefined && column.toUpperCase() !== `PRIMARY`) {
           columns.push(column);
@@ -46,7 +46,7 @@ const stored = (): { tables: string[]; columns: string[] } => {
     // case this check exists for. Missing it made the whole test vacuous
     // against the most likely change.
     for (const match of sql.matchAll(
-      /ALTER\s+TABLE\s+\w+\s+ADD\s+(?:COLUMN\s+)?(?<name>\w+)\s+(TEXT|INTEGER)/giu
+      /ALTER\s+TABLE\s+\w+\s+ADD\s+(?:COLUMN\s+)?(?<name>\w+)\s+(?:TEXT|INTEGER)/giu
     )) {
       const column = match.groups?.name;
       if (column !== undefined) columns.push(column);
@@ -56,7 +56,7 @@ const stored = (): { tables: string[]; columns: string[] } => {
 };
 
 /** How a column reads in prose: `last_played` -> "last played". */
-const asProse = (column: string): string => column.replace(/_/gu, ` `);
+const asProse = (column: string): string => column.replaceAll(`_`, ` `);
 
 describe(`the privacy policy against what is stored`, () => {
   it(`finds the migrations, so this cannot pass vacuously`, () => {

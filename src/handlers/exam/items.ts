@@ -132,7 +132,7 @@ export const passageItemSchema = v.strictObject({
   /** The situation, above the passage: who wrote it, and for what. */
   intro: v.optional(text),
   /** Blanks are `（n）`, numbered by slot, as in 問題1. */
-  text: text,
+  text,
   /** The whole passage in English, shown after its last question. */
   en: text,
   /** Four or more. A test asks four and shows the rest filled in. */
@@ -214,7 +214,7 @@ export const shortItemSchema = v.strictObject({
   status: v.picklist([`draft`, `reviewed`]),
   /** Above the text: the setting and who reads it, such as （{学校|がっこう}で）. */
   intro: v.optional(text),
-  text: text,
+  text,
   /** The text in English, shown at the reveal. */
   en: text,
   questions: v.pipe(v.array(readingQuestionSchema), v.minLength(1))
@@ -226,7 +226,7 @@ export const midItemSchema = v.strictObject({
   type: v.literal(`mid`),
   status: v.picklist([`draft`, `reviewed`]),
   intro: v.optional(text),
-  text: text,
+  text,
   en: text,
   /**
    * In the order the text answers them. A test asks two and keeps this order, as the paper does, so each must stand alone: no question may give another's answer away.
@@ -802,33 +802,41 @@ export const tofuguUrl = (page: string): string => {
 /** Every grammar point an item tests, across its slots, windows or blanks. */
 export const pointsOf = (item: Item): string[] => {
   switch (item.type) {
-    case `form`:
+    case `form`: {
       return item.slots.flatMap((unit) => unit.points);
-    case `compose`:
+    }
+    case `compose`: {
       return item.windows.flatMap((unit) => unit.points);
-    case `passage`:
+    }
+    case `passage`: {
       return item.blanks.flatMap((unit) => unit.points);
+    }
     // Reading tests reading. A question names a point only where one decides it.
     case `short`:
     case `mid`:
-    case `info`:
+    case `info`: {
       return item.questions.flatMap((question) => question.points ?? []);
+    }
     // Vocabulary tests words, not grammar.
     case `kanji`:
     case `spelling`:
     case `context`:
-    case `paraphrase`:
+    case `paraphrase`: {
       return [];
+    }
+    // no default
   }
 };
 
-/**
- * A picture's material as markup, one line per line of the picture.
- *
- * The one text form of the picture: its alt text, the readings line under it, and its share of the timer all come from here, so none can drift from what the picture shows.
- */
-export const materialMarkup = (material: Material): string =>
-  materialLines(material).join(`\n`);
+const optional = (more: readonly string[] | undefined): readonly string[] =>
+  more ?? [];
+
+/** A price as a till prints it: ¥1,200. */
+export const yen = (amount: number): string =>
+  `¥${amount.toLocaleString(`en-US`)}`;
+
+/** How a box on a form reads aloud: ticked or not. */
+export const CHECKS = { on: `☑`, off: `☐` } as const;
 
 const blockLines = (block: Block): string[] =>
   `text` in block
@@ -844,19 +852,9 @@ const blockLines = (block: Block): string[] =>
           ])
         : block.panels.flatMap((panel) => [panel.head, ...panel.lines]);
 
-/** A price as a till prints it: ¥1,200. */
-export const yen = (amount: number): string =>
-  `¥${amount.toLocaleString(`en-US`)}`;
-
-/** How a box on a form reads aloud: ticked or not. */
-export const CHECKS = { on: `☑`, off: `☐` } as const;
-
-const optional = (more: readonly string[] | undefined): readonly string[] =>
-  more ?? [];
-
 const materialLines = (material: Material): string[] => {
   switch (material.kind) {
-    case `stop-timetable`:
+    case `stop-timetable`: {
       return [
         material.stop,
         material.bound,
@@ -867,7 +865,8 @@ const materialLines = (material: Material): string[] => {
         ),
         ...optional(material.notes)
       ];
-    case `departure-board`:
+    }
+    case `departure-board`: {
       return [
         material.head.join(` `),
         ...material.rows.map(
@@ -875,7 +874,8 @@ const materialLines = (material: Material): string[] => {
         ),
         ...optional(material.note === undefined ? [] : [material.note])
       ];
-    case `route-search`:
+    }
+    case `route-search`: {
       return [
         `${material.from} → ${material.to}`,
         material.when,
@@ -886,7 +886,8 @@ const materialLines = (material: Material): string[] => {
           ...(route.tags === undefined ? [] : [route.tags.join(` `)])
         ])
       ];
-    case `fare-chart`:
+    }
+    case `fare-chart`: {
       return [
         material.title,
         ...material.stations.map(
@@ -894,11 +895,13 @@ const materialLines = (material: Material): string[] => {
         ),
         ...optional(material.notes)
       ];
-    case `station-signs`:
+    }
+    case `station-signs`: {
       return material.signs.map(
         (sign) => `${ARROWS[sign.arrow]} ${sign.lines.join(` `)}`
       );
-    case `receipt`:
+    }
+    case `receipt`: {
       return [
         material.store,
         ...optional(material.head),
@@ -908,7 +911,8 @@ const materialLines = (material: Material): string[] => {
         ),
         ...optional(material.foot)
       ];
-    case `machine`:
+    }
+    case `machine`: {
       return [
         material.title,
         ...material.groups.flatMap((group) => [
@@ -921,7 +925,8 @@ const materialLines = (material: Material): string[] => {
         ]),
         ...optional(material.notes)
       ];
-    case `stamp-card`:
+    }
+    case `stamp-card`: {
       return [
         material.shop,
         material.title,
@@ -931,14 +936,16 @@ const materialLines = (material: Material): string[] => {
         ),
         ...optional(material.notes)
       ];
-    case `ticket`:
+    }
+    case `ticket`: {
       return [
         material.venue,
         material.title,
         ...material.fields.map((field) => `${field.label} ${field.value}`),
         ...optional(material.stub)
       ];
-    case `calendar`:
+    }
+    case `calendar`: {
       return [
         material.title,
         `1: ${material.week[material.first] ?? ``}`,
@@ -952,7 +959,8 @@ const materialLines = (material: Material): string[] => {
         material.week.join(` `),
         ...optional(material.notes)
       ];
-    case `weather`:
+    }
+    case `weather`: {
       return [
         material.title,
         material.labels.join(` / `),
@@ -962,7 +970,8 @@ const materialLines = (material: Material): string[] => {
         ),
         ...optional(material.notes)
       ];
-    case `medicine-bag`:
+    }
+    case `medicine-bag`: {
       return [
         material.clinic,
         material.patient,
@@ -977,7 +986,8 @@ const materialLines = (material: Material): string[] => {
         material.days,
         ...optional(material.notes)
       ];
-    case `form`:
+    }
+    case `form`: {
       return [
         material.title,
         ...optional(material.head),
@@ -992,7 +1002,8 @@ const materialLines = (material: Material): string[] => {
         ]),
         ...optional(material.foot)
       ];
-    case `chat`:
+    }
+    case `chat`: {
       return [
         material.room,
         ...optional(material.day === undefined ? [] : [material.day]),
@@ -1000,6 +1011,7 @@ const materialLines = (material: Material): string[] => {
           (message) => `${message.from} ${message.time}: ${message.text}`
         )
       ];
+    }
     case `notice`:
     case `sign`:
     case `signboard`:
@@ -1009,15 +1021,25 @@ const materialLines = (material: Material): string[] => {
     case `flyer`:
     case `whiteboard`:
     case `directory`:
-    case `timetable`:
+    case `timetable`: {
       return [
         ...optional(material.head),
         material.title,
         ...material.blocks.flatMap(blockLines),
         ...optional(material.foot)
       ];
+    }
+    // no default
   }
 };
+
+/**
+ * A picture's material as markup, one line per line of the picture.
+ *
+ * The one text form of the picture: its alt text, the readings line under it, and its share of the timer all come from here, so none can drift from what the picture shows.
+ */
+export const materialMarkup = (material: Material): string =>
+  materialLines(material).join(`\n`);
 
 /**
  * The review link for every point an item uses, by point id.
@@ -1252,9 +1274,9 @@ const slotProblems = (
   const problems: string[] = [];
   const parts = partsOf(slot.answer).length;
 
-  if (blanks === 0)
+  if (blanks === 0) {
     problems.push(`${at}: no （${String(number)}） in the text`);
-  else if (blanks !== parts) {
+  } else if (blanks !== parts) {
     problems.push(
       `${at}: ${String(blanks)} blanks but the answer has ${String(parts)} parts`
     );
@@ -1383,20 +1405,22 @@ const passageBlankProblems = (item: PassageItem): string[] => {
     for (const point of blank.points) {
       const earlier = first.get(point);
       if (earlier === undefined) first.set(point, index + 1);
-      else
+      else {
         problems.push(
           `${item.id}: blanks （${String(earlier)}） and （${String(index + 1)}） both test ${point}`
         );
+      }
     }
   });
-  const marks = [...item.text.matchAll(/（(\d+)）/gu)];
+  const marks = [...item.text.matchAll(/（\d+）/gu)];
   marks.slice(1).forEach((mark, index) => {
     const before = marks[index];
     const gap = item.text.slice(before.index + before[0].length, mark.index);
-    if (gap.replace(/[\s、。「」]/gu, ``) === ``)
+    if (gap.replaceAll(/[\s、。「」]/gu, ``) === ``) {
       problems.push(
         `${item.id}: blanks ${before[0]} and ${mark[0]} sit side by side`
       );
+    }
   });
   return problems;
 };
@@ -1508,7 +1532,7 @@ const stringsOf = (
 /** What the schema cannot see: sums that must add up, rows that must fill their columns. */
 const structureProblems = (material: Material, where: string): string[] => {
   switch (material.kind) {
-    case `stop-timetable`:
+    case `stop-timetable`: {
       return [
         ...material.rows.flatMap((row) =>
           row.minutes.length === material.columns.length
@@ -1524,10 +1548,12 @@ const structureProblems = (material: Material, where: string): string[] => {
           ? []
           : [`${where}: the hours must run in order`])
       ];
-    case `fare-chart`:
+    }
+    case `fare-chart`: {
       return material.stations.filter((station) => station.here).length === 1
         ? []
         : [`${where}: mark exactly one station as the one you are at`];
+    }
     case `receipt`: {
       const sum = material.items.reduce((all, item) => all + item.price, 0);
       const { total, paid, change } = material;
@@ -1568,7 +1594,7 @@ const structureProblems = (material: Material, where: string): string[] => {
           : [`${where}: a day is marked twice`])
       ];
     }
-    case `stamp-card`:
+    case `stamp-card`: {
       return [
         ...(material.stamped <= material.slots
           ? []
@@ -1583,6 +1609,7 @@ const structureProblems = (material: Material, where: string): string[] => {
               ]
         )
       ];
+    }
     case `departure-board`:
     case `route-search`:
     case `station-signs`:
@@ -1591,8 +1618,9 @@ const structureProblems = (material: Material, where: string): string[] => {
     case `weather`:
     case `medicine-bag`:
     case `form`:
-    case `chat`:
+    case `chat`: {
       return [];
+    }
     case `notice`:
     case `sign`:
     case `signboard`:
@@ -1602,7 +1630,7 @@ const structureProblems = (material: Material, where: string): string[] => {
     case `flyer`:
     case `whiteboard`:
     case `directory`:
-    case `timetable`:
+    case `timetable`: {
       return material.blocks.flatMap((block, index) => {
         if (!(`table` in block)) return [];
         const { head, rows } = block.table;
@@ -1614,6 +1642,8 @@ const structureProblems = (material: Material, where: string): string[] => {
               ]
         );
       });
+    }
+    // no default
   }
 };
 
@@ -1638,7 +1668,7 @@ const questionsProblems = (
   );
 
 /** A 漢字読み or 表記 question's underlined word: `__半分__`. */
-const TARGET = /__([^_]+)__/gu;
+const TARGET = /__(?<word>[^_]+)__/gu;
 /** What a 漢字読み answer is written in: the paper asks for it ひらがなで. */
 const HIRAGANA = /^\p{Script=Hiragana}+$/u;
 
@@ -1650,14 +1680,14 @@ export const targetsOf = (sentence: string): string[] =>
 export const withTarget = (
   sentence: string,
   show: (word: string) => string
-): string => sentence.replace(TARGET, (_, word: string) => show(word));
+): string => sentence.replaceAll(TARGET, (_, word: string) => show(word));
 
 /** A vocabulary sentence without its underlined word. */
 const outsideTargets = (sentence: string): string =>
   sentence.replaceAll(TARGET, ``);
 
-const kanjiIn = (text: string): string[] =>
-  text.match(/\p{Script=Han}/gu) ?? [];
+const kanjiIn = (value: string): string[] =>
+  value.match(/\p{Script=Han}/gu) ?? [];
 
 /**
  * What is mechanically wrong with a Section 1 item.
@@ -1753,13 +1783,15 @@ const vocabProblems = (item: VocabItem): string[] => {
       break;
     }
     case `context`:
-    case `paraphrase`:
+    case `paraphrase`: {
       for (const char of options.flatMap(kanjiIn)) {
         problems.push(
           `${where}: kanji ${char} in an option; Section 1 writes these in kana`
         );
       }
       break;
+    }
+    // no default
   }
   return problems;
 };
@@ -1769,11 +1801,13 @@ export const itemProblems = (
   points: ReadonlySet<string>
 ): string[] => {
   switch (item.type) {
-    case `form`:
+    case `form`: {
       return blankedProblems(item.sentence, item.slots, points, item.id);
-    case `compose`:
+    }
+    case `compose`: {
       return composeProblems(item, points);
-    case `passage`:
+    }
+    case `passage`: {
       return [
         ...(item.intro === undefined
           ? []
@@ -1781,8 +1815,9 @@ export const itemProblems = (
         ...blankedProblems(item.text, item.blanks, points, item.id),
         ...passageBlankProblems(item)
       ];
+    }
     case `short`:
-    case `mid`:
+    case `mid`: {
       return [
         ...(item.intro === undefined
           ? []
@@ -1790,16 +1825,20 @@ export const itemProblems = (
         ...readingMarkupProblems(item.text, item.id),
         ...questionsProblems(item.questions, points, item.id)
       ];
-    case `info`:
+    }
+    case `info`: {
       return [
         ...materialProblems(item.material, item.id),
         ...questionsProblems(item.questions, points, item.id)
       ];
+    }
     case `kanji`:
     case `spelling`:
     case `context`:
-    case `paraphrase`:
+    case `paraphrase`: {
       return vocabProblems(item);
+    }
+    // no default
   }
 };
 
@@ -1924,12 +1963,12 @@ export const corpusProblems = (items: readonly Item[]): string[] => {
 const sharedEnding = (texts: readonly string[]): string => {
   const [first = ``, ...rest] = texts;
   let length = first.length;
-  for (const text of rest) {
+  for (const entry of rest) {
     let same = 0;
     while (
       same < length &&
-      same < text.length &&
-      text[text.length - 1 - same] === first[first.length - 1 - same]
+      same < entry.length &&
+      entry[entry.length - 1 - same] === first[first.length - 1 - same]
     ) {
       same += 1;
     }
@@ -1986,11 +2025,11 @@ export const itemHints = (item: Item): string[] => {
     ...pools.flatMap(({ label, options, words }) => {
       const shared = sharedEnding(options.map(plain));
       const space = shared.indexOf(` `);
-      const ending = !words
-        ? shared
-        : space === -1
+      const ending = words
+        ? space === -1
           ? ``
-          : shared.slice(space + 1);
+          : shared.slice(space + 1)
+        : shared;
       return ending === ``
         ? []
         : [

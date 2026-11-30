@@ -371,7 +371,7 @@ export const resultsOf = (context: ExamContext): Result[] => {
       }
       return { userId, points, max, correct, asked: questions.length };
     })
-    .sort((a, b) => b.points - a.points || b.correct - a.correct);
+    .toSorted((a, b) => b.points - a.points || b.correct - a.correct);
 };
 
 /** One player's answer to every closed question, for their private results. */
@@ -447,6 +447,11 @@ export interface VoteResult {
   voters?: number;
 }
 
+/** How many players have answered anything in these ballots. */
+const playersIn = (ballots: ExamContext[`votes`]): number =>
+  new Set(Object.values(ballots).flatMap((ballot) => Object.keys(ballot ?? {})))
+    .size;
+
 /**
  * Apply a vote, if it may count.
  *
@@ -488,10 +493,6 @@ export const castVote = (
     ...(explains && vote.reply !== undefined ? { reply: vote.reply } : {})
   });
 
-  const playersIn = (ballots: ExamContext[`votes`]): number =>
-    new Set(
-      Object.values(ballots).flatMap((ballot) => Object.keys(ballot ?? {}))
-    ).size;
   const players = playersIn(actor.getSnapshot().context.votes);
   return {
     outcome: hadVoted ? `changed` : `recorded`,

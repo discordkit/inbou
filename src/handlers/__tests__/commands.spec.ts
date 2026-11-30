@@ -24,17 +24,24 @@ const script = readFileSync(`scripts/register-commands.mjs`, `utf8`);
 
 /** The `settingOptions` array, as name -> description. */
 const registered = (): Record<string, string> => {
-  const block = /const settingOptions = \[(.*?)^\];/msu.exec(script)?.[1] ?? ``;
+  const block =
+    /const settingOptions = \[(?<block>.*?)^\];/msu.exec(script)?.groups
+      ?.block ?? ``;
   const found: Record<string, string> = {};
   for (const match of block.matchAll(
     /name: `(?<name>[^`]+)`,\s*description: `(?<description>[^`]+)`/gu
   )) {
     const { name, description } = match.groups ?? {};
-    if (name !== undefined && description !== undefined)
+    if (name !== undefined && description !== undefined) {
       found[name] = description;
+    }
   }
   return found;
 };
+
+/** The numbers a description names, which is the part that must agree. */
+const numbersIn = (text: string): string =>
+  (text.match(/\d+/gu) ?? []).join(`,`);
 
 describe(`the options registered with Discord`, () => {
   it(`covers exactly the options the parser understands`, () => {
@@ -42,8 +49,8 @@ describe(`the options registered with Discord`, () => {
     // someone uses it; an option parsed but not registered cannot be typed at
     // all, because Discord rejects names it does not know. Either way the
     // mismatch only shows up in the channel.
-    expect(Object.keys(registered()).sort()).toEqual(
-      Object.keys(OPTION_HELP).sort()
+    expect(Object.keys(registered()).toSorted()).toEqual(
+      Object.keys(OPTION_HELP).toSorted()
     );
   });
 
@@ -97,12 +104,12 @@ describe(`the options registered with Discord`, () => {
     // Top-level entries only — a subcommand is nested inside one of these, and
     // the router reaches those through `invocation.subcommand`. Matched by
     // indentation, with `\r?` because the file is checked out with CRLF here.
-    const registered = [
+    const topLevel = [
       ...script.matchAll(/^ {2}\{\r?\n {4}name: `(?<name>[a-z]+)`/gmu)
     ].map((match) => match.groups?.name ?? ``);
 
-    expect(registered.length).toBeGreaterThan(0);
-    expect(registered.filter((name) => !routed.has(name))).toEqual([]);
+    expect(topLevel.length).toBeGreaterThan(0);
+    expect(topLevel.filter((name) => !routed.has(name))).toEqual([]);
   });
 });
 
@@ -127,7 +134,3 @@ describe(`what a deploy publishes`, () => {
     expect(script).toMatch(/guild && !forceGlobal/u);
   });
 });
-
-/** The numbers a description names, which is the part that must agree. */
-const numbersIn = (text: string): string =>
-  (text.match(/\d+/gu) ?? []).join(`,`);

@@ -91,7 +91,8 @@ for (const worker of WORKERS) {
     );
     failed = true;
   } else {
-    const size = /Total Upload: (.+)$/m.exec(output)?.[1] ?? `unknown`;
+    const size =
+      /Total Upload: (?<size>.+)$/m.exec(output)?.groups?.size ?? `unknown`;
     console.log(`${worker.name} Worker bundle is Node-free. ${size}`);
   }
 }

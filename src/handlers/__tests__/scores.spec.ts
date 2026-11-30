@@ -31,9 +31,10 @@ describe(`the leaderboard, against a real database`, () => {
     // `exec` takes one statement at a time, and the migration is several.
     for (const statement of schema
       .split(`;`)
-      .map((statement: string) => statement.replace(/^\s*--.*$/gmu, ``).trim())
-      .filter((statement: string) => statement !== ``)) {
-      await db().exec(statement.replace(/\s+/gu, ` `));
+      .map((line: string) => line.replaceAll(/^\s*--.*$/gmu, ``).trim())
+      .filter((line: string) => line !== ``)) {
+      // oxlint-disable-next-line no-await-in-loop -- in order: later statements use the tables earlier ones create
+      await db().exec(statement.replaceAll(/\s+/gu, ` `));
     }
   });
 

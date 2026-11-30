@@ -253,14 +253,6 @@ interface Spoils {
 /** Each item's spoils, worked out once: a test compares them many times, inside the Worker's CPU budget. */
 const SPOILS = new WeakMap<VocabItem, Spoils>();
 
-const spoilsOf = (item: VocabItem): Spoils => {
-  const known = SPOILS.get(item);
-  if (known !== undefined) return known;
-  const spoils = worked(item);
-  SPOILS.set(item, spoils);
-  return spoils;
-};
-
 const worked = (item: VocabItem): Spoils => {
   const options = [item.answer, ...item.wrong.map(optionText)];
   const shown = [
@@ -280,6 +272,14 @@ const worked = (item: VocabItem): Spoils => {
     : item.type === `spelling`
       ? { written: [item.answer], words: [], shown, options }
       : { written: [], words: [item.answer], shown, options };
+};
+
+const spoilsOf = (item: VocabItem): Spoils => {
+  const known = SPOILS.get(item);
+  if (known !== undefined) return known;
+  const spoils = worked(item);
+  SPOILS.set(item, spoils);
+  return spoils;
 };
 
 const spoils = (asks: Spoils, shows: Spoils): boolean =>
@@ -531,7 +531,7 @@ export const passageQuestions = (
   const order = blankOrder(item.text);
   const asked = shuffle(order, random)
     .slice(0, count)
-    .sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    .toSorted((a, b) => order.indexOf(a) - order.indexOf(b));
   const numberOf = (slot: number): number => firstNumber + asked.indexOf(slot);
   const answerOf = (slot: number): string =>
     item.blanks.at(slot - 1)?.answer ?? ``;
@@ -552,8 +552,9 @@ export const passageQuestions = (
 
   return asked.map((slot, position) => {
     const blank = item.blanks.at(slot - 1);
-    if (blank === undefined)
+    if (blank === undefined) {
       throw new Error(`${item.id} has no blank ${String(slot)}`);
+    }
     const { options, correct } = optionsFor(blank, random);
 
     return {
@@ -713,12 +714,13 @@ const vocabPrompts = (
   const target = (show: (word: string) => string): string =>
     withTarget(item.sentence, show);
   switch (item.type) {
-    case `kanji`:
+    case `kanji`: {
       return {
         prompt: item.sentence,
         answered: target((word) => `__{${word}|${item.answer}}__`)
       };
-    case `spelling`:
+    }
+    case `spelling`: {
       return {
         prompt: item.sentence,
         answered: target((word) =>
@@ -727,16 +729,20 @@ const vocabPrompts = (
             : `__${item.answer}__`
         )
       };
-    case `context`:
+    }
+    case `context`: {
       return {
         prompt: item.sentence,
         answered: item.sentence.replace(BLANK, `__${item.answer}__`)
       };
-    case `paraphrase`:
+    }
+    case `paraphrase`: {
       return {
         prompt: `__${item.sentence}__`,
         answered: `__${item.sentence}__`
       };
+    }
+    // no default
   }
 };
 
@@ -795,7 +801,7 @@ export const drawTogether = (
   levels: readonly Difficulty[],
   random: Random
 ): { item: MidItem; asked: number[] } | null => {
-  const wanted = [...levels].sort((a, b) => a - b);
+  const wanted = levels.toSorted((a, b) => a - b);
   const options = items
     .filter((item): item is MidItem => item.type === `mid`)
     .flatMap((item) =>
@@ -806,7 +812,7 @@ export const drawTogether = (
         // Sorted against sorted is the closest pairing of two lists of levels.
         const got = asked
           .map((index) => item.questions.at(index)?.difficulty ?? 1)
-          .sort((a, b) => a - b);
+          .toSorted((a, b) => a - b);
         const cost = got.reduce(
           (sum, level, k) => sum + Math.abs(level - (wanted.at(k) ?? level)),
           0

@@ -29,9 +29,9 @@ const context = {
 const fieldIds = (template: string): string[] =>
   [
     ...readFileSync(`.github/ISSUE_TEMPLATE/${template}`, `utf8`).matchAll(
-      /^\s*id:\s*(\S+)/gmu
+      /^\s*id:\s*(?<id>\S+)/gmu
     )
-  ].map((match) => match[1] ?? ``);
+  ].map((match) => match.groups?.id ?? ``);
 
 describe(`the pre-filled issue URL`, () => {
   it.each([

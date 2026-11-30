@@ -147,6 +147,66 @@ const examDepsFor = (env: Env, channelId: string): ExamDeps => ({
   quizRunning: async () => running(sessionFor(env, channelId))
 });
 
+/** Route one event. Failures are reported, never thrown: nobody is waiting for them. */
+const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
+  try {
+    switch (event.type) {
+      case `INTERACTION_CREATE`: {
+        const channelId = event.data.channelId ?? `dm`;
+        // Mock tests first; anything they do not recognise is the quiz's.
+        // A command outside a channel has no session to act on. The routers
+        // say so; the deps just need somewhere to point.
+        if (
+          await handleExamInteraction(examDepsFor(env, channelId), event.data)
+        ) {
+          break;
+        }
+        await handleCommand(commandDepsFor(env, channelId), event.data);
+        break;
+      }
+      case `MESSAGE_CREATE`: {
+        await handleMessage(depsFor(env, event.data.channelId), event.data);
+        break;
+      }
+      case `SESSION_RESUME`: {
+        // A pause ended. The question was chosen before the wait, so this
+        // only has to open it.
+        await handleResume(depsFor(env, event.channelId), event.channelId);
+        break;
+      }
+      case `SESSION_TIMEOUT`: {
+        // The Durable Object's alarm fired. It has already closed the
+        // question; this posts the reveal and asks the next one, because
+        // neither can be done from inside the object — one needs the corpus,
+        // the other needs a REST call.
+        await handleTimeout(depsFor(env, event.channelId), event.channelId);
+        break;
+      }
+      case `EXAM_RESUME`: {
+        await handleExamResume(
+          examDepsFor(env, event.channelId),
+          event.channelId
+        );
+        break;
+      }
+      case `EXAM_TIMEOUT`: {
+        // Unlike the quiz, the exam object only forwards: closing the
+        // question here returns the final ballot the reveal needs.
+        await handleExamTimeout(
+          examDepsFor(env, event.channelId),
+          event.channelId
+        );
+        break;
+      }
+      // no default
+    }
+  } catch (error) {
+    // Report rather than throw: the bot Worker only forwards, and a failure
+    // in app logic should not read as an unhealthy connection.
+    console.error(`Failed to handle ${event.type}`, error);
+  }
+};
+
 export default {
   /**
    * Take an event and answer at once; the work runs afterwards in `waitUntil`.
@@ -166,56 +226,3 @@ export default {
     return new Response(null, { status: 202 });
   }
 } satisfies ExportedHandler<Env>;
-
-/** Route one event. Failures are reported, never thrown: nobody is waiting for them. */
-const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
-  try {
-    switch (event.type) {
-      case `INTERACTION_CREATE`: {
-        const channelId = event.data.channelId ?? `dm`;
-        // Mock tests first; anything they do not recognise is the quiz's.
-        // A command outside a channel has no session to act on. The routers
-        // say so; the deps just need somewhere to point.
-        if (
-          await handleExamInteraction(examDepsFor(env, channelId), event.data)
-        )
-          break;
-        await handleCommand(commandDepsFor(env, channelId), event.data);
-        break;
-      }
-      case `MESSAGE_CREATE`:
-        await handleMessage(depsFor(env, event.data.channelId), event.data);
-        break;
-      case `SESSION_RESUME`:
-        // A pause ended. The question was chosen before the wait, so this
-        // only has to open it.
-        await handleResume(depsFor(env, event.channelId), event.channelId);
-        break;
-      case `SESSION_TIMEOUT`:
-        // The Durable Object's alarm fired. It has already closed the
-        // question; this posts the reveal and asks the next one, because
-        // neither can be done from inside the object — one needs the corpus,
-        // the other needs a REST call.
-        await handleTimeout(depsFor(env, event.channelId), event.channelId);
-        break;
-      case `EXAM_RESUME`:
-        await handleExamResume(
-          examDepsFor(env, event.channelId),
-          event.channelId
-        );
-        break;
-      case `EXAM_TIMEOUT`:
-        // Unlike the quiz, the exam object only forwards: closing the
-        // question here returns the final ballot the reveal needs.
-        await handleExamTimeout(
-          examDepsFor(env, event.channelId),
-          event.channelId
-        );
-        break;
-    }
-  } catch (error) {
-    // Report rather than throw: the bot Worker only forwards, and a failure
-    // in app logic should not read as an unhealthy connection.
-    console.error(`Failed to handle ${event.type}`, error);
-  }
-};

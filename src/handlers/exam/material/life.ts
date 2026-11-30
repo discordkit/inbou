@@ -19,6 +19,10 @@ type Of<K extends Material[`kind`]> = Extract<Material, { kind: K }>;
 const SUNDAY = `#d63a3a`;
 const SATURDAY = `#2b74cf`;
 
+/** The ink for a weekday column, counted from Sunday. */
+const dayInk = (index: number): string =>
+  index === 0 ? SUNDAY : index === 6 ? SATURDAY : `#2a2a2a`;
+
 /** A month on a wall. Marked days are filled with their colour and carry the legend's short word; Sundays are red and Saturdays blue, as on any Japanese calendar. */
 export const calendar = (m: Of<`calendar`>, show: Show): string => {
   const cells: Array<number | null> = [
@@ -27,8 +31,9 @@ export const calendar = (m: Of<`calendar`>, show: Show): string => {
   ];
   while (cells.length % 7 !== 0) cells.push(null);
   const weeks: Array<Array<number | null>> = [];
-  for (let start = 0; start < cells.length; start += 7)
+  for (let start = 0; start < cells.length; start += 7) {
     weeks.push(cells.slice(start, start + 7));
+  }
   const legendOf = (
     day: number
   ): Of<`calendar`>[`legend`][number] | undefined => {
@@ -37,8 +42,6 @@ export const calendar = (m: Of<`calendar`>, show: Show): string => {
       ? undefined
       : m.legend.find((entry) => entry.tone === mark.tone);
   };
-  const dayInk = (index: number): string =>
-    index === 0 ? SUNDAY : index === 6 ? SATURDAY : `#2a2a2a`;
   return col(
     `width:600px;background:#f5f2ea;padding:18px;gap:10px;font-family:${FONTS.round}`,
     box(

@@ -279,10 +279,25 @@ const sendFollowUps = async (
       skipped += 1;
       continue;
     }
+    // oxlint-disable-next-line no-await-in-loop -- one at a time: Discord rate limits follow-ups, and the count caps calls per invocation
     await deps.followUps.send(reply, content);
     sent += 1;
   }
+  // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
   if (skipped > 0) diagnostics.FOLLOW_UPS_CAPPED({ sent, skipped });
+};
+
+/** Every path that ends a test comes through here, so none misses its results. */
+const postResults = async (
+  deps: ExamDeps,
+  channelId: string,
+  view: ExamView
+): Promise<void> => {
+  const { test, testId } = view.context;
+  await deps.cards.post(
+    channelId,
+    resultsMessage(test, testId, resultsOf(view.context))
+  );
 };
 
 /** The question timer ended: settle it, reveal it, and move on. */
@@ -410,19 +425,6 @@ export const endTest = async (
   if (after !== null) await postResults(deps, channelId, after);
 };
 
-/** Every path that ends a test comes through here, so none misses its results. */
-const postResults = async (
-  deps: ExamDeps,
-  channelId: string,
-  view: ExamView
-): Promise<void> => {
-  const { test, testId } = view.context;
-  await deps.cards.post(
-    channelId,
-    resultsMessage(test, testId, resultsOf(view.context))
-  );
-};
-
 /** One player's answers, privately, from the results card. */
 export const myResults = async (
   deps: ExamDeps,
@@ -452,6 +454,7 @@ export const myResults = async (
   const { applicationId, token } = interaction as Partial<Interaction>;
   if (typeof applicationId !== `string` || typeof token !== `string`) return;
   for (const page of rest) {
+    // oxlint-disable-next-line no-await-in-loop -- in order: each page continues the one before
     await deps.followUps.send({ application: applicationId, token }, page);
   }
 };

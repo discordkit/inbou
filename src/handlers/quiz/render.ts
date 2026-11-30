@@ -101,6 +101,19 @@ const MOSS = 0x4a_6b_45;
 const INDIGO = 0x2f_4b_6e;
 
 /**
+ * What form the prompt is in.
+ *
+ * A basic form is asked from its own polite counterpart, so the prompt is that
+ * same form in the polite register; everything else is asked from the
+ * dictionary form. Saying so removes the guesswork about what is being
+ * converted, which is the part that reads as ambiguous in the channel.
+ */
+export const promptLabel = (question: Question): string =>
+  !isCompound(question.form) && isBasic(question.form)
+    ? `${formLabel(question.form)} (polite)`
+    : `Dictionary form`;
+
+/**
  * The question the channel races to answer.
  *
  * The prompt is the largest thing in the message, because it is what players
@@ -134,19 +147,6 @@ export const questionEmbed = (
   ],
   footer: { text: `Type your answer in the channel` }
 });
-
-/**
- * What form the prompt is in.
- *
- * A basic form is asked from its own polite counterpart, so the prompt is that
- * same form in the polite register; everything else is asked from the
- * dictionary form. Saying so removes the guesswork about what is being
- * converted, which is the part that reads as ambiguous in the channel.
- */
-export const promptLabel = (question: Question): string =>
-  !isCompound(question.form) && isBasic(question.form)
-    ? `${formLabel(question.form)} (polite)`
-    : `Dictionary form`;
 
 /**
  * The custom ids a question's buttons carry.

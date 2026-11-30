@@ -52,6 +52,41 @@ const button = (customId: string): Interaction =>
     data: { customId }
   }) as unknown as Interaction;
 
+const grammarOnly = () => {
+  const { deps, reached } = recordingDeps();
+  const replies: string[] = [];
+  return {
+    reached,
+    replies,
+    deps: {
+      ...deps,
+      discord: {
+        reply: async (_i: Interaction, body: { content?: string }) => {
+          replies.push(body.content ?? ``);
+        }
+      },
+      items: [
+        {
+          id: `n5-b1-0001`,
+          type: `form` as const,
+          status: `reviewed` as const,
+          sentence: `ぶん（1）です。`,
+          en: `A sentence.`,
+          slots: [
+            {
+              answer: `あ`,
+              wrong: [`い`, `う`, `え`],
+              difficulty: 1 as const,
+              points: [`p`],
+              note: `n`
+            }
+          ]
+        }
+      ]
+    }
+  };
+};
+
 describe(`the exam router`, () => {
   it(`ends the test from /bunpou end`, async () => {
     // WHY: the escape hatch when the End test button never reached the
@@ -85,41 +120,6 @@ describe(`the exam router`, () => {
 
   it(`starts the test each command names, and only that test`, async () => {
     // WHY: every test's command shares one router. If /dokkai or /goi started the grammar test, students would sit the wrong paper, and nothing would look broken.
-    const grammarOnly = () => {
-      const { deps, reached } = recordingDeps();
-      const replies: string[] = [];
-      return {
-        reached,
-        replies,
-        deps: {
-          ...deps,
-          discord: {
-            reply: async (_i: Interaction, body: { content?: string }) => {
-              replies.push(body.content ?? ``);
-            }
-          },
-          items: [
-            {
-              id: `n5-b1-0001`,
-              type: `form` as const,
-              status: `reviewed` as const,
-              sentence: `ぶん（1）です。`,
-              en: `A sentence.`,
-              slots: [
-                {
-                  answer: `あ`,
-                  wrong: [`い`, `う`, `え`],
-                  difficulty: 1 as const,
-                  points: [`p`],
-                  note: `n`
-                }
-              ]
-            }
-          ]
-        }
-      };
-    };
-
     const reading = grammarOnly();
     await handleExamInteraction(reading.deps, command(`dokkai`, `start`));
     expect(reading.replies).toEqual([

@@ -178,6 +178,43 @@ const stemOf = (dictionary: string, answer: string): string => {
   );
 };
 
+/** Is this character kana (hiragana, katakana, or the long-vowel mark)? */
+const isKana = (ch: string): boolean => {
+  const code = ch.codePointAt(0) ?? 0;
+  return (code >= 0x30_40 && code <= 0x30_ff) || code === 0x30_fc;
+};
+
+/**
+ * Write a conjugated form in kanji, if the word has a kanji spelling.
+ *
+ * The conjugator works on the reading, so 売る gives うらない. The kanji
+ * replaces the leading kana it spells: 売る reads うる, the shared tail is る,
+ * so 売 covers う and the answer is 売 + らない.
+ *
+ * Undefined when the split is not confident — a wrong kanji answer would
+ * reject a correct one.
+ */
+const spliceKanji = (word: Word, conjugated: string): string | undefined => {
+  const kanji = word.kanji;
+  if (kanji === undefined) return undefined;
+
+  // The okurigana: the trailing kana run of the kanji spelling.
+  let tail = 0;
+  while (tail < kanji.length && isKana(kanji[kanji.length - 1 - tail] ?? ``)) {
+    tail += 1;
+  }
+  const stem = kanji.slice(0, kanji.length - tail);
+  if (stem === ``) return undefined;
+
+  // The reading's matching prefix is everything before its own okurigana.
+  const readingStem = word.kana.slice(0, word.kana.length - tail);
+  if (readingStem === `` || !conjugated.startsWith(readingStem)) {
+    return undefined;
+  }
+
+  return stem + conjugated.slice(readingStem.length);
+};
+
 export const pose = (word: Word, form: Form): Question | null => {
   const table = formTable(word.kana, [word.pos]);
   const answer = table?.casual[form];
@@ -211,41 +248,38 @@ export const pose = (word: Word, form: Form): Question | null => {
   };
 };
 
-/** Is this character kana (hiragana, katakana, or the long-vowel mark)? */
-const isKana = (ch: string): boolean => {
-  const code = ch.codePointAt(0) ?? 0;
-  return (code >= 0x3040 && code <= 0x30ff) || code === 0x30fc;
-};
-
 /**
- * Write a conjugated form in kanji, if the word has a kanji spelling.
+ * Build a multi-word construction question.
  *
- * The conjugator works on the reading, so 売る gives うらない. The kanji
- * replaces the leading kana it spells: 売る reads うる, the shared tail is る,
- * so 売 covers う and the answer is 売 + らない.
- *
- * Undefined when the split is not confident — a wrong kanji answer would
- * reject a correct one.
+ * Asked from the dictionary form with the construction named in the prompt —
+ * there is no register conversion to make, so the basic-form rule does not
+ * apply. Otherwise identical to {@link pose}: the same `Question` shape, so the
+ * scorer, the session and the embeds treat it like any other question.
  */
-const spliceKanji = (word: Word, conjugated: string): string | undefined => {
-  const kanji = word.kanji;
-  if (kanji === undefined) return undefined;
+export const poseCompound = (
+  word: Word,
+  compound: Compound
+): Question | null => {
+  const answer = buildCompound(word.kana, [word.pos], compound);
+  if (answer === null) return null;
 
-  // The okurigana: the trailing kana run of the kanji spelling.
-  let tail = 0;
-  while (tail < kanji.length && isKana(kanji[kanji.length - 1 - tail] ?? ``)) {
-    tail += 1;
-  }
-  const stem = kanji.slice(0, kanji.length - tail);
-  if (stem === ``) return undefined;
+  const answerKanji =
+    word.kanji === undefined ? undefined : spliceKanji(word, answer);
 
-  // The reading's matching prefix is everything before its own okurigana.
-  const readingStem = word.kana.slice(0, word.kana.length - tail);
-  if (readingStem === `` || !conjugated.startsWith(readingStem)) {
-    return undefined;
-  }
-
-  return stem + conjugated.slice(readingStem.length);
+  return {
+    wordId: word.id,
+    prompt: word.kana,
+    form: compound,
+    answer,
+    stem: stemOf(word.kana, answer),
+    ...(answerKanji === undefined ? {} : { answerKanji }),
+    dictionary: word.kanji ?? word.kana,
+    reading: word.kana,
+    gloss: word.gloss,
+    type: word.type,
+    ...(word.verbClass === undefined ? {} : { verbClass: word.verbClass }),
+    ...(word.example === undefined ? {} : { example: word.example })
+  };
 };
 
 /**
@@ -294,38 +328,4 @@ export const generate = (
   }
 
   return { empty: `no-forms` };
-};
-
-/**
- * Build a multi-word construction question.
- *
- * Asked from the dictionary form with the construction named in the prompt —
- * there is no register conversion to make, so the basic-form rule does not
- * apply. Otherwise identical to {@link pose}: the same `Question` shape, so the
- * scorer, the session and the embeds treat it like any other question.
- */
-export const poseCompound = (
-  word: Word,
-  compound: Compound
-): Question | null => {
-  const answer = buildCompound(word.kana, [word.pos], compound);
-  if (answer === null) return null;
-
-  const answerKanji =
-    word.kanji === undefined ? undefined : spliceKanji(word, answer);
-
-  return {
-    wordId: word.id,
-    prompt: word.kana,
-    form: compound,
-    answer,
-    stem: stemOf(word.kana, answer),
-    ...(answerKanji === undefined ? {} : { answerKanji }),
-    dictionary: word.kanji ?? word.kana,
-    reading: word.kana,
-    gloss: word.gloss,
-    type: word.type,
-    ...(word.verbClass === undefined ? {} : { verbClass: word.verbClass }),
-    ...(word.example === undefined ? {} : { example: word.example })
-  };
 };

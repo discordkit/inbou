@@ -54,10 +54,10 @@ const started = (questions: ExamQuestion[]): ExamActor => {
     guildId: `guild`,
     test: `bunpou`,
     questions,
-    introUntil: 1_000,
+    introUntil: 1000,
     introId: null
   });
-  actor.send({ type: `RESUME`, now: 1_000 });
+  actor.send({ type: `RESUME`, now: 1000 });
   return actor;
 };
 
@@ -109,7 +109,7 @@ describe(`a vote`, () => {
       guildId: null,
       test: `bunpou`,
       questions: [question(1)],
-      introUntil: 1_000,
+      introUntil: 1000,
       introId: null
     });
     expect(vote(actor, `ann`, 0).outcome).toBe(`not-open`);
@@ -165,7 +165,7 @@ describe(`scoring`, () => {
     const actor = started([question(1), question(2), question(3)]);
     vote(actor, `ann`, 0);
     closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 2_000 });
+    actor.send({ type: `NEXT`, now: 2000 });
     vote(actor, `ann`, 0, `tok2`);
     actor.send({ type: `END` });
     const [ann] = resultsOf(viewOf(actor).context);
@@ -178,7 +178,7 @@ describe(`scoring`, () => {
     const actor = started([question(1, 1, 2), question(2, 1, 2)]);
     vote(actor, `ann`, 2);
     closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 2_000 });
+    actor.send({ type: `NEXT`, now: 2000 });
     closeQuestion(actor);
     expect(answersOf(viewOf(actor).context, `ann`)).toEqual([
       { number: 1, chose: 2, correct: true, points: WEIGHT[1] },
@@ -220,9 +220,7 @@ describe(`the session's shape`, () => {
     // did not restore would reset everyone's score mid-test.
     const actor = started([question(1, 2, 1), question(2)]);
     vote(actor, `ann`, 1);
-    const restored = restore(
-      JSON.parse(JSON.stringify(persist(actor))) as ReturnType<typeof persist>
-    );
+    const restored = restore(structuredClone(persist(actor)));
     closeQuestion(restored);
     expect(resultsOf(viewOf(restored).context)[0]?.points).toBe(WEIGHT[2]);
   });
@@ -253,19 +251,20 @@ describe(`the session's shape`, () => {
   });
 });
 
-describe(`a card of several questions`, () => {
-  /** Question 1 alone, then questions 2 and 3 on one card: a passage. */
-  const withPassage = (): ExamActor =>
-    started([
-      question(1),
-      { ...question(2), card: 2 },
-      { ...question(3), card: 2 }
-    ]);
-  const toPassage = (actor: ExamActor): void => {
-    closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 100_000 });
-  };
+/** Question 1 alone, then questions 2 and 3 on one card: a passage. */
+const withPassage = (): ExamActor =>
+  started([
+    question(1),
+    { ...question(2), card: 2 },
+    { ...question(3), card: 2 }
+  ]);
 
+const toPassage = (actor: ExamActor): void => {
+  closeQuestion(actor);
+  actor.send({ type: `NEXT`, now: 100_000 });
+};
+
+describe(`a card of several questions`, () => {
   it(`opens its questions together, on the sum of their times`, () => {
     // WHY: a passage is answered as one card. Four blanks get the time four
     // questions would — the passage itself is counted once, in the draw.
@@ -312,27 +311,28 @@ describe(`a card of several questions`, () => {
   });
 });
 
-describe(`reply tokens`, () => {
-  const press = (
-    actor: ExamActor,
-    userId: string,
-    option: number,
-    token: string,
-    tok = `tok1`
-  ) =>
-    castVote(actor, {
-      userId,
-      token: tok,
-      option,
-      reply: { application: `app`, token }
-    });
-  const explained = (number: number): ExamQuestion => ({
-    ...question(number),
-    type: `short`,
-    mondai: 4,
-    whys: [``, `why`, `why`, `why`]
+const press = (
+  actor: ExamActor,
+  userId: string,
+  option: number,
+  token: string,
+  tok = `tok1`
+) =>
+  castVote(actor, {
+    userId,
+    token: tok,
+    option,
+    reply: { application: `app`, token }
   });
 
+const explained = (number: number): ExamQuestion => ({
+  ...question(number),
+  type: `short`,
+  mondai: 4,
+  whys: [``, `why`, `why`, `why`]
+});
+
+describe(`reply tokens`, () => {
   it(`keeps a token only where a reveal will explain something`, () => {
     // WHY: a token can post as the bot for 15 minutes. A grammar card sends no private why, so holding its voters' tokens would keep credentials for nothing.
     const grammar = started([question(1)]);
@@ -353,7 +353,7 @@ describe(`reply tokens`, () => {
     const actor = started([explained(1), explained(2)]);
     press(actor, `ann`, 1, `secret`);
     closeQuestion(actor);
-    actor.send({ type: `NEXT`, now: 2_000 });
+    actor.send({ type: `NEXT`, now: 2000 });
     expect(viewOf(actor).context.replies).toEqual({});
   });
 });

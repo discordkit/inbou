@@ -546,7 +546,9 @@ describe(`when something downstream is broken`, () => {
     // minutes on — they should see who won even if nobody can look it up
     // later.
     const d = deps();
-    d.scores.record = async () => Promise.reject(new Error(`D1 unavailable`));
+    d.scores.record = async () => {
+      throw new Error(`D1 unavailable`);
+    };
     await play(d, {
       ...DEFAULT_SETTINGS,
       session: { ...DEFAULT_SETTINGS.session, length: 1 }
@@ -569,7 +571,7 @@ describe(`when something downstream is broken`, () => {
       ...DEFAULT_SETTINGS,
       session: { ...DEFAULT_SETTINGS.session, length: 1 }
     });
-    d.discord.post = async () => Promise.resolve(null);
+    d.discord.post = async () => null;
 
     await handleAnswer(d, `chan`, `m1`, `u1`, `うる`);
 

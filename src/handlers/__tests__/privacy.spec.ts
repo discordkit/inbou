@@ -19,13 +19,22 @@ const db = () => workerEnv.SCORES;
 const applySchema = async (sql: string): Promise<void> => {
   for (const statement of sql
     .split(`;`)
-    .map((line) => line.replace(/^\s*--.*$/gmu, ``).trim())
+    .map((line) => line.replaceAll(/^\s*--.*$/gmu, ``).trim())
     .filter((line) => line !== ``)) {
-    await db().exec(statement.replace(/\s+/gu, ` `));
+    // oxlint-disable-next-line no-await-in-loop -- in order: later statements use the tables earlier ones create
+    await db().exec(statement.replaceAll(/\s+/gu, ` `));
   }
 };
 
 const privacy = () => privacyOver(db(), inbouStores(db()));
+
+const seed = async (): Promise<void> => {
+  const scores = d1Scores(db());
+  await scores.record(`g1`, [{ userId: `u1`, points: 5, correct: 2 }]);
+  await scores.record(`g2`, [{ userId: `u1`, points: 7, correct: 4 }]);
+  await scores.record(`g1`, [{ userId: `other`, points: 3, correct: 1 }]);
+  await privacy().setTracking(`g1`, `u1`, false);
+};
 
 describe(`consent and erasure, against a real database`, () => {
   beforeEach(async () => {
@@ -77,14 +86,6 @@ describe(`consent and erasure, against a real database`, () => {
   });
 
   describe(`forgetting a player`, () => {
-    const seed = async (): Promise<void> => {
-      const scores = d1Scores(db());
-      await scores.record(`g1`, [{ userId: `u1`, points: 5, correct: 2 }]);
-      await scores.record(`g2`, [{ userId: `u1`, points: 7, correct: 4 }]);
-      await scores.record(`g1`, [{ userId: `other`, points: 3, correct: 1 }]);
-      await privacy().setTracking(`g1`, `u1`, false);
-    };
-
     it(`removes only that player, only in that server`, async () => {
       // WHY: the blast radius is the whole point. Erasing a guild too widely
       // takes somebody else's history; too narrowly leaves the person on a

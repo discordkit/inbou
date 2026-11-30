@@ -67,7 +67,7 @@ const pointIds = new Set(points.map((point) => point.id));
 const items = [`bunpou`, `dokkai`, `goi`].flatMap((deck) =>
   readdirSync(`${ROOT}/${deck}`)
     .filter((file) => file.endsWith(`.yaml`))
-    .sort()
+    .toSorted()
     .flatMap((file) => v.parse(itemsSchema, read(`${ROOT}/${deck}/${file}`)))
 );
 
@@ -96,7 +96,7 @@ const measure = (message: unknown): { components: number; text: number } => {
 /** A slot whose pool holds only its three longest wrong options. */
 const longestPool = (slot: Slot): Slot => ({
   ...slot,
-  wrong: [...slot.wrong].sort((a, b) => b.length - a.length).slice(0, 3)
+  wrong: slot.wrong.toSorted((a, b) => b.length - a.length).slice(0, 3)
 });
 
 /** Pinned: these lengths do not depend on the draw. */
@@ -115,6 +115,20 @@ const choices = <T>(list: readonly T[], size: number): T[][] =>
         choices(list.slice(index + 1), size - 1).map((rest) => [first, ...rest])
       );
 
+/** A vocabulary item whose pool holds only its three longest wrong options, whys included. */
+const longestVocab = (item: VocabItem): VocabItem => ({
+  ...item,
+  wrong: item.wrong
+    .toSorted(
+      (a, b) =>
+        optionText(b).length +
+        (whyOf(b) ?? ``).length -
+        optionText(a).length -
+        (whyOf(a) ?? ``).length
+    )
+    .slice(0, 3)
+});
+
 /**
  * Every card an item can produce, at its longest, through the real draw.
  *
@@ -128,10 +142,11 @@ const longestCards = (item: Item): ExamQuestion[][] => {
         formQuestion(longest, index, 99, zero)
       ]);
     }
-    case `compose`:
+    case `compose`: {
       return item.windows.map((_, index) => [
         composeQuestion(item, index, 99, zero)
       ]);
+    }
     case `passage`: {
       const blanks = item.blanks.map(longestPool);
       const slots = blanks.map((_, index) => index + 1);
@@ -169,8 +184,10 @@ const longestCards = (item: Item): ExamQuestion[][] => {
           `wrong` in question
             ? {
                 ...question,
-                wrong: [...question.wrong]
-                  .sort((a, b) => optionText(b).length - optionText(a).length)
+                wrong: question.wrong
+                  .toSorted(
+                    (a, b) => optionText(b).length - optionText(a).length
+                  )
                   .slice(0, 3)
               }
             : question
@@ -193,32 +210,22 @@ const longestCards = (item: Item): ExamQuestion[][] => {
     case `kanji`:
     case `spelling`:
     case `context`:
-    case `paraphrase`:
+    case `paraphrase`: {
       return [[vocabQuestion(longestVocab(item), 99, zero)]];
+    }
+    // no default
   }
 };
-
-/** A vocabulary item whose pool holds only its three longest wrong options, whys included. */
-const longestVocab = (item: VocabItem): VocabItem => ({
-  ...item,
-  wrong: [...item.wrong]
-    .sort(
-      (a, b) =>
-        optionText(b).length +
-        (whyOf(b) ?? ``).length -
-        optionText(a).length -
-        (whyOf(a) ?? ``).length
-    )
-    .slice(0, 3)
-});
 
 /** Every option an item can offer, whatever the draw. */
 const optionsOf = (item: Item): string[] => {
   switch (item.type) {
-    case `form`:
+    case `form`: {
       return item.slots.flatMap((slot) => [slot.answer, ...slot.wrong]);
-    case `passage`:
+    }
+    case `passage`: {
       return item.blanks.flatMap((slot) => [slot.answer, ...slot.wrong]);
+    }
     case `compose`: {
       const chunks = chunksOf(item.sentence);
       return item.windows.flatMap((window) =>
@@ -231,12 +238,15 @@ const optionsOf = (item: Item): string[] => {
     case `short`:
     case `mid`:
     case `info`:
-    case `paraphrase`:
+    case `paraphrase`: {
       return [];
+    }
     case `kanji`:
     case `spelling`:
-    case `context`:
+    case `context`: {
       return [item.answer, ...item.wrong.map(optionText)];
+    }
+    // no default
   }
 };
 
@@ -285,8 +295,9 @@ describe(`the mock-test corpus`, () => {
       if (typeof value === `string`) {
         return notText.has(key) || value === `` ? [] : [value];
       }
-      if (Array.isArray(value))
+      if (Array.isArray(value)) {
         return value.flatMap((entry) => texts(entry, key));
+      }
       if (typeof value === `object` && value !== null) {
         return Object.entries(value).flatMap(([name, entry]) =>
           texts(entry, name)
@@ -329,10 +340,12 @@ describe(`the mock-test corpus`, () => {
           revealMessage(card.map((question) => ({ question, tally })))
         ]) {
           const { components, text } = measure(message);
-          if (components > COMPONENTS_MAX)
+          if (components > COMPONENTS_MAX) {
             over.push(`${item.id}: ${String(components)} components`);
-          if (text > TEXT_MAX)
+          }
+          if (text > TEXT_MAX) {
             over.push(`${item.id}: ${String(text)} characters`);
+          }
         }
       }
     }
@@ -440,14 +453,14 @@ describe(`the mock-test corpus`, () => {
               size: option.length + (question.whys?.at(index)?.length ?? 0)
             }))
             .filter(({ index }) => index !== question.correct)
-            .sort((a, b) => b.size - a.size);
+            .toSorted((a, b) => b.size - a.size);
           const chose = worst?.index ?? 0;
           const size =
             (worst?.size ?? 0) +
             (question.options.at(question.correct)?.length ?? 0);
           return { question, chose, size };
         })
-        .sort((a, b) => b.size - a.size)
+        .toSorted((a, b) => b.size - a.size)
         .slice(0, asked);
     });
     const questions = misses.map(({ question }, index) => ({

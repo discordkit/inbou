@@ -250,7 +250,7 @@ describe(`persistence`, () => {
     actor.send(right(`mika`));
     actor.send({ type: `NEXT`, question: question(`7`), now: NOW });
 
-    const wire: unknown = JSON.parse(JSON.stringify(persist(actor)));
+    const wire: unknown = structuredClone(persist(actor));
     const revived = restore(wire as ReturnType<typeof persist>);
 
     expect(revived.getSnapshot().value).toBe(`asking`);
@@ -263,7 +263,7 @@ describe(`persistence`, () => {
     // WHY: a restored machine that could not transition would freeze the
     // session on the first question after a hibernation.
     const actor = session();
-    const wire: unknown = JSON.parse(JSON.stringify(persist(actor)));
+    const wire: unknown = structuredClone(persist(actor));
     const revived = restore(wire as ReturnType<typeof persist>);
     revived.send(right(`mika`));
 

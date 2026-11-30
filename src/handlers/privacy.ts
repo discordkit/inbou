@@ -55,11 +55,42 @@ const detailOf = (error: unknown): string | undefined =>
   error instanceof Error ? error.message : undefined;
 
 const report = (action: string, error: unknown): void => {
+  // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
   diagnostics.SCORES_UNAVAILABLE({
     action,
     ...(detailOf(error) === undefined ? {} : { detail: detailOf(error) })
   });
 };
+
+/**
+ * Ask every store at once, and keep going when one fails.
+ *
+ * A store that throws must not stop the others: a partial erasure is bad, but
+ * an erasure that abandoned the remaining stores because the first one was
+ * down is worse. The failure is reported and its count reads as zero, so the
+ * reply cannot claim to have deleted something it did not.
+ */
+const countAll = async (
+  stores: readonly Erasable[],
+  userId: string,
+  scope: Scope,
+  destructive: boolean
+): Promise<Erased[]> =>
+  // The stores are separate tables and share nothing, so they need not wait
+  // for each other. `Promise.all` keeps the stores' order in the result.
+  Promise.all(
+    stores.map(async (store) => {
+      try {
+        const rows = destructive
+          ? await store.erase(userId, scope)
+          : await store.count(userId, scope);
+        return { label: store.label, rows };
+      } catch (error) {
+        report(`${destructive ? `erase` : `count`} ${store.label}`, error);
+        return { label: store.label, rows: 0 };
+      }
+    })
+  );
 
 /**
  * The privacy surface over a set of stores.
@@ -116,35 +147,6 @@ export const privacyOver = (
 });
 
 /**
- * Ask every store, and keep going when one fails.
- *
- * A store that throws must not stop the others: a partial erasure is bad, but
- * an erasure that abandoned the remaining stores because the first one was
- * down is worse. The failure is reported and its count reads as zero, so the
- * reply cannot claim to have deleted something it did not.
- */
-const countAll = async (
-  stores: readonly Erasable[],
-  userId: string,
-  scope: Scope,
-  destructive: boolean
-): Promise<Erased[]> => {
-  const out: Erased[] = [];
-  for (const store of stores) {
-    try {
-      const rows = destructive
-        ? await store.erase(userId, scope)
-        : await store.count(userId, scope);
-      out.push({ label: store.label, rows });
-    } catch (error) {
-      report(`${destructive ? `erase` : `count`} ${store.label}`, error);
-      out.push({ label: store.label, rows: 0 });
-    }
-  }
-  return out;
-};
-
-/**
  * The privacy surface when there is no database.
  *
  * Reports everyone as tracked, because without a store nothing is being
@@ -152,9 +154,12 @@ const countAll = async (
  * opt out of, and nothing to erase.
  */
 export const alwaysTracked: PrivacyPort = {
+  // oxlint-disable-next-line unicorn/no-useless-promise-resolve-reject -- a constant from an async stub: require-await and promise-function-async rule out the other forms
   isTracked: async () => Promise.resolve(true),
-  setTracking: async () => Promise.resolve(),
+  setTracking: async () => {},
+  // oxlint-disable-next-line unicorn/no-useless-promise-resolve-reject -- a constant from an async stub: require-await and promise-function-async rule out the other forms
   preview: async () => Promise.resolve([]),
+  // oxlint-disable-next-line unicorn/no-useless-promise-resolve-reject -- a constant from an async stub: require-await and promise-function-async rule out the other forms
   forget: async () => Promise.resolve([])
 };
 

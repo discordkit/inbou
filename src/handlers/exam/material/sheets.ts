@@ -51,8 +51,8 @@ const tableBlock = (
 ): string => {
   // Every column is the same width. A month calendar has seven, and 「13▲」 only fits in one with less padding.
   const padding = head.length >= 6 ? 4 : 10;
-  const cell = (cell: string, heading: boolean, first: boolean): string => {
-    const shown = show(cell);
+  const cell = (value: string, heading: boolean, first: boolean): string => {
+    const shown = show(value);
     const fill =
       heading || (first && t.sideHead === true)
         ? `background:${t.headFill};color:${t.headInk};font-weight:700;`
@@ -191,6 +191,12 @@ const notice = (sheet: Sheet, show: Show): string => {
   );
 };
 
+/** A strip of tape holding the sign up, at one top corner. */
+const tape = (side: string): string =>
+  box(
+    `position:absolute;top:-10px;${side}:18px;width:90px;height:26px;background:rgba(236,226,190,0.85);transform:rotate(${side === `left` ? `-8` : `7`}deg)`
+  );
+
 /** A handwritten sign taped to a shop's glass door. */
 const sign = (sheet: Sheet, show: Show): string => {
   const marker = TONES[sheet.tone ?? `red`].ink;
@@ -204,10 +210,6 @@ const sign = (sheet: Sheet, show: Show): string => {
     accent: marker,
     inner: SHEET_WIDTH - 52 - 64
   };
-  const tape = (side: string): string =>
-    box(
-      `position:absolute;top:-10px;${side}:18px;width:90px;height:26px;background:rgba(236,226,190,0.85);transform:rotate(${side === `left` ? `-8` : `7`}deg)`
-    );
   return col(
     `width:${String(SHEET_WIDTH)}px;background-image:linear-gradient(135deg,#71818a,#4a5960);padding:30px 26px;font-family:${t.font}`,
     col(
@@ -275,6 +277,10 @@ const signboard = (sheet: Sheet, show: Show): string => {
   );
 };
 
+/** A decorative circle on the poster's background. */
+const dot = (style: string): string =>
+  box(`position:absolute;border-radius:50%;${style}`);
+
 /** An event poster: a strong colour, a big rounded title, the details on a white card. */
 const poster = (sheet: Sheet, show: Show): string => {
   const tone = TONES[sheet.tone ?? `orange`];
@@ -288,8 +294,6 @@ const poster = (sheet: Sheet, show: Show): string => {
     accent: tone.ink,
     inner: SHEET_WIDTH - 48 - 36
   };
-  const dot = (style: string): string =>
-    box(`position:absolute;border-radius:50%;${style}`);
   return col(
     `position:relative;width:${String(SHEET_WIDTH)}px;background:${tone.ink};padding:24px;gap:14px;font-family:${t.font};overflow:hidden`,
     dot(
@@ -588,25 +592,36 @@ const timetable = (sheet: Sheet, show: Show): string => {
 
 export const sheetHtml = (sheet: Sheet, show: Show): string => {
   switch (sheet.kind) {
-    case `notice`:
+    case `notice`: {
       return notice(sheet, show);
-    case `sign`:
+    }
+    case `sign`: {
       return sign(sheet, show);
-    case `signboard`:
+    }
+    case `signboard`: {
       return signboard(sheet, show);
-    case `poster`:
+    }
+    case `poster`: {
       return poster(sheet, show);
-    case `board`:
+    }
+    case `board`: {
       return board(sheet, show);
-    case `chalkboard`:
+    }
+    case `chalkboard`: {
       return chalkboard(sheet, show);
-    case `flyer`:
+    }
+    case `flyer`: {
       return flyer(sheet, show);
-    case `whiteboard`:
+    }
+    case `whiteboard`: {
       return whiteboard(sheet, show);
-    case `directory`:
+    }
+    case `directory`: {
       return directory(sheet, show);
-    case `timetable`:
+    }
+    case `timetable`: {
       return timetable(sheet, show);
+    }
+    // no default
   }
 };

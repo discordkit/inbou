@@ -146,6 +146,8 @@ describe(`matches: the session filters`, () => {
   });
 });
 
+const alwaysFirst = (): number => 0;
+
 describe(`generate: picking from the corpus`, () => {
   const words = [uru, taberu, shizuka];
 
@@ -185,7 +187,6 @@ describe(`generate: picking from the corpus`, () => {
     // WHY: a narrow filter (a form only one word supports) can defeat random
     // sampling. Falling back to a scan means a valid configuration always
     // produces a question rather than failing intermittently.
-    const alwaysFirst = (): number => 0;
     const filters: Filters = { ...anyFilters, forms: [`causative-passive`] };
     // shizuka is first in the list and has no causative-passive, so a
     // zero-returning random always picks the wrong word.

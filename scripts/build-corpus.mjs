@@ -182,7 +182,7 @@ const main = async () => {
   console.log(`\n${OUT}`);
   console.log(`  ${words.length} words from ${tag} (${corpus.variant})`);
   console.log(`  by level:`, byLevel);
-  console.log(`  by type: `, byType);
+  console.log(`  by type:`, byType);
   console.log(`  with examples:`, words.filter((w) => w.example).length);
   console.log(`  skipped:`, skipped);
   const bytes = readFileSync(OUT).length;

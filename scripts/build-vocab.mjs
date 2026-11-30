@@ -75,8 +75,8 @@ const list = {
   words,
   readings: Object.fromEntries(
     [...readings.entries()]
-      .sort(([a], [b]) => byText(a, b))
-      .map(([spelling, read]) => [spelling, [...read].sort(byText)])
+      .toSorted(([a], [b]) => byText(a, b))
+      .map(([spelling, read]) => [spelling, [...read].toSorted(byText)])
   )
 };
 writeFileSync(OUT, `${JSON.stringify(list, null, 2)}\n`);

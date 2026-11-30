@@ -232,8 +232,9 @@ export const stampCard = (m: Of<`stamp-card`>, show: Show): string => {
   };
   const numbers = Array.from({ length: m.slots }, (_, index) => index + 1);
   const rows: number[][] = [];
-  for (let start = 0; start < numbers.length; start += perRow)
+  for (let start = 0; start < numbers.length; start += perRow) {
     rows.push(numbers.slice(start, start + perRow));
+  }
   return col(
     `width:600px;background:#e9e3d8;padding:20px;font-family:${FONTS.round}`,
     col(

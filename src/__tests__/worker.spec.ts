@@ -39,6 +39,6 @@ describe(`inbouBot on workerd`, () => {
   it(`exposes the Web-standard WebSocket the Gateway relies on`, () => {
     // @discordkit/gateway calls `new WebSocket(url)` with no injected
     // transport, so this global is the entire transport story on workerd.
-    expect(typeof WebSocket).toBe(`function`);
+    expect(WebSocket).toBeTypeOf(`function`);
   });
 });
