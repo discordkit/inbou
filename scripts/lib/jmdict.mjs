@@ -66,6 +66,14 @@ export const fetchJlpt = async () => {
   return byId;
 };
 
+/** A NUL-terminated string from a tar header field. */
+const cstr = (bytes) => {
+  const end = bytes.indexOf(0);
+  return Buffer.from(end === -1 ? bytes : bytes.subarray(0, end)).toString(
+    `utf8`
+  );
+};
+
 /**
  * Read the one JSON member out of a gzipped tar, in memory.
  *
@@ -79,12 +87,6 @@ export const fetchJlpt = async () => {
  */
 const extractJson = (tgz) => {
   const tar = gunzipSync(tgz);
-  const cstr = (bytes) => {
-    const end = bytes.indexOf(0);
-    return Buffer.from(end === -1 ? bytes : bytes.subarray(0, end)).toString(
-      `utf8`
-    );
-  };
 
   let offset = 0;
   while (offset + 512 <= tar.length) {

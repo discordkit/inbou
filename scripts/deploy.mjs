@@ -182,7 +182,7 @@ try {
     // Reverse order, mirroring the deploy: the bot binds the handlers, so the
     // dependent one goes back first.
     console.error(`\n▸ Rolling back`);
-    for (const worker of [...deployed].reverse()) {
+    for (const worker of deployed.toReversed()) {
       rollback(worker, previous[worker]);
     }
     console.error(
