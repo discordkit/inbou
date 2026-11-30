@@ -1,4 +1,4 @@
-import { discord as client } from "@discordkit/client";
+import { ComponentType, discord as client } from "@discordkit/client";
 import { http, HttpResponse } from "msw/http";
 import { setupServer } from "msw/node";
 import {
@@ -207,8 +207,8 @@ describe(`the Discord effects layer`, () => {
     // A minimal valid V2 layout: one container holding one line of text.
     const card = [
       {
-        type: 17,
-        components: [{ type: 10, content: `## 問題` }]
+        type: ComponentType.Container,
+        components: [{ type: ComponentType.TextDisplay, content: `## 問題` }]
       }
     ] as Parameters<typeof v2Effects.post>[1];
 

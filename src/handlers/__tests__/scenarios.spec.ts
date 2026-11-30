@@ -281,6 +281,7 @@ describe(`the leaderboard under real use`, () => {
       .split(`;`)
       .map((line: string) => line.replaceAll(/^\s*--.*$/gmu, ``).trim())
       .filter((line: string) => line !== ``)) {
+      // oxlint-disable-next-line no-await-in-loop -- in order: later statements use the tables earlier ones create
       await workerEnv.SCORES.exec(statement.replaceAll(/\s+/gu, ` `));
     }
     const scores = d1Scores(workerEnv.SCORES);

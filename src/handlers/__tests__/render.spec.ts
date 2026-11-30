@@ -228,14 +228,14 @@ describe(`questionButtons`, () => {
   });
 });
 
-describe(`leaderboardEmbed`, () => {
-  const standing = (userId: string, points: number, sessions = 1) => ({
-    userId,
-    points,
-    correct: 2,
-    sessions
-  });
+const standing = (userId: string, points: number, sessions = 1) => ({
+  userId,
+  points,
+  correct: 2,
+  sessions
+});
 
+describe(`leaderboardEmbed`, () => {
   it(`shows points and accuracy for each player`, () => {
     // WHY: points reward speed as much as knowledge, so a careful player needs
     // the correct count beside them to see their own progress.

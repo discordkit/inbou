@@ -18,12 +18,8 @@ const forwarded = (event: unknown): Request =>
 describe(`the handlers entry`, () => {
   it(`answers before the work is done, and hands the work to waitUntil`, async () => {
     // WHY: an answer that waits for the work keeps the bot's request open for as long as the work runs, which is what lost the votes. The work here cannot finish until the test lets it, so only an entry that answers first can answer at all.
-    let release = (): void => {};
-    const closing = new Promise<null>((resolve) => {
-      release = () => {
-        resolve(null);
-      };
-    });
+    const { promise: closing, resolve: release } =
+      Promise.withResolvers<null>();
     let started = false;
     const env = {
       DISCORD_BOT_TOKEN: `test`,
@@ -62,7 +58,7 @@ describe(`the handlers entry`, () => {
     // The work did start, and it is the promise the runtime was asked to keep alive.
     expect(started).toBe(true);
     expect(handedOver).toHaveLength(1);
-    release();
+    release(null);
     await Promise.all(handedOver);
   });
 });

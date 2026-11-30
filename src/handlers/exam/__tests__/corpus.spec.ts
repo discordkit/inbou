@@ -67,7 +67,7 @@ const pointIds = new Set(points.map((point) => point.id));
 const items = [`bunpou`, `dokkai`, `goi`].flatMap((deck) =>
   readdirSync(`${ROOT}/${deck}`)
     .filter((file) => file.endsWith(`.yaml`))
-    .sort()
+    .toSorted()
     .flatMap((file) => v.parse(itemsSchema, read(`${ROOT}/${deck}/${file}`)))
 );
 
@@ -96,7 +96,7 @@ const measure = (message: unknown): { components: number; text: number } => {
 /** A slot whose pool holds only its three longest wrong options. */
 const longestPool = (slot: Slot): Slot => ({
   ...slot,
-  wrong: [...slot.wrong].sort((a, b) => b.length - a.length).slice(0, 3)
+  wrong: slot.wrong.toSorted((a, b) => b.length - a.length).slice(0, 3)
 });
 
 /** Pinned: these lengths do not depend on the draw. */
@@ -114,6 +114,20 @@ const choices = <T>(list: readonly T[], size: number): T[][] =>
     : list.flatMap((first, index) =>
         choices(list.slice(index + 1), size - 1).map((rest) => [first, ...rest])
       );
+
+/** A vocabulary item whose pool holds only its three longest wrong options, whys included. */
+const longestVocab = (item: VocabItem): VocabItem => ({
+  ...item,
+  wrong: item.wrong
+    .toSorted(
+      (a, b) =>
+        optionText(b).length +
+        (whyOf(b) ?? ``).length -
+        optionText(a).length -
+        (whyOf(a) ?? ``).length
+    )
+    .slice(0, 3)
+});
 
 /**
  * Every card an item can produce, at its longest, through the real draw.
@@ -170,8 +184,10 @@ const longestCards = (item: Item): ExamQuestion[][] => {
           `wrong` in question
             ? {
                 ...question,
-                wrong: [...question.wrong]
-                  .sort((a, b) => optionText(b).length - optionText(a).length)
+                wrong: question.wrong
+                  .toSorted(
+                    (a, b) => optionText(b).length - optionText(a).length
+                  )
                   .slice(0, 3)
               }
             : question
@@ -197,22 +213,9 @@ const longestCards = (item: Item): ExamQuestion[][] => {
     case `paraphrase`: {
       return [[vocabQuestion(longestVocab(item), 99, zero)]];
     }
+    // no default
   }
 };
-
-/** A vocabulary item whose pool holds only its three longest wrong options, whys included. */
-const longestVocab = (item: VocabItem): VocabItem => ({
-  ...item,
-  wrong: [...item.wrong]
-    .sort(
-      (a, b) =>
-        optionText(b).length +
-        (whyOf(b) ?? ``).length -
-        optionText(a).length -
-        (whyOf(a) ?? ``).length
-    )
-    .slice(0, 3)
-});
 
 /** Every option an item can offer, whatever the draw. */
 const optionsOf = (item: Item): string[] => {
@@ -243,6 +246,7 @@ const optionsOf = (item: Item): string[] => {
     case `context`: {
       return [item.answer, ...item.wrong.map(optionText)];
     }
+    // no default
   }
 };
 
@@ -449,14 +453,14 @@ describe(`the mock-test corpus`, () => {
               size: option.length + (question.whys?.at(index)?.length ?? 0)
             }))
             .filter(({ index }) => index !== question.correct)
-            .sort((a, b) => b.size - a.size);
+            .toSorted((a, b) => b.size - a.size);
           const chose = worst?.index ?? 0;
           const size =
             (worst?.size ?? 0) +
             (question.options.at(question.correct)?.length ?? 0);
           return { question, chose, size };
         })
-        .sort((a, b) => b.size - a.size)
+        .toSorted((a, b) => b.size - a.size)
         .slice(0, asked);
     });
     const questions = misses.map(({ question }, index) => ({

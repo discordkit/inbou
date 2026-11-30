@@ -275,17 +275,17 @@ describe(`the leaderboard`, () => {
   });
 });
 
-describe(`reviewing a question`, () => {
-  /** `/review` is a top-level command, and carries the invoker in `member`. */
-  const reviewIn = (guild = `g1`): Interaction =>
-    ({
-      type: 2,
-      channelId: `chan`,
-      ...(guild === `` ? {} : { guildId: guild }),
-      member: { user: { id: `drake` } },
-      data: { name: `review` }
-    }) as unknown as Interaction;
+/** `/review` is a top-level command, and carries the invoker in `member`. */
+const reviewIn = (guild = `g1`): Interaction =>
+  ({
+    type: 2,
+    channelId: `chan`,
+    ...(guild === `` ? {} : { guildId: guild }),
+    member: { user: { id: `drake` } },
+    data: { name: `review` }
+  }) as unknown as Interaction;
 
+describe(`reviewing a question`, () => {
   it(`shows the asking player their own miss, privately`, async () => {
     // WHY: the reveal already taught this in public, but it scrolls away while
     // people are still typing — and it lists everybody's attempts together, so
@@ -378,17 +378,17 @@ describe(`commands the bot does not have`, () => {
   });
 });
 
-describe(`the buttons under a question`, () => {
-  /** A component interaction, which carries a customId instead of a name. */
-  const press = (customId: string): Interaction =>
-    ({
-      type: 3,
-      channelId: `chan`,
-      guildId: `g1`,
-      member: { user: { id: `drake` } },
-      data: { customId }
-    }) as unknown as Interaction;
+/** A component interaction, which carries a customId instead of a name. */
+const press = (customId: string): Interaction =>
+  ({
+    type: 3,
+    channelId: `chan`,
+    guildId: `g1`,
+    member: { user: { id: `drake` } },
+    data: { customId }
+  }) as unknown as Interaction;
 
+describe(`the buttons under a question`, () => {
   it(`gives a hint from the Hint button`, async () => {
     // WHY: the buttons exist so nobody has to type a command in a channel
     // where typing is how you answer. They must do exactly what the slash
@@ -418,16 +418,16 @@ describe(`the buttons under a question`, () => {
   });
 });
 
-describe(`asking for a hint`, () => {
-  const hintCommand = (): Interaction =>
-    ({
-      type: 2,
-      channelId: `chan`,
-      guildId: `g1`,
-      member: { user: { id: `drake` } },
-      data: { name: `hint` }
-    }) as unknown as Interaction;
+const hintCommand = (): Interaction =>
+  ({
+    type: 2,
+    channelId: `chan`,
+    guildId: `g1`,
+    member: { user: { id: `drake` } },
+    data: { name: `hint` }
+  }) as unknown as Interaction;
 
+describe(`asking for a hint`, () => {
   it(`gives the reading and meaning, privately`, async () => {
     // WHY: ephemeral is the whole design. A public hint would end the race for
     // everybody still working on the answer.
@@ -456,15 +456,15 @@ describe(`asking for a hint`, () => {
   });
 });
 
-describe(`reconfiguring a running session`, () => {
-  const configure = (options: unknown[]): Interaction =>
-    ({
-      type: 2,
-      channelId: `chan`,
-      guildId: `g1`,
-      data: { name: `quiz`, options: [{ name: `config`, options }] }
-    }) as unknown as Interaction;
+const configure = (options: unknown[]): Interaction =>
+  ({
+    type: 2,
+    channelId: `chan`,
+    guildId: `g1`,
+    data: { name: `quiz`, options: [{ name: `config`, options }] }
+  }) as unknown as Interaction;
 
+describe(`reconfiguring a running session`, () => {
   it(`applies settings from the next question`, async () => {
     // WHY: `/quiz config` never takes effect mid-question — moving a deadline
     // players are already racing would be unfair. The reply says so.
@@ -486,20 +486,20 @@ describe(`reconfiguring a running session`, () => {
   });
 });
 
-describe(`reporting feedback`, () => {
-  const feedbackIn = (sub: string, summary: string): Interaction =>
-    ({
-      type: 2,
-      channelId: `chan`,
-      guildId: `g1`,
-      locale: `ja`,
-      member: { user: { id: `drake` } },
-      data: {
-        name: `feedback`,
-        options: [{ name: sub, options: [{ name: `summary`, value: summary }] }]
-      }
-    }) as unknown as Interaction;
+const feedbackIn = (sub: string, summary: string): Interaction =>
+  ({
+    type: 2,
+    channelId: `chan`,
+    guildId: `g1`,
+    locale: `ja`,
+    member: { user: { id: `drake` } },
+    data: {
+      name: `feedback`,
+      options: [{ name: sub, options: [{ name: `summary`, value: summary }] }]
+    }
+  }) as unknown as Interaction;
 
+describe(`reporting feedback`, () => {
   it(`replies privately with a link, never posting to the channel`, async () => {
     // WHY: the link carries the reporter's own user id and this server's id.
     // Posting it publicly would publish those to everyone in the channel,
@@ -564,16 +564,16 @@ describe(`reporting feedback`, () => {
   });
 });
 
-describe(`the privacy commands`, () => {
-  const privacyIn = (sub: string, opts: unknown[] = []): Interaction =>
-    ({
-      type: 2,
-      channelId: `chan`,
-      guildId: `g1`,
-      member: { user: { id: `drake` } },
-      data: { name: `privacy`, options: [{ name: sub, options: opts }] }
-    }) as unknown as Interaction;
+const privacyIn = (sub: string, opts: unknown[] = []): Interaction =>
+  ({
+    type: 2,
+    channelId: `chan`,
+    guildId: `g1`,
+    member: { user: { id: `drake` } },
+    data: { name: `privacy`, options: [{ name: sub, options: opts }] }
+  }) as unknown as Interaction;
 
+describe(`the privacy commands`, () => {
   it(`asks before deleting anything`, async () => {
     // WHY: erasure cannot be undone. A command that deleted on invocation
     // would turn a mistyped command into permanent loss.
@@ -626,15 +626,6 @@ describe(`the privacy commands`, () => {
 });
 
 describe(`what a deletion tells you afterwards`, () => {
-  const press = (customId: string): Interaction =>
-    ({
-      type: 3,
-      channelId: `chan`,
-      guildId: `g1`,
-      member: { user: { id: `drake` } },
-      data: { customId }
-    }) as unknown as Interaction;
-
   it(`says the bot now treats them as new`, async () => {
     // WHY: erasure takes the tracking preference with it, so the next session
     // records them again. Reporting only "deleted" would let somebody who
@@ -675,15 +666,6 @@ describe(`what a deletion tells you afterwards`, () => {
 });
 
 describe(`what opting out tells you`, () => {
-  const privacyIn = (sub: string, opts: unknown[] = []): Interaction =>
-    ({
-      type: 2,
-      channelId: `chan`,
-      guildId: `g1`,
-      member: { user: { id: `drake` } },
-      data: { name: `privacy`, options: [{ name: sub, options: opts }] }
-    }) as unknown as Interaction;
-
   it(`names the one thing that is stored`, async () => {
     // WHY: "off" does not mean nothing is kept — the preference itself is a
     // row. Somebody choosing privacy should not have to assume either more or

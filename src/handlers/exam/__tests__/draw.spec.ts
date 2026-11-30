@@ -234,7 +234,7 @@ describe(`a question`, () => {
   it(`gives longer questions more time, in whole seconds`, () => {
     // WHY: the timer is weighted by length, so a dialogue does not get the
     // same time as a five-word sentence.
-    const short = timeoutFor(`form`, `ぶん（1）です。`, [
+    const shorter = timeoutFor(`form`, `ぶん（1）です。`, [
       `あ`,
       `い`,
       `う`,
@@ -246,8 +246,8 @@ describe(`a question`, () => {
       `う`,
       `え`
     ]);
-    expect(long).toBeGreaterThan(short);
-    expect(short % 1000).toBe(0);
+    expect(long).toBeGreaterThan(shorter);
+    expect(shorter % 1000).toBe(0);
   });
 });
 
@@ -281,7 +281,7 @@ describe(`drawing a test`, () => {
     const items = deck({ 1: 5, 2: 5, 3: 5 });
     const links = Object.fromEntries(
       items
-        .flatMap((item) => item.slots.flatMap((slot) => slot.points))
+        .flatMap((entry) => entry.slots.flatMap((slot) => slot.points))
         .map((point) => [
           point,
           { label: point, url: `https://www.tofugu.com/${point}/` }
@@ -349,7 +349,7 @@ describe(`a ★ question`, () => {
     // give its place away.
     const { prompt } = composeQuestion(bag, 0, 1, seeded(12));
     expect(prompt).toMatch(
-      /^この (＿＿|＿★＿) (＿＿|＿★＿) (＿＿|＿★＿) (＿＿|＿★＿) です。$/u
+      /^この (?:＿＿|＿★＿) (?:＿＿|＿★＿) (?:＿＿|＿★＿) (?:＿＿|＿★＿) です。$/u
     );
     // The pattern above leaves no room for a chunk between the blanks; this
     // pins the star to exactly one of them.
@@ -420,7 +420,7 @@ describe(`a passage`, () => {
     // would reveal the later answer before the earlier question.
     const questions = passageQuestions(passage, 4, 14, seeded(16));
     expect(questions.map((q) => q.number)).toEqual([14, 15, 16, 17]);
-    expect(questions.map((q) => q.slot).sort((a, b) => a - b)).toEqual(
+    expect(questions.map((q) => q.slot).toSorted((a, b) => a - b)).toEqual(
       questions.map((q) => q.slot)
     );
   });
@@ -484,7 +484,9 @@ describe(`a passage`, () => {
       for (const q of questions) asked.add(q.slot);
     }
     expect(sets.size).toBeGreaterThan(40);
-    expect([...asked].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect([...asked].toSorted((a, b) => a - b)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8
+    ]);
   });
 
   it(`gives the English only after its last question`, () => {
@@ -552,45 +554,49 @@ describe(`a full grammar test`, () => {
   });
 });
 
-describe(`a reading test`, () => {
-  const pad = (n: number): string => String(n).padStart(4, `0`);
-  const asks = (
-    n: number,
-    difficulties: readonly Difficulty[]
-  ): ShortItem[`questions`] =>
-    difficulties.map((difficulty, q) => ({
-      question: `しつもん${String(n)}-${String(q)}`,
-      answer: `こたえ${String(n)}-${String(q)}`,
-      wrong: [`か`, `き`, `く`].map((w) => `${w}${String(n)}-${String(q)}`),
-      difficulty,
-      note: `n`
-    }));
-  const short = (n: number, difficulties: Difficulty[]): ShortItem => ({
-    id: `n5-d4-${pad(n)}`,
-    type: `short`,
-    status: `reviewed`,
-    text: `ぶんしょう${String(n)}`,
-    en: `Text ${String(n)}.`,
-    questions: asks(n, difficulties)
-  });
-  const mid = (n: number, difficulties: Difficulty[]): MidItem => ({
-    ...short(n, difficulties),
-    id: `n5-d5-${pad(n)}`,
-    type: `mid`
-  });
-  const info = (n: number, difficulties: Difficulty[]): InfoItem => ({
-    id: `n5-d6-${pad(n)}`,
-    type: `info`,
-    status: `reviewed`,
-    material: {
-      kind: `notice`,
-      title: `おしらせ${String(n)}`,
-      blocks: [{ text: [`あしたは やすみです。`] }]
-    },
-    en: `Notice ${String(n)}.`,
-    questions: asks(n, difficulties)
-  });
+const pad = (n: number): string => String(n).padStart(4, `0`);
 
+const asks = (
+  n: number,
+  difficulties: readonly Difficulty[]
+): ShortItem[`questions`] =>
+  difficulties.map((difficulty, q) => ({
+    question: `しつもん${String(n)}-${String(q)}`,
+    answer: `こたえ${String(n)}-${String(q)}`,
+    wrong: [`か`, `き`, `く`].map((w) => `${w}${String(n)}-${String(q)}`),
+    difficulty,
+    note: `n`
+  }));
+
+const short = (n: number, difficulties: Difficulty[]): ShortItem => ({
+  id: `n5-d4-${pad(n)}`,
+  type: `short`,
+  status: `reviewed`,
+  text: `ぶんしょう${String(n)}`,
+  en: `Text ${String(n)}.`,
+  questions: asks(n, difficulties)
+});
+
+const mid = (n: number, difficulties: Difficulty[]): MidItem => ({
+  ...short(n, difficulties),
+  id: `n5-d5-${pad(n)}`,
+  type: `mid`
+});
+
+const info = (n: number, difficulties: Difficulty[]): InfoItem => ({
+  id: `n5-d6-${pad(n)}`,
+  type: `info`,
+  status: `reviewed`,
+  material: {
+    kind: `notice`,
+    title: `おしらせ${String(n)}`,
+    blocks: [{ text: [`あしたは やすみです。`] }]
+  },
+  en: `Notice ${String(n)}.`,
+  questions: asks(n, difficulties)
+});
+
+describe(`a reading test`, () => {
   /** Enough of every level in every deck for any deal of the mix. */
   const corpus: Item[] = [
     ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) =>
@@ -621,13 +627,13 @@ describe(`a reading test`, () => {
     for (let seed = 1; seed <= 40; seed += 1) {
       // Spread out: small seeds give this generator nearly the same first draw.
       const test = drawTest(`dokkai`, corpus, {}, seeded(seed * 1_000_003));
-      expect(test.map((q) => q.difficulty).sort((a, b) => a - b)).toEqual([
+      expect(test.map((q) => q.difficulty).toSorted((a, b) => a - b)).toEqual([
         1, 1, 2, 2, 3
       ]);
       const hard = test.find((q) => q.difficulty === 3);
       if (hard !== undefined) hardIn.add(hard.mondai);
     }
-    expect([...hardIn].sort((a, b) => a - b)).toEqual([4, 5, 6]);
+    expect([...hardIn].toSorted((a, b) => a - b)).toEqual([4, 5, 6]);
   });
 
   it(`asks a 問題5 text's two questions in the order the text answers them`, () => {
@@ -736,71 +742,71 @@ describe(`a reading test`, () => {
   });
 });
 
+const kanji = (
+  n: number,
+  word: string,
+  difficulty: Difficulty = 1
+): KanjiItem => ({
+  id: `n5-g1-${pad(n)}`,
+  type: `kanji`,
+  status: `reviewed`,
+  word,
+  sentence: `きのう __${word}__を みました。`,
+  en: `e`,
+  // Numbered: two items with one reading would give each other away.
+  answer: `よみ${String(n)}`,
+  wrong: [`よみい${String(n)}`, `よーみ${String(n)}`, `よっみ${String(n)}`],
+  difficulty,
+  note: `n`
+});
+
+const spelling = (
+  n: number,
+  word: string,
+  difficulty: Difficulty = 1
+): SpellingItem => ({
+  id: `n5-g2-${pad(n)}`,
+  type: `spelling`,
+  status: `reviewed`,
+  word,
+  sentence: `きのう __よみ__を みました。`,
+  en: `e`,
+  answer: word,
+  wrong: [`甲`, `乙`, `丙`],
+  difficulty,
+  note: `n`
+});
+
+const context = (n: number, difficulty: Difficulty = 1): ContextItem => ({
+  id: `n5-g3-${pad(n)}`,
+  type: `context`,
+  status: `reviewed`,
+  sentence: `まどを ${BLANK} ください。`,
+  en: `e`,
+  // Numbered, so no item offers another's answer as an option: that would be a give-away.
+  answer: `しめて${String(n)}`,
+  wrong: [`あけて${String(n)}`, `つけて${String(n)}`, `きって${String(n)}`],
+  difficulty,
+  note: `n`
+});
+
+const paraphrase = (n: number, difficulty: Difficulty = 1): ParaphraseItem => ({
+  id: `n5-g4-${pad(n)}`,
+  type: `paraphrase`,
+  status: `reviewed`,
+  sentence: `あには きょうしです。`,
+  en: `e`,
+  answer: `あには おしえて います。${String(n)}`,
+  wrong: [
+    `あには ならって います。${String(n)}`,
+    `あには がくせいです。${String(n)}`,
+    `あには ねて います。${String(n)}`
+  ],
+  difficulty,
+  note: `n`
+});
+
 describe(`a vocabulary test`, () => {
-  const pad = (n: number): string => String(n).padStart(4, `0`);
-  const kanji = (
-    n: number,
-    word: string,
-    difficulty: Difficulty = 1
-  ): KanjiItem => ({
-    id: `n5-g1-${pad(n)}`,
-    type: `kanji`,
-    status: `reviewed`,
-    word,
-    sentence: `きのう __${word}__を みました。`,
-    en: `e`,
-    // Numbered: two items with one reading would give each other away.
-    answer: `よみ${String(n)}`,
-    wrong: [`よみい${String(n)}`, `よーみ${String(n)}`, `よっみ${String(n)}`],
-    difficulty,
-    note: `n`
-  });
-  const spelling = (
-    n: number,
-    word: string,
-    difficulty: Difficulty = 1
-  ): SpellingItem => ({
-    id: `n5-g2-${pad(n)}`,
-    type: `spelling`,
-    status: `reviewed`,
-    word,
-    sentence: `きのう __よみ__を みました。`,
-    en: `e`,
-    answer: word,
-    wrong: [`甲`, `乙`, `丙`],
-    difficulty,
-    note: `n`
-  });
-  const context = (n: number, difficulty: Difficulty = 1): ContextItem => ({
-    id: `n5-g3-${pad(n)}`,
-    type: `context`,
-    status: `reviewed`,
-    sentence: `まどを ${BLANK} ください。`,
-    en: `e`,
-    // Numbered, so no item offers another's answer as an option: that would be a give-away.
-    answer: `しめて${String(n)}`,
-    wrong: [`あけて${String(n)}`, `つけて${String(n)}`, `きって${String(n)}`],
-    difficulty,
-    note: `n`
-  });
-  const paraphrase = (
-    n: number,
-    difficulty: Difficulty = 1
-  ): ParaphraseItem => ({
-    id: `n5-g4-${pad(n)}`,
-    type: `paraphrase`,
-    status: `reviewed`,
-    sentence: `あには きょうしです。`,
-    en: `e`,
-    answer: `あには おしえて います。${String(n)}`,
-    wrong: [
-      `あには ならって います。${String(n)}`,
-      `あには がくせいです。${String(n)}`,
-      `あには ねて います。${String(n)}`
-    ],
-    difficulty,
-    note: `n`
-  });
   const levels: Difficulty[] = [1, 2, 3];
   const WORDS = [
     `山`,
@@ -904,7 +910,7 @@ describe(`a vocabulary test`, () => {
       answer: `ふゆ`,
       wrong: [`ふよ`, `ぶゆ`, `ふうゆ`]
     };
-    const deck: Item[] = [
+    const pool: Item[] = [
       ...corpus.filter((entry) => entry.type !== `context`),
       ...counters,
       ...Array.from({ length: 8 }, (_, i) => context(i + 3, levels[i % 3])),
@@ -915,7 +921,7 @@ describe(`a vocabulary test`, () => {
     ];
     for (let seed = 1; seed <= 60; seed += 1) {
       const ids = new Set(
-        drawTest(`goi`, deck, {}, seeded(seed * 1_000_003)).map((q) => q.itemId)
+        drawTest(`goi`, pool, {}, seeded(seed * 1_000_003)).map((q) => q.itemId)
       );
       expect(ids.has(counters[0].id) && ids.has(counters[1].id)).toBe(false);
       expect(ids.has(ear.id) && ids.has(eye.id)).toBe(false);

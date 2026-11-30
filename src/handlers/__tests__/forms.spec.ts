@@ -23,7 +23,7 @@ describe(`formTable: reshaping for the quiz`, () => {
     const table = formTable(`書く`, [`v5k`]);
     expect(table?.polite[`non-past-negative`]).toBe(`書きません`);
     expect(table?.polite[`past-negative`]).toBe(`書きませんでした`);
-    expect(Object.keys(table?.polite ?? {}).sort()).toEqual([
+    expect(Object.keys(table?.polite ?? {}).toSorted()).toEqual([
       `non-past-affirmative`,
       `non-past-negative`,
       `past-affirmative`,

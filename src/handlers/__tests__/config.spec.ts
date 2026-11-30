@@ -157,7 +157,7 @@ describe(`reporting mistakes`, () => {
     // WHY: a player who mistyped two options should fix both in one go rather
     // than discovering the second after correcting the first.
     const errors = failures({ level: `N9`, class: `nidan`, length: `many` });
-    expect(errors.map((e) => e.option).sort()).toEqual([
+    expect(errors.map((e) => e.option).toSorted()).toEqual([
       `class`,
       `length`,
       `level`

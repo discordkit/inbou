@@ -225,6 +225,9 @@ describe(`starting a test`, () => {
   });
 });
 
+const url = (point: string) =>
+  `https://www.tofugu.com/japanese-grammar/${point}/`;
+
 describe(`running a test`, () => {
   it(`opens question one after the intro, not question two`, async () => {
     // WHY: the intro holds question one unseen. Advancing past it would
@@ -261,8 +264,6 @@ describe(`running a test`, () => {
 
   it(`links the revealed question's grammar to its review page`, async () => {
     // WHY: the links travel from the corpus through the draw and the session to the reveal. Any step that drops them leaves students with nothing to click, and no error anywhere.
-    const url = (point: string) =>
-      `https://www.tofugu.com/japanese-grammar/${point}/`;
     const review = Object.fromEntries(
       [`point-1`, `point-2`, `point-3`].map((point) => [
         point,
@@ -282,7 +283,9 @@ describe(`running a test`, () => {
     // wondering what they scored.
     const { deps, calls } = await started();
     for (let i = 0; i < 3; i += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- in order: each question must close before the next one opens
       await handleTimeout(deps, `chan`);
+      // oxlint-disable-next-line no-await-in-loop -- in order: each question must close before the next one opens
       await handleResume(deps, `chan`);
     }
     expect((await deps.session.current())?.state).toBe(`finished`);
@@ -337,12 +340,13 @@ describe(`running a test`, () => {
     const counts: string[] = [];
     for (const userId of [`a`, `b`, `c`, `d`]) {
       const before = calls.length;
+      // oxlint-disable-next-line no-await-in-loop -- in order: the counter's edits depend on which voter came before
       await handleVote(deps, interaction, `chan`, { userId, token, option: 0 });
       const edit = calls.slice(before).find((call) => call.kind === `edit`);
       counts.push(
         edit === undefined
           ? `-`
-          : (/(\d) answered/u.exec(edit.body)?.[1] ?? `?`)
+          : (/(?<count>\d) answered/u.exec(edit.body)?.groups?.count ?? `?`)
       );
     }
     expect(counts).toEqual([`1`, `2`, `-`, `4`]);
@@ -446,54 +450,73 @@ describe(`a passage card`, () => {
   });
 });
 
-describe(`private follow-ups after a reading reveal`, () => {
-  const explained = (n: number): ShortItem => ({
-    id: `n5-d4-${String(n).padStart(4, `0`)}`,
-    type: `short`,
-    status: `reviewed`,
-    text: `ぶん${String(n)}`,
-    en: `Text ${String(n)}.`,
+const explained = (n: number): ShortItem => ({
+  id: `n5-d4-${String(n).padStart(4, `0`)}`,
+  type: `short`,
+  status: `reviewed`,
+  text: `ぶん${String(n)}`,
+  en: `Text ${String(n)}.`,
+  questions: [
+    {
+      question: `しつもん${String(n)}`,
+      answer: `A`,
+      wrong: [
+        { option: `B`, why: `WHY-B` },
+        { option: `C`, why: `WHY-C` },
+        { option: `D`, why: `WHY-D` }
+      ],
+      difficulty: 2,
+      note: `n`
+    }
+  ]
+});
+
+/** A press from one player, carrying its own reply token. */
+const press = (userId: string, token: string): Interaction =>
+  ({
+    applicationId: `app`,
+    token,
+    member: { user: { id: userId } }
+  }) as unknown as Interaction;
+
+const long = (n: number): ShortItem => {
+  const base = explained(n);
+  const [q] = base.questions;
+  if (q === undefined || !(`wrong` in q)) throw new Error(`no question`);
+  return {
+    ...base,
     questions: [
       {
-        question: `しつもん${String(n)}`,
-        answer: `A`,
-        wrong: [
-          { option: `B`, why: `WHY-B` },
-          { option: `C`, why: `WHY-C` },
-          { option: `D`, why: `WHY-D` }
-        ],
-        difficulty: 2,
-        note: `n`
+        ...q,
+        wrong: q.wrong.map((option) =>
+          typeof option === `string`
+            ? option
+            : { ...option, why: `${option.why} ${`x`.repeat(1100)}` }
+        )
       }
     ]
-  });
-
-  /** A press from one player, carrying its own reply token. */
-  const press = (userId: string, token: string): Interaction =>
-    ({
-      applicationId: `app`,
-      token,
-      member: { user: { id: userId } }
-    }) as unknown as Interaction;
-
-  /** A reading test with its first card open, and a way to vote by option text. */
-  const opened = async () => {
-    const run = setup({ items: [explained(1), explained(2)] });
-    await startTest(run.deps, interaction, `chan`, `guild`, `dokkai`);
-    await handleResume(run.deps, `chan`);
-    const view = await run.deps.session.current();
-    const open = view?.context.questions.at(view.context.index);
-    if (open === undefined) throw new Error(`no open question`);
-    const choose = async (userId: string, token: string, option: string) => {
-      await handleVote(run.deps, press(userId, token), `chan`, {
-        userId,
-        token: open.token,
-        option: open.options.indexOf(option)
-      });
-    };
-    return { ...run, choose };
   };
+};
 
+/** A reading test with its first card open, and a way to vote by option text. */
+const opened = async () => {
+  const run = setup({ items: [explained(1), explained(2)] });
+  await startTest(run.deps, interaction, `chan`, `guild`, `dokkai`);
+  await handleResume(run.deps, `chan`);
+  const view = await run.deps.session.current();
+  const open = view?.context.questions.at(view.context.index);
+  if (open === undefined) throw new Error(`no open question`);
+  const choose = async (userId: string, token: string, option: string) => {
+    await handleVote(run.deps, press(userId, token), `chan`, {
+      userId,
+      token: open.token,
+      option: open.options.indexOf(option)
+    });
+  };
+  return { ...run, choose };
+};
+
+describe(`private follow-ups after a reading reveal`, () => {
   it(`tells each wrong voter, privately and after the reveal, why their final choice was wrong`, async () => {
     // WHY: the user's design (2026-11-22). The why is personal to the choice, so it goes only to the student who made it, on their latest press, once the public answer is out.
     const { deps, calls, choose } = await opened();
@@ -524,36 +547,22 @@ describe(`private follow-ups after a reading reveal`, () => {
 
   it(`sends My results in more than one private message when the whys do not fit in one`, async () => {
     // WHY: Discord rejects a reply over 2,000 characters, and My results never drops a why. The rest must follow on the same press, privately and in order, or the student who missed the most sees nothing.
-    const long = (n: number): ShortItem => {
-      const base = explained(n);
-      const [q] = base.questions;
-      if (q === undefined || !(`wrong` in q)) throw new Error(`no question`);
-      return {
-        ...base,
-        questions: [
-          {
-            ...q,
-            wrong: q.wrong.map((option) =>
-              typeof option === `string`
-                ? option
-                : { ...option, why: `${option.why} ${`x`.repeat(1100)}` }
-            )
-          }
-        ]
-      };
-    };
     const run = setup({ items: [long(1), long(2)] });
     await startTest(run.deps, interaction, `chan`, `guild`, `dokkai`);
     for (let card = 0; card < 2; card += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- in order: each card must be answered and closed before the next one opens
       await handleResume(run.deps, `chan`);
+      // oxlint-disable-next-line no-await-in-loop -- in order: each card must be answered and closed before the next one opens
       const view = await run.deps.session.current();
       const open = view?.context.questions.at(view.context.index);
       if (open === undefined) throw new Error(`no open question`);
+      // oxlint-disable-next-line no-await-in-loop -- in order: each card must be answered and closed before the next one opens
       await handleVote(run.deps, press(`ann`, `vote-${String(card)}`), `chan`, {
         userId: `ann`,
         token: open.token,
         option: open.options.indexOf(`B`)
       });
+      // oxlint-disable-next-line no-await-in-loop -- in order: each card must be answered and closed before the next one opens
       await handleTimeout(run.deps, `chan`);
     }
     const testId = (await run.deps.session.current())?.context.testId ?? ``;
@@ -580,6 +589,7 @@ describe(`private follow-ups after a reading reveal`, () => {
     // WHY: each follow-up is a call to Discord, and the free plan allows 50 per invocation. Past the cap the reveal itself, or the next question, would fail; the students left out still have My results.
     const { deps, calls, choose } = await opened();
     for (let n = 0; n < FOLLOW_UP_MAX + 5; n += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- in order: votes on one session land one at a time, as the Durable Object takes them
       await choose(`p${String(n)}`, `t${String(n)}`, `B`);
     }
     await handleTimeout(deps, `chan`);

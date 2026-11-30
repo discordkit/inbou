@@ -212,6 +212,18 @@ describe(`a closed question`, () => {
   });
 });
 
+const blank = (number: number, en: string) =>
+  question({
+    type: `passage`,
+    mondai: 3,
+    number,
+    card: 14,
+    prompt: `あ［14］い［15］う。`,
+    answered: `あ__で__い__に__う。`,
+    en,
+    note: `Note ${String(number)}.`
+  });
+
 describe(`the reveal`, () => {
   it(`shows the drawn answer underlined, without inline readings`, () => {
     // WHY: the reveal is a heading; the underline is what marks the answer,
@@ -232,17 +244,6 @@ describe(`the reveal`, () => {
     // WHY: the passage is answered as one card, so it is revealed as one —
     // the completed passage, each blank's answer and note, and the English
     // once, at the end.
-    const blank = (number: number, en: string) =>
-      question({
-        type: `passage`,
-        mondai: 3,
-        number,
-        card: 14,
-        prompt: `あ［14］い［15］う。`,
-        answered: `あ__で__い__に__う。`,
-        en,
-        note: `Note ${String(number)}.`
-      });
     const reveal = JSON.stringify(
       revealMessage([
         {
@@ -352,6 +353,11 @@ describe(`button ids`, () => {
   });
 });
 
+const long = (n: number) => ({
+  label: `〜くなかった／〜じゃなかった`,
+  url: `https://www.tofugu.com/japanese-grammar/explanatory-nda-ndesu-noda-nodesu/#for-explaining-${String(n)}`
+});
+
 describe(`results`, () => {
   it(`offers My results only when someone answered`, () => {
     // WHY: a button that can only say "you did not answer" is clutter.
@@ -447,10 +453,6 @@ describe(`results`, () => {
 
   it(`fits Discord's 2,000 characters however much is missed, keeping every answer`, () => {
     // WHY: Discord rejects a reply over the limit, so the student who missed the most would see nothing at all. Links go first, from the end; the answers stay, and the answer cards above still have every link.
-    const long = (n: number) => ({
-      label: `〜くなかった／〜じゃなかった`,
-      url: `https://www.tofugu.com/japanese-grammar/explanatory-nda-ndesu-noda-nodesu/#for-explaining-${String(n)}`
-    });
     const questions = Array.from({ length: 17 }, (_, i) =>
       question({ number: i + 1, review: [long(i), long(i + 100)] })
     );
@@ -484,26 +486,26 @@ describe(`a button label`, () => {
   });
 });
 
-describe(`a reading card`, () => {
-  const reading = (overrides: Partial<ExamQuestion> = {}): ExamQuestion =>
-    question({
-      itemId: `n5-d4-0001`,
-      type: `short`,
-      mondai: 4,
-      prompt: `{今日|きょう}は 6{時|じ}に {帰|かえ}ります。`,
-      answered: `{今日|きょう}は 6{時|じ}に {帰|かえ}ります。`,
-      question: `{何時|なんじ}に {帰|かえ}りますか。`,
-      options: [
-        `5{時|じ}に {帰|かえ}ります。`,
-        `6{時|じ}に {帰|かえ}ります。`,
-        `7{時|じ}`,
-        `8{時|じ}`
-      ],
-      whys: [`WHY-FIVE`, ``, `WHY-SEVEN`, `WHY-EIGHT`],
-      correct: 1,
-      ...overrides
-    });
+const reading = (overrides: Partial<ExamQuestion> = {}): ExamQuestion =>
+  question({
+    itemId: `n5-d4-0001`,
+    type: `short`,
+    mondai: 4,
+    prompt: `{今日|きょう}は 6{時|じ}に {帰|かえ}ります。`,
+    answered: `{今日|きょう}は 6{時|じ}に {帰|かえ}ります。`,
+    question: `{何時|なんじ}に {帰|かえ}りますか。`,
+    options: [
+      `5{時|じ}に {帰|かえ}ります。`,
+      `6{時|じ}に {帰|かえ}ります。`,
+      `7{時|じ}`,
+      `8{時|じ}`
+    ],
+    whys: [`WHY-FIVE`, ``, `WHY-SEVEN`, `WHY-EIGHT`],
+    correct: 1,
+    ...overrides
+  });
 
+describe(`a reading card`, () => {
   it(`puts the options in the card, and only their numbers on the buttons`, () => {
     // WHY: reading options are sentences, too long for an 80-character button and too important to trim. The paper prints them under the question; the buttons only pick one.
     const message = questionMessage(view(reading()));
@@ -576,20 +578,20 @@ describe(`a reading card`, () => {
   });
 });
 
-describe(`a vocabulary card`, () => {
-  const vocab = (overrides: Partial<ExamQuestion> = {}): ExamQuestion =>
-    question({
-      itemId: `n5-g1-0001`,
-      type: `kanji`,
-      mondai: 1,
-      prompt: `__先週__ うみへ いきました。`,
-      answered: `__{先週|せんしゅう}__ うみへ いきました。`,
-      options: [`せんしゅ`, `せんしゅう`, `せんじゅう`, `さきしゅう`],
-      correct: 1,
-      points: [],
-      ...overrides
-    });
+const vocab = (overrides: Partial<ExamQuestion> = {}): ExamQuestion =>
+  question({
+    itemId: `n5-g1-0001`,
+    type: `kanji`,
+    mondai: 1,
+    prompt: `__先週__ うみへ いきました。`,
+    answered: `__{先週|せんしゅう}__ うみへ いきました。`,
+    options: [`せんしゅ`, `せんしゅう`, `せんじゅう`, `さきしゅう`],
+    correct: 1,
+    points: [],
+    ...overrides
+  });
 
+describe(`a vocabulary card`, () => {
   it(`shows a 漢字読み word with no reading, and its options on the buttons`, () => {
     // WHY: the reading is the question, so the card must not print it anywhere. The options go on labelled buttons, the user's choice for Section 1.
     const message = questionMessage(view(vocab()));
