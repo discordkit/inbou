@@ -483,6 +483,7 @@ export const handleCommand = async (
       return;
     }
 
+    // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
     diagnostics.UNKNOWN_INTERACTION({ name: customId ?? `unnamed component` });
     return;
   }
@@ -560,6 +561,7 @@ export const handleCommand = async (
   // An unregistered name means the deployed command list and this switch have
   // drifted. Say so rather than leaving the interaction to time out, which
   // shows the user "the application did not respond".
+  // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
   diagnostics.UNKNOWN_INTERACTION({
     name: `${name}${invocation.subcommand === undefined ? `` : ` ${invocation.subcommand}`}`
   });

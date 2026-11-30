@@ -104,6 +104,7 @@ export const d1Scores = (db: D1Database): ScorePort => ({
         )
       );
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.SCORES_UNAVAILABLE({
         action: `record a finished session`,
         ...(detailOf(error) === undefined ? {} : { detail: detailOf(error) })
@@ -123,6 +124,7 @@ export const d1Scores = (db: D1Database): ScorePort => ({
         .all<Row>();
       return results.map(toStanding);
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.SCORES_UNAVAILABLE({
         action: `read the leaderboard`,
         ...(detailOf(error) === undefined ? {} : { detail: detailOf(error) })
@@ -141,6 +143,7 @@ export const d1Scores = (db: D1Database): ScorePort => ({
         .first<Row>();
       return row === null ? null : toStanding(row);
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.SCORES_UNAVAILABLE({
         action: `read a player's standing`,
         ...(detailOf(error) === undefined ? {} : { detail: detailOf(error) })

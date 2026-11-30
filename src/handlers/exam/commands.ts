@@ -56,6 +56,7 @@ export const handleExamInteraction = async (
       await myResults(deps, interaction, testId, userId);
       return true;
     }
+    // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
     diagnostics.UNKNOWN_INTERACTION({ name: customId });
     return true;
   }
@@ -89,6 +90,7 @@ export const handleExamInteraction = async (
       await endTest(deps, interaction, channelId);
       return true;
     }
+    // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
     diagnostics.UNKNOWN_INTERACTION({ name: `${name} ${subcommand ?? ``}` });
     await deps.discord.reply(interaction, {
       content: `I do not have a handler for that yet.`,

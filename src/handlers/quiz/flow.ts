@@ -209,6 +209,7 @@ export const finish = async (
           }))
       );
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.SCORES_UNAVAILABLE({
         action: `record a finished session`,
         detail: error instanceof Error ? error.message : String(error)

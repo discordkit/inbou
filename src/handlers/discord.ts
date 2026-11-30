@@ -159,6 +159,7 @@ export const discordEffects: DiscordEffects = {
       });
       return (message as { id?: string }).id ?? null;
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `posting an embed`,
         status: statusOf(error),
@@ -176,6 +177,7 @@ export const discordEffects: DiscordEffects = {
       });
       return (message as { id?: string }).id ?? null;
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `posting a message`,
         status: statusOf(error),
@@ -195,6 +197,7 @@ export const discordEffects: DiscordEffects = {
     } catch (error) {
       // Deliberately not rethrown. A missing reaction is cosmetic; abandoning
       // the round over it would not be.
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `adding the ${emoji} reaction`,
         status: statusOf(error),
@@ -224,6 +227,7 @@ export const discordEffects: DiscordEffects = {
         { anonymous: true }
       );
     } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `replying to an interaction`,
         status: statusOf(error),
@@ -249,11 +253,13 @@ export const v2Effects: V2Effects = {
       return (message as { id?: string }).id ?? null;
     } catch (error) {
       if (isValidationError(error)) {
+        // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
         diagnostics.COMPONENT_LAYOUT_INVALID({
           action: `posting a mock-test message`,
           detail: detailOf(error)
         });
       } else {
+        // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
         diagnostics.DISCORD_REQUEST_FAILED({
           action: `posting a mock-test message`,
           status: statusOf(error),
@@ -280,6 +286,7 @@ export const v2Effects: V2Effects = {
     } catch (error) {
       // Not rethrown. An unsettled question is untidy, and a vote on it is
       // already rejected by its token.
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `settling a closed question`,
         status: statusOf(error),
@@ -308,6 +315,7 @@ export const followUpEffects: FollowUpEffects = {
     } catch (error) {
       // Not rethrown. One student missing a note must not stop the test, and
       // My results has every why.
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `sending a private follow-up`,
         status: statusOf(error),

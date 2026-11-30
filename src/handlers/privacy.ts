@@ -55,6 +55,7 @@ const detailOf = (error: unknown): string | undefined =>
   error instanceof Error ? error.message : undefined;
 
 const report = (action: string, error: unknown): void => {
+  // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
   diagnostics.SCORES_UNAVAILABLE({
     action,
     ...(detailOf(error) === undefined ? {} : { detail: detailOf(error) })

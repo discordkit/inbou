@@ -283,6 +283,7 @@ const sendFollowUps = async (
     await deps.followUps.send(reply, content);
     sent += 1;
   }
+  // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
   if (skipped > 0) diagnostics.FOLLOW_UPS_CAPPED({ sent, skipped });
 };
 
