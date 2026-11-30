@@ -159,8 +159,8 @@ export const d1Scores = (db: D1Database): ScorePort => ({
  */
 export const noScores: ScorePort = {
   record: async () => {},
-  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
-  top: async () => [],
-  // oxlint-disable-next-line typescript/require-await -- a stub of an async port: nothing to await, and promise-function-async requires the async
-  forUser: async () => null
+  // oxlint-disable-next-line unicorn/no-useless-promise-resolve-reject -- a constant from an async stub: require-await and promise-function-async rule out the other forms
+  top: async () => Promise.resolve([]),
+  // oxlint-disable-next-line unicorn/no-useless-promise-resolve-reject -- a constant from an async stub: require-await and promise-function-async rule out the other forms
+  forUser: async () => Promise.resolve(null)
 };

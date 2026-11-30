@@ -824,16 +824,19 @@ export const pointsOf = (item: Item): string[] => {
     case `paraphrase`: {
       return [];
     }
+    // no default
   }
 };
 
-/**
- * A picture's material as markup, one line per line of the picture.
- *
- * The one text form of the picture: its alt text, the readings line under it, and its share of the timer all come from here, so none can drift from what the picture shows.
- */
-export const materialMarkup = (material: Material): string =>
-  materialLines(material).join(`\n`);
+const optional = (more: readonly string[] | undefined): readonly string[] =>
+  more ?? [];
+
+/** A price as a till prints it: ¥1,200. */
+export const yen = (amount: number): string =>
+  `¥${amount.toLocaleString(`en-US`)}`;
+
+/** How a box on a form reads aloud: ticked or not. */
+export const CHECKS = { on: `☑`, off: `☐` } as const;
 
 const blockLines = (block: Block): string[] =>
   `text` in block
@@ -848,16 +851,6 @@ const blockLines = (block: Block): string[] =>
             ...list.rows.map((row) => row.join(` `))
           ])
         : block.panels.flatMap((panel) => [panel.head, ...panel.lines]);
-
-/** A price as a till prints it: ¥1,200. */
-export const yen = (amount: number): string =>
-  `¥${amount.toLocaleString(`en-US`)}`;
-
-/** How a box on a form reads aloud: ticked or not. */
-export const CHECKS = { on: `☑`, off: `☐` } as const;
-
-const optional = (more: readonly string[] | undefined): readonly string[] =>
-  more ?? [];
 
 const materialLines = (material: Material): string[] => {
   switch (material.kind) {
@@ -1036,8 +1029,17 @@ const materialLines = (material: Material): string[] => {
         ...optional(material.foot)
       ];
     }
+    // no default
   }
 };
+
+/**
+ * A picture's material as markup, one line per line of the picture.
+ *
+ * The one text form of the picture: its alt text, the readings line under it, and its share of the timer all come from here, so none can drift from what the picture shows.
+ */
+export const materialMarkup = (material: Material): string =>
+  materialLines(material).join(`\n`);
 
 /**
  * The review link for every point an item uses, by point id.
@@ -1641,6 +1643,7 @@ const structureProblems = (material: Material, where: string): string[] => {
         );
       });
     }
+    // no default
   }
 };
 
@@ -1683,8 +1686,8 @@ export const withTarget = (
 const outsideTargets = (sentence: string): string =>
   sentence.replaceAll(TARGET, ``);
 
-const kanjiIn = (text: string): string[] =>
-  text.match(/\p{Script=Han}/gu) ?? [];
+const kanjiIn = (value: string): string[] =>
+  value.match(/\p{Script=Han}/gu) ?? [];
 
 /**
  * What is mechanically wrong with a Section 1 item.
@@ -1788,6 +1791,7 @@ const vocabProblems = (item: VocabItem): string[] => {
       }
       break;
     }
+    // no default
   }
   return problems;
 };
@@ -1834,6 +1838,7 @@ export const itemProblems = (
     case `paraphrase`: {
       return vocabProblems(item);
     }
+    // no default
   }
 };
 
@@ -1958,12 +1963,12 @@ export const corpusProblems = (items: readonly Item[]): string[] => {
 const sharedEnding = (texts: readonly string[]): string => {
   const [first = ``, ...rest] = texts;
   let length = first.length;
-  for (const text of rest) {
+  for (const entry of rest) {
     let same = 0;
     while (
       same < length &&
-      same < text.length &&
-      text[text.length - 1 - same] === first[first.length - 1 - same]
+      same < entry.length &&
+      entry[entry.length - 1 - same] === first[first.length - 1 - same]
     ) {
       same += 1;
     }

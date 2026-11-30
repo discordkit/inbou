@@ -61,6 +61,7 @@ export const materialWidth = (material: Material): number => {
     case `timetable`: {
       return SHEET_WIDTH;
     }
+    // no default
   }
 };
 
@@ -121,5 +122,6 @@ export const materialHtml = (material: Material, show: Show): string => {
     case `timetable`: {
       return sheetHtml(material, show);
     }
+    // no default
   }
 };

@@ -147,26 +147,6 @@ const examDepsFor = (env: Env, channelId: string): ExamDeps => ({
   quizRunning: async () => running(sessionFor(env, channelId))
 });
 
-export default {
-  /**
-   * Take an event and answer at once; the work runs afterwards in `waitUntil`.
-   *
-   * Every caller here (the bot, and the session objects' alarms) only hands an event over. Answering after the work would tie the work to the caller's request: when the bot's request ended, Cloudflare cancelled the work with it, and the requests waiting for answers shared one pool of six connections with the work's own calls to Discord. Under a class's votes, presses were lost. `waitUntil` gives the work up to 30 seconds of its own, far more than any event needs.
-   */
-  async fetch(
-    request: Request,
-    env: Env,
-    ctx: ExecutionContext
-  ): Promise<Response> {
-    // Workers have no `process.env`. Idempotent, so per-request is fine.
-    discord.setToken(`Bot ${env.DISCORD_BOT_TOKEN}`);
-
-    const event = await request.json<ForwardedEvent>();
-    ctx.waitUntil(handleEvent(env, event));
-    return new Response(null, { status: 202 });
-  }
-} satisfies ExportedHandler<Env>;
-
 /** Route one event. Failures are reported, never thrown: nobody is waiting for them. */
 const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
   try {
@@ -218,6 +198,7 @@ const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
         );
         break;
       }
+      // no default
     }
   } catch (error) {
     // Report rather than throw: the bot Worker only forwards, and a failure
@@ -225,3 +206,23 @@ const handleEvent = async (env: Env, event: ForwardedEvent): Promise<void> => {
     console.error(`Failed to handle ${event.type}`, error);
   }
 };
+
+export default {
+  /**
+   * Take an event and answer at once; the work runs afterwards in `waitUntil`.
+   *
+   * Every caller here (the bot, and the session objects' alarms) only hands an event over. Answering after the work would tie the work to the caller's request: when the bot's request ended, Cloudflare cancelled the work with it, and the requests waiting for answers shared one pool of six connections with the work's own calls to Discord. Under a class's votes, presses were lost. `waitUntil` gives the work up to 30 seconds of its own, far more than any event needs.
+   */
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext
+  ): Promise<Response> {
+    // Workers have no `process.env`. Idempotent, so per-request is fine.
+    discord.setToken(`Bot ${env.DISCORD_BOT_TOKEN}`);
+
+    const event = await request.json<ForwardedEvent>();
+    ctx.waitUntil(handleEvent(env, event));
+    return new Response(null, { status: 202 });
+  }
+} satisfies ExportedHandler<Env>;

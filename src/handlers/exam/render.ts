@@ -156,6 +156,14 @@ export const heading2 = (text: string): string =>
     .map((line) => `## ${line}`)
     .join(`\n`);
 
+/** Text followed by a small line of its kanji's readings, if it has any. */
+const withReadings = (text: string, markup: string): string => {
+  const readings = readingsOf(markup)
+    .map(({ base, reading }) => `${base} ${reading}`)
+    .join(` · `);
+  return readings === `` ? text : `${text}\n-# ${readings}`;
+};
+
 /**
  * A sentence as the card shows it: large, as the paper prints it, with its
  * readings in one small line below.
@@ -183,14 +191,6 @@ export const passageBlock = (markup: string): string =>
       .join(`\n`),
     markup
   );
-
-/** Text followed by a small line of its kanji's readings, if it has any. */
-const withReadings = (text: string, markup: string): string => {
-  const readings = readingsOf(markup)
-    .map(({ base, reading }) => `${base} ${reading}`)
-    .join(` · `);
-  return readings === `` ? text : `${text}\n-# ${readings}`;
-};
 
 /** Fit a label inside Discord's limit. The full text is in the reveal. */
 export const fitLabel = (text: string): string =>
@@ -490,6 +490,56 @@ const distribution = (question: ExamQuestion, tally: Tally): string => {
 };
 
 /**
+ * A reading card's reveal: for each question, its stem, the answer, the note and how the room answered, then the English once.
+ *
+ * Never the text again: the closed card sits just above. And never a why: each student who chose wrong is told theirs privately, which keeps the channel short (the user's choice, 2026-11-22). The note stays public, so a student who did not vote still learns where the answer was.
+ */
+const readingReveal = (
+  results: ReadonlyArray<{ question: ExamQuestion; tally: Tally }>
+): MessageComponent => {
+  const several = results.length > 1;
+  const parts = results.flatMap(({ question, tally }, index) => {
+    const answer = display(question.options.at(question.correct) ?? ``);
+    const stem = bare(question.question ?? ``).replaceAll(`\n`, ` `);
+    return [
+      ...(index > 0
+        ? [
+            {
+              type: ComponentType.Separator as const,
+              divider: true,
+              spacing: 1 as const
+            }
+          ]
+        : []),
+      {
+        type: ComponentType.TextDisplay as const,
+        content: `${several ? `**［${String(question.number)}］** ` : ``}${stem}\n✅ **${String(question.correct + 1)} ${answer}** · ${summaryOf(tally)}\n${display(question.note)}${reviewLine(question.review)}`
+      },
+      {
+        type: ComponentType.TextDisplay as const,
+        content: distribution(question, tally)
+      }
+    ];
+  });
+  const en = results
+    .map(({ question }) => question.en)
+    .find((text) => text !== ``);
+
+  return [
+    {
+      type: ComponentType.Container,
+      accentColor: MOSS,
+      components: [
+        ...parts,
+        ...(en === undefined
+          ? []
+          : [{ type: ComponentType.TextDisplay as const, content: `_${en}_` }])
+      ]
+    }
+  ];
+};
+
+/**
  * The answers, why, and how the room answered.
  *
  * The distribution is shown only now that the card has closed. While it was
@@ -561,56 +611,6 @@ export const revealMessage = (
         },
         { type: ComponentType.Separator, divider: true, spacing: 1 },
         { type: ComponentType.TextDisplay, content: blanks },
-        ...(en === undefined
-          ? []
-          : [{ type: ComponentType.TextDisplay as const, content: `_${en}_` }])
-      ]
-    }
-  ];
-};
-
-/**
- * A reading card's reveal: for each question, its stem, the answer, the note and how the room answered, then the English once.
- *
- * Never the text again: the closed card sits just above. And never a why: each student who chose wrong is told theirs privately, which keeps the channel short (the user's choice, 2026-11-22). The note stays public, so a student who did not vote still learns where the answer was.
- */
-const readingReveal = (
-  results: ReadonlyArray<{ question: ExamQuestion; tally: Tally }>
-): MessageComponent => {
-  const several = results.length > 1;
-  const parts = results.flatMap(({ question, tally }, index) => {
-    const answer = display(question.options.at(question.correct) ?? ``);
-    const stem = bare(question.question ?? ``).replaceAll(`\n`, ` `);
-    return [
-      ...(index > 0
-        ? [
-            {
-              type: ComponentType.Separator as const,
-              divider: true,
-              spacing: 1 as const
-            }
-          ]
-        : []),
-      {
-        type: ComponentType.TextDisplay as const,
-        content: `${several ? `**［${String(question.number)}］** ` : ``}${stem}\n✅ **${String(question.correct + 1)} ${answer}** · ${summaryOf(tally)}\n${display(question.note)}${reviewLine(question.review)}`
-      },
-      {
-        type: ComponentType.TextDisplay as const,
-        content: distribution(question, tally)
-      }
-    ];
-  });
-  const en = results
-    .map(({ question }) => question.en)
-    .find((text) => text !== ``);
-
-  return [
-    {
-      type: ComponentType.Container,
-      accentColor: MOSS,
-      components: [
-        ...parts,
         ...(en === undefined
           ? []
           : [{ type: ComponentType.TextDisplay as const, content: `_${en}_` }])
@@ -824,20 +824,16 @@ export const myResultsPages = (
   const text = myResultsText(questions, answers, result);
   if (text.length <= CONTENT_MAX) return [text];
 
-  // A why is the `> ` line under its question, and moves with it.
-  const blocks = text
-    .split(`\n`)
-    .reduce<string[]>(
-      (all, line) =>
-        line.startsWith(`> `) && all.length > 0
-          ? [...all.slice(0, -1), `${all.at(-1) ?? ``}\n${line}`]
-          : [...all, line],
-      []
-    );
+  // A why is the `> ` line under its question, and moves with it: split only
+  // at line breaks that do not start one.
+  const blocks = text.split(/\n(?!> )/u);
   return blocks.reduce<string[]>((pages, block) => {
     const last = pages.at(-1);
-    return last !== undefined && last.length + 1 + block.length <= CONTENT_MAX
-      ? [...pages.slice(0, -1), `${last}\n${block}`]
-      : [...pages, block];
+    if (last !== undefined && last.length + 1 + block.length <= CONTENT_MAX) {
+      pages[pages.length - 1] = `${last}\n${block}`;
+    } else {
+      pages.push(block);
+    }
+    return pages;
   }, []);
 };

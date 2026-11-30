@@ -420,7 +420,7 @@ export const leaderboard = (
 ): Array<{ userId: string; points: number }> =>
   Object.entries(context.scores)
     .map(([userId, points]) => ({ userId, points }))
-    .sort((a, b) => b.points - a.points);
+    .toSorted((a, b) => b.points - a.points);
 
 /**
  * The state a Durable Object persists.
