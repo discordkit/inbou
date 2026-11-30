@@ -66,8 +66,8 @@ const statusOf = (error: unknown): number | undefined => {
  */
 export const redactTokens = (text: string): string =>
   text.replaceAll(
-    /(\/(?:interactions|webhooks)\/\d+\/)[^/\s'"]+/gu,
-    `$1<token>`
+    /(?<path>\/(?:interactions|webhooks)\/\d+\/)[^/\s'"]+/gu,
+    `$<path><token>`
   );
 
 const detailOf = (error: unknown): string =>

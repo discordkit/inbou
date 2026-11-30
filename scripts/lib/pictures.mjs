@@ -91,7 +91,7 @@ export const fontsFor = (repo) => {
     const dir = dirname(require.resolve(`${pkg}/package.json`));
     const ranges = JSON.parse(readFileSync(join(dir, `unicode.json`), `utf8`));
     return Object.entries(ranges).flatMap(([key, css]) => {
-      const part = key.replace(/^\[(\d+)\]$/u, `$1`);
+      const part = key.replace(/^\[(?<part>\d+)\]$/u, `$<part>`);
       return (weights ?? [null]).flatMap((weight) => {
         const file = join(
           dir,

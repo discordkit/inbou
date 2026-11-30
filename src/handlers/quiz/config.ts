@@ -109,8 +109,8 @@ const listOf = <T>(
 /** JLPT levels. `any` clears the filter, which is how unlevelled words become reachable. */
 const levelSchema = listOf<number>((key) => {
   if (key === `any` || key === `all`) return [];
-  const match = /^n?([1-5])$/u.exec(key);
-  return match === null ? null : [Number(match[1])];
+  const level = /^n?(?<level>[1-5])$/u.exec(key)?.groups?.level;
+  return level === undefined ? null : [Number(level)];
 }, `Use N5 to N1, or \`any\`.`);
 
 const typeSchema = listOf<WordType>((key) => {
@@ -169,9 +169,11 @@ const lengthSchema = v.pipe(
 const timeoutSchema = v.pipe(
   v.string(),
   v.rawTransform<string, number>(({ dataset, addIssue, NEVER }) => {
-    const match = /^(\d+)(s|m|)$/u.exec(dataset.value.trim().toLowerCase());
-    const amount = match === null ? Number.NaN : Number(match[1]);
-    const ms = match?.[2] === `m` ? amount * 60_000 : amount * 1000;
+    const match = /^(?<amount>\d+)(?<unit>s|m|)$/u.exec(
+      dataset.value.trim().toLowerCase()
+    )?.groups;
+    const amount = match === undefined ? Number.NaN : Number(match.amount);
+    const ms = match?.unit === `m` ? amount * 60_000 : amount * 1000;
 
     const parsed = v.safeParse(
       boundedInteger({ min: 30_000, max: 600_000 }),

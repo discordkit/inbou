@@ -1412,7 +1412,7 @@ const passageBlankProblems = (item: PassageItem): string[] => {
       }
     }
   });
-  const marks = [...item.text.matchAll(/（(\d+)）/gu)];
+  const marks = [...item.text.matchAll(/（\d+）/gu)];
   marks.slice(1).forEach((mark, index) => {
     const before = marks[index];
     const gap = item.text.slice(before.index + before[0].length, mark.index);
@@ -1668,7 +1668,7 @@ const questionsProblems = (
   );
 
 /** A 漢字読み or 表記 question's underlined word: `__半分__`. */
-const TARGET = /__([^_]+)__/gu;
+const TARGET = /__(?<word>[^_]+)__/gu;
 /** What a 漢字読み answer is written in: the paper asks for it ひらがなで. */
 const HIRAGANA = /^\p{Script=Hiragana}+$/u;
 

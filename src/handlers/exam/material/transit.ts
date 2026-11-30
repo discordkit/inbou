@@ -61,8 +61,9 @@ export const stopTimetable = (m: Of<`stop-timetable`>, show: Show): string => {
               `flex:1;flex-wrap:wrap;column-gap:14px;padding:6px 12px;border-left:1px solid #d5d9de;font-size:25px;line-height:34px;color:${columnInks[index] ?? `#2b2b2b`}`,
               ...(row.minutes[index] ?? []).map((minute) => {
                 // A mark after the minute, such as ●, prints small beside it, as on a real timetable.
-                const [, digits = ``, mark = ``] =
-                  /^(\d*)(.*)$/u.exec(show(minute)) ?? [];
+                const { digits = ``, mark = `` } =
+                  /^(?<digits>\d*)(?<mark>.*)$/u.exec(show(minute))?.groups ??
+                  {};
                 return box(
                   `align-items:center`,
                   esc(digits),
