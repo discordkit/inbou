@@ -2053,3 +2053,375 @@
       why: "日 is か in むいか."
   difficulty: 3
   note: "This asks the reading of 六日, the 6th of the month: むいか."
+
+- id: n5-g1-0137
+  type: kanji
+  status: reviewed
+  word: お姉さん
+  sentence: "__お姉さん__は どこに すんで いますか。"
+  en: "Where does your older sister live?"
+  answer: おねえさん
+  wrong: [おねいさん, おあねさん, おねさん]
+  difficulty: 1
+  note: "This asks the reading of お姉さん, someone's older sister: おねえさん."
+
+- id: n5-g1-0138
+  type: kanji
+  status: reviewed
+  word: 一つ
+  sentence: "りんごを __一つ__ ください。"
+  en: "One apple, please."
+  answer: ひとつ
+  wrong: [いちつ, ひとっつ, ひいつ]
+  difficulty: 1
+  note: "This asks the reading of 一つ, one thing: ひとつ."
+
+- id: n5-g1-0139
+  type: kanji
+  status: reviewed
+  word: 三つ
+  sentence: "たまごを __三つ__ かって きて ください。"
+  en: "Please buy three eggs."
+  answer: みっつ
+  wrong:
+    - option: さんつ
+      why: "三 is さん when you count, but with つ it is みっつ."
+    - option: みつつ
+      why: "みっつ has a small っ, not a big つ."
+    - option: みいつ
+      why: "After み comes a small っ, not い: みっつ."
+  difficulty: 2
+  note: "This asks the reading of 三つ, three things: みっつ."
+
+- id: n5-g1-0140
+  type: kanji
+  status: reviewed
+  word: 四つ
+  sentence: "つくえの うえに はこが __四つ__ あります。"
+  en: "There are four boxes on the desk."
+  answer: よっつ
+  wrong:
+    - option: よんつ
+      why: "四 is よん when you count, but with つ it is よっつ."
+    - option: しつ
+      why: "四 can be し, but with つ it is よっつ."
+    - option: よつつ
+      why: "よっつ has a small っ, not a big つ."
+  difficulty: 2
+  note: "This asks the reading of 四つ, four things: よっつ."
+
+- id: n5-g1-0141
+  type: kanji
+  status: reviewed
+  word: 六つ
+  sentence: "こどもは おかしを __六つ__ たべました。"
+  en: "The child ate six sweets."
+  answer: むっつ
+  wrong:
+    - option: ろくつ
+      why: "六 is ろく when you count, but with つ it is むっつ."
+    - option: むつつ
+      why: "むっつ has a small っ, not a big つ."
+    - option: むいつ
+      why: "むい is in むいか, the 6th of the month. With つ it is むっつ."
+  difficulty: 3
+  note: "This asks the reading of 六つ, six things: むっつ."
+
+- id: n5-g1-0142
+  type: kanji
+  status: reviewed
+  word: 十日
+  sentence: "__十日__に ともだちが あそびに きます。"
+  en: "A friend is coming over on the 10th."
+  answer: とおか
+  wrong:
+    - option: とうか
+      why: "The long sound is written お here: とおか, like おおきい."
+    - option: じゅうにち
+      why: "The 10th of the month has its own reading: とおか."
+    - option: とおにち
+      why: "日 is か in とおか, as in ふつか and みっか."
+  difficulty: 3
+  note: "This asks the reading of 十日, the 10th of the month: とおか."
+
+- id: n5-g1-0143
+  type: kanji
+  status: reviewed
+  word: 外国人
+  sentence: "わたしの クラスには __外国人__が ごにん います。"
+  en: "There are five foreigners in my class."
+  answer: がいこくじん
+  wrong:
+    - option: がいごくじん
+      why: "国 is こく here, with no dakuten: がいこく."
+    - option: かいこくじん
+      why: "外 is がい, with a dakuten."
+    - option: がいこくにん
+      why: "人 is じん after a country: にほんじん, がいこくじん."
+  difficulty: 3
+  note: "This asks the reading of 外国人, a foreigner: がいこくじん."
+
+- id: n5-g1-0144
+  type: kanji
+  status: reviewed
+  word: 黒
+  sentence: "わたしは __黒__が いちばん すきです。"
+  en: "I like black best."
+  answer: くろ
+  wrong: [ぐろ, くる, くら]
+  difficulty: 1
+  note: "This asks the reading of 黒, black: くろ."
+
+- id: n5-g1-0145
+  type: kanji
+  status: reviewed
+  word: 白
+  sentence: "あの いぬは __白__です。"
+  en: "That dog is white."
+  answer: しろ
+  wrong: [じろ, しる, すろ]
+  difficulty: 1
+  note: "This asks the reading of 白, white: しろ."
+
+- id: n5-g1-0146
+  type: kanji
+  status: reviewed
+  word: 今月
+  sentence: "__今月__は しごとが いそがしいです。"
+  en: "I'm busy with work this month."
+  answer: こんげつ
+  wrong:
+    - option: いまげつ
+      why: "今 is こん here, as in こんばん."
+    - option: こんがつ
+      why: "月 is げつ here. がつ is for months by name, like いちがつ."
+    - option: こんづき
+      why: "月 is げつ in こんげつ."
+  difficulty: 2
+  note: "This asks the reading of 今月, this month: こんげつ."
+
+- id: n5-g1-0147
+  type: kanji
+  status: reviewed
+  word: 来月
+  sentence: "__来月__ くにへ かえります。"
+  en: "I'm going home to my country next month."
+  answer: らいげつ
+  wrong:
+    - option: らいがつ
+      why: "月 is げつ here. がつ is for months by name, like いちがつ."
+    - option: きげつ
+      why: "来 is き in きます, but らい here."
+    - option: らいつき
+      why: "月 is げつ in らいげつ."
+  difficulty: 2
+  note: "This asks the reading of 来月, next month: らいげつ."
+
+- id: n5-g1-0148
+  type: kanji
+  status: reviewed
+  word: 死ぬ
+  sentence: "かって いた さかなが __死にました__。"
+  en: "The fish I kept died."
+  answer: しにました
+  wrong:
+    - option: しなました
+      why: "死ぬ becomes しにます: ぬ changes to に."
+    - option: じにました
+      why: "死 is し, with no dakuten."
+    - option: ちにました
+      why: "死 is し, not ち."
+  difficulty: 2
+  note: "This asks the reading of 死にました, from 死ぬ, to die: しにました."
+
+- id: n5-g1-0149
+  type: kanji
+  status: reviewed
+  word: 出す
+  sentence: "ゆうびんきょくで てがみを __出しました__。"
+  en: "I sent a letter at the post office."
+  answer: だしました
+  wrong:
+    - option: でしました
+      why: "で is in でます, to go out. To send something is だします: だしました."
+    - option: たしました
+      why: "出 is だ here, with a dakuten."
+    - option: だじました
+      why: "し has no dakuten here: だしました."
+  difficulty: 2
+  note: "This asks the reading of 出しました, from 出す, to send or take out: だしました."
+
+- id: n5-g1-0150
+  type: kanji
+  status: reviewed
+  word: 始め
+  sentence: "えいがの __始め__は つまらなかったです。"
+  en: "The beginning of the film was boring."
+  answer: はじめ
+  wrong:
+    - option: しめ
+      why: "始 is はじ in はじめ."
+    - option: はしめ
+      why: "じ has a dakuten here: はじめ."
+    - option: はじま
+      why: "始め ends in め: はじめ. はじまる is the verb."
+  difficulty: 2
+  note: "This asks the reading of 始め, the beginning: はじめ."
+
+- id: n5-g1-0151
+  type: kanji
+  status: reviewed
+  word: 上げる
+  sentence: "わかった ひとは てを __上げて__ ください。"
+  en: "If you understand, please raise your hand."
+  answer: あげて
+  wrong:
+    - option: あがって
+      why: "あがって means going up yourself. To raise something is あげて."
+    - option: あけて
+      why: "あけて means to open. This あ has a dakuten after it: あげて."
+    - option: うえて
+      why: "上 is うえ on its own, but in this verb it is あ: あげて."
+  difficulty: 2
+  note: "This asks the reading of 上げて, from 上げる, to raise: あげて."
+
+- id: n5-g1-0152
+  type: kanji
+  status: reviewed
+  word: 下りる
+  sentence: "かいだんを __下りて__、みぎへ まがって ください。"
+  en: "Go down the stairs and turn right."
+  answer: おりて
+  wrong:
+    - option: くだりて
+      why: "下 can be くだ in other words, but this verb is おりる: おりて."
+    - option: したりて
+      why: "下 is した on its own, but this verb is おりる: おりて."
+    - option: おちて
+      why: "おちて means falling. To go down stairs is おりて."
+  difficulty: 3
+  note: "This asks the reading of 下りて, from 下りる, to go down: おりて."
+
+- id: n5-g1-0153
+  type: kanji
+  status: reviewed
+  word: 下
+  sentence: "つくえの __下__に かばんが あります。"
+  en: "There is a bag under the desk."
+  answer: した
+  wrong: [しだ, さた, ちた]
+  difficulty: 1
+  note: "This asks the reading of 下, under: した."
+
+- id: n5-g1-0154
+  type: kanji
+  status: reviewed
+  word: 半分
+  sentence: "おべんとうを __半分__ たべました。"
+  en: "I ate half of my packed lunch."
+  answer: はんぶん
+  wrong:
+    - option: はんふん
+      why: "分 is ぶん after ん, with a dakuten: はんぶん."
+    - option: はぶん
+      why: "半 is はん: はんぶん has two ん."
+    - option: はんぼん
+      why: "分 is ぶん, not ぼん."
+  difficulty: 3
+  note: "This asks the reading of 半分, half: はんぶん."
+
+- id: n5-g1-0155
+  type: kanji
+  status: reviewed
+  word: 百
+  sentence: "この ノートは __三百__えんです。"
+  en: "This notebook is 300 yen."
+  answer: さんびゃく
+  wrong:
+    - option: さんひゃく
+      why: "After さん, ひゃく becomes びゃく: さんびゃく."
+    - option: さんぴゃく
+      why: "ぴゃく is in ろっぴゃく and はっぴゃく. After さん it is びゃく."
+    - option: みひゃく
+      why: "三 is さん when you count money."
+  difficulty: 3
+  note: "This asks the reading of 三百, three hundred: さんびゃく."
+
+- id: n5-g1-0156
+  type: kanji
+  status: reviewed
+  word: 万
+  sentence: "この とけいは __一万__えんでした。"
+  en: "This watch was 10,000 yen."
+  answer: いちまん
+  wrong:
+    - option: いっまん
+      why: "一万 has no small っ: いちまん."
+    - option: ひとまん
+      why: "一 is いち when you count money."
+    - option: いちばん
+      why: "いちばん means the most, or number one. 一万 is いちまん."
+  difficulty: 2
+  note: "This asks the reading of 一万, ten thousand: いちまん."
+
+- id: n5-g1-0157
+  type: kanji
+  status: reviewed
+  word: 飲み物
+  sentence: "つめたい __飲み物__を ください。"
+  en: "A cold drink, please."
+  answer: のみもの
+  wrong: [のみぶつ, いんもの, のみむの]
+  difficulty: 1
+  note: "This asks the reading of 飲み物, a drink: のみもの."
+
+- id: n5-g1-0158
+  type: kanji
+  status: reviewed
+  word: 小さな
+  sentence: "この __小さな__ はこに なにが はいって いますか。"
+  en: "What is in this small box?"
+  answer: ちいさな
+  wrong:
+    - option: しょうさな
+      why: "小 is しょう in words such as しょうがっこう. Before さな, it is ちい."
+    - option: ちさな
+      why: "ちさな has lost an い: 小さな is ちいさな, like ちいさい."
+    - option: こさな
+      why: "小 is こ in a few longer words. 小さな is ちいさな."
+  difficulty: 2
+  note: "This asks the reading of 小さな, small, which comes before a noun: ちいさな."
+
+- id: n5-g1-0159
+  type: kanji
+  status: reviewed
+  word: 鳥肉
+  sentence: "ひるごはんに __鳥肉__を たべました。"
+  en: "I had chicken for lunch."
+  answer: とりにく
+  wrong:
+    - option: とおりにく
+      why: "とり has a short お: とり, not とおり."
+    - option: どりにく
+      why: "とりにく has no dakuten: とり."
+    - option: とりじく
+      why: "肉 is にく here."
+  difficulty: 2
+  note: "This asks the reading of 鳥肉, chicken: とり, then にく."
+
+- id: n5-g1-0160
+  type: kanji
+  status: reviewed
+  word: 一月
+  sentence: "なつやすみは __一月__ ぐらい あります。"
+  en: "The summer holidays are about a month long."
+  answer: ひとつき
+  wrong:
+    - option: いっつき
+      why: "一 is ひと here, as in ひとつ: ひとつき."
+    - option: ひとがつ
+      why: "がつ is 月 in the names of months, such as いちがつ, January. For one month, 月 is つき."
+    - option: ひとづき
+      why: "つき has no dakuten here: ひとつき."
+  difficulty: 2
+  note: "This asks the reading of 一月 when it means one month: ひとつき. As the name of a month, January, it is いちがつ."

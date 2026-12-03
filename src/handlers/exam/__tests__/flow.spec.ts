@@ -145,6 +145,7 @@ const setup = (
     },
     session: memorySession(),
     items: options.items ?? [item(1), item(2), item(3)],
+    conflicts: {},
     review: options.review ?? {},
     pictures: {},
     // Seeded, not a constant: a constant would give every question the same

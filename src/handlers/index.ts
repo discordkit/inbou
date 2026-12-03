@@ -4,6 +4,7 @@ import { discordEffects, followUpEffects, v2Effects } from "./discord.js";
 import type { ForwardedEvent } from "./events.js";
 import { handleExamInteraction } from "./exam/commands.js";
 import examCorpus from "./exam/corpus.json" with { type: "json" };
+import type { Conflicts } from "./exam/draw.js";
 import {
   handleResume as handleExamResume,
   handleTimeout as handleExamTimeout,
@@ -121,6 +122,7 @@ const commandDepsFor = (env: Env, channelId: string): CommandDeps => ({
  * `exam:build` validated them, and ships no drafts.
  */
 const items = examCorpus.items as Item[];
+const conflicts: Conflicts = examCorpus.conflicts;
 const review: Readonly<Record<string, ReviewLink>> = examCorpus.review;
 
 /** Each 問題6 picture's URL, by item id: corpus.json's names under ASSET_BASE. */
@@ -140,6 +142,7 @@ const examDepsFor = (env: Env, channelId: string): ExamDeps => ({
   followUps: followUpEffects,
   session: examFor(env, channelId),
   items,
+  conflicts,
   review,
   pictures: picturesAt(env.ASSET_BASE),
   random: Math.random,

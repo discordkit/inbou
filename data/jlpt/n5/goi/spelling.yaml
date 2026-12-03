@@ -1869,3 +1869,294 @@
       why: "ど is ド. ボ is ぼ."
   difficulty: 2
   note: "This asks how れこーど, a record, is written: レコード."
+
+- id: n5-g2-0123
+  type: spelling
+  status: reviewed
+  word: 赤
+  sentence: "わたしの くるまの いろは __あか__です。"
+  en: "My car is red."
+  answer: 赤
+  wrong: [亦, 赦, 走]
+  difficulty: 1
+  note: "This asks how あか, red, is written: 赤."
+
+- id: n5-g2-0124
+  type: spelling
+  status: reviewed
+  word: 青
+  sentence: "__あお__の ペンで かいて ください。"
+  en: "Please write with a blue pen."
+  answer: 青
+  wrong: [責, 清, 晴]
+  difficulty: 1
+  note: "This asks how あお, blue, is written: 青."
+
+- id: n5-g2-0125
+  type: spelling
+  status: reviewed
+  word: 東
+  sentence: "わたしの いえは まちの __ひがし__に あります。"
+  en: "My house is in the east of the town."
+  answer: 東
+  wrong:
+    - option: 車
+      why: "車 is くるま, a car. 東 has a sun in the middle, inside the tree."
+    - option: 束
+      why: "束 has no sun in it. 東, east, has a sun inside."
+    - option: 果
+      why: "果 has its sun at the top. In 東 the sun is in the middle."
+  difficulty: 2
+  note: "This asks how ひがし, east, is written: 東."
+
+- id: n5-g2-0126
+  type: spelling
+  status: reviewed
+  word: 男
+  sentence: "__おとこ__の ひとが ふたり います。"
+  en: "There are two men."
+  answer: 男
+  wrong: [里, 町, 思]
+  difficulty: 1
+  note: "This asks how おとこ, a man, is written: 男, a field over strength."
+
+- id: n5-g2-0127
+  type: spelling
+  status: reviewed
+  word: 中
+  sentence: "はこの __なか__に なにが ありますか。"
+  en: "What is in the box?"
+  answer: 中
+  wrong: [申, 虫, 由]
+  difficulty: 1
+  note: "This asks how なか, inside, is written: 中."
+
+- id: n5-g2-0128
+  type: spelling
+  status: reviewed
+  word: 木
+  sentence: "にわに おおきい __き__が あります。"
+  en: "There is a big tree in the garden."
+  answer: 木
+  wrong: [未, 末, 朱]
+  difficulty: 1
+  note: "This asks how き, a tree, is written: 木."
+
+- id: n5-g2-0129
+  type: spelling
+  status: reviewed
+  word: 門
+  sentence: "がっこうの __もん__の まえで まって います。"
+  en: "I'm waiting in front of the school gate."
+  answer: 門
+  wrong:
+    - option: 問
+      why: "問 is the もん of もんだい, a question. A gate is 門 alone."
+    - option: 間
+      why: "間 is あいだ, between, or the かん of じかん."
+    - option: 聞
+      why: "聞 is the き of ききます, to listen."
+  difficulty: 2
+  note: "This asks how もん, a gate, is written: 門."
+
+- id: n5-g2-0130
+  type: spelling
+  status: reviewed
+  word: 話
+  sentence: "せんせいから おもしろい __はなし__を ききました。"
+  en: "I heard an interesting story from my teacher."
+  answer: 話
+  wrong:
+    - option: 語
+      why: "語 is the ご of えいご, a language. A story is 話."
+    - option: 詰
+      why: "詰 looks like 話, but its right side is different."
+    - option: 活
+      why: "活 has water drops on the left. 話 has the kanji for words."
+  difficulty: 3
+  note: "This asks how はなし, a story or talk, is written: 話."
+
+- id: n5-g2-0131
+  type: spelling
+  status: reviewed
+  word: 軽い
+  sentence: "あたらしい くつは とても __かるい__です。"
+  en: "My new shoes are very light."
+  answer: 軽い
+  wrong:
+    - option: 経い
+      why: "経 has thread on the left. 軽 has the kanji for a car on the left."
+    - option: 転い
+      why: "転 has a car on the left too, but its right side is different."
+    - option: 怪い
+      why: "怪 has a heart on the left. 軽 has a car."
+  difficulty: 3
+  note: "This asks how かるい, light, is written: 軽い."
+
+- id: n5-g2-0132
+  type: spelling
+  status: reviewed
+  word: 入り口
+  sentence: "__いりぐち__は あちらです。"
+  en: "The entrance is over there."
+  answer: 入り口
+  wrong:
+    - option: 人り口
+      why: "人 is a person. 入 leans the other way: 入り口."
+    - option: 八り口
+      why: "八 is eight. Its two lines do not meet; 入's do."
+    - option: 入り日
+      why: "日 is a day or the sun. An entrance is 口, a mouth or opening."
+  difficulty: 2
+  note: "This asks how いりぐち, an entrance, is written: 入り口."
+
+- id: n5-g2-0133
+  type: spelling
+  status: reviewed
+  word: 昼ご飯
+  sentence: "いっしょに __ひるごはん__を たべませんか。"
+  en: "Would you like to have lunch together?"
+  answer: 昼ご飯
+  wrong:
+    - option: 屋ご飯
+      why: "屋 is the や of へや, a room. Midday is 昼."
+    - option: 尽ご飯
+      why: "尽 looks like 昼, but it is a different kanji."
+    - option: 昼ご飲
+      why: "飲 is the の of のみます, to drink. A meal is 飯."
+  difficulty: 2
+  note: "This asks how ひるごはん, lunch, is written: 昼ご飯."
+
+- id: n5-g2-0134
+  type: spelling
+  status: reviewed
+  word: カレー
+  sentence: "こんばんの ごはんは __かれー__です。"
+  en: "Tonight's dinner is curry."
+  answer: カレー
+  wrong: [ガレー, カルー, カレ]
+  difficulty: 1
+  note: "This asks how かれー, curry, is written: カレー."
+
+- id: n5-g2-0135
+  type: spelling
+  status: reviewed
+  word: キロ
+  sentence: "いえから えきまで 2 __きろ__ あります。"
+  en: "It's two kilometres from my house to the station."
+  answer: キロ
+  wrong: [キコ, ギロ, キロー]
+  difficulty: 1
+  note: "This asks how きろ, a kilometre or kilogram, is written: キロ."
+
+- id: n5-g2-0136
+  type: spelling
+  status: reviewed
+  word: テープ
+  sentence: "この __てーぷ__は いくらですか。"
+  en: "How much is this tape?"
+  answer: テープ
+  wrong: [デープ, テーブ, ラープ]
+  difficulty: 1
+  note: "This asks how てーぷ, tape, is written: テープ."
+
+- id: n5-g2-0137
+  type: spelling
+  status: reviewed
+  word: デパート
+  sentence: "__でぱーと__で くつを かいました。"
+  en: "I bought shoes at the department store."
+  answer: デパート
+  wrong:
+    - option: デバート
+      why: "ぱ has a small circle, so it is パ: デパート."
+    - option: テパート
+      why: "で has two dots, so it is デ: デパート."
+    - option: デパーナ
+      why: "The last sound is と, which is ト: デパート."
+  difficulty: 2
+  note: "This asks how でぱーと, a department store, is written: デパート."
+
+- id: n5-g2-0138
+  type: spelling
+  status: reviewed
+  word: ナイフ
+  sentence: "この __ないふ__で りんごを きって ください。"
+  en: "Please cut the apple with this knife."
+  answer: ナイフ
+  wrong:
+    - option: メイフ
+      why: "な is ナ. メ is the katakana for め."
+    - option: ナイワ
+      why: "ふ is フ. ワ is the katakana for わ."
+    - option: ナイブ
+      why: "ふ has no dots, so it is フ: ナイフ."
+  difficulty: 2
+  note: "This asks how ないふ, a knife, is written: ナイフ."
+
+- id: n5-g2-0139
+  type: spelling
+  status: reviewed
+  word: バター
+  sentence: "__ばたー__を すこし かって きて ください。"
+  en: "Please go and buy a little butter."
+  answer: バター
+  wrong: [パター, バクー, ハター]
+  difficulty: 1
+  note: "This asks how ばたー, butter, is written: バター."
+
+- id: n5-g2-0140
+  type: spelling
+  status: reviewed
+  word: ストーブ
+  sentence: "さむいですから、__すとーぶ__を つけましょう。"
+  en: "It's cold, so let's turn on the heater."
+  answer: ストーブ
+  wrong:
+    - option: ストープ
+      why: "ぶ has two dots, so it is ブ. プ, with a circle, is ぷ."
+    - option: スレーブ
+      why: "と is ト. レ is the katakana for れ."
+    - option: ズトーブ
+      why: "す has no dots, so it is ス: ストーブ."
+  difficulty: 2
+  note: "This asks how すとーぶ, a heater, is written: ストーブ."
+
+- id: n5-g2-0141
+  type: spelling
+  status: reviewed
+  word: ワイシャツ
+  sentence: "この __わいしゃつ__は すこし ちいさいです。"
+  en: "This dress shirt is a little small."
+  answer: ワイシャツ
+  wrong:
+    - option: ウイシャツ
+      why: "わ is ワ. ウ, with a short stroke on top, is う."
+    - option: ワイシャシ
+      why: "つ is ツ, its strokes coming down from the top. シ is し."
+    - option: ワイツャツ
+      why: "し is シ, its strokes rising from the left. ツ is つ."
+  difficulty: 2
+  note: "This asks how わいしゃつ, a dress shirt, is written: ワイシャツ, with シャツ at the end."
+
+- id: n5-g2-0142
+  type: spelling
+  status: reviewed
+  word: キログラム
+  sentence: "この にもつは 5 __きろぐらむ__ です。"
+  en: "This parcel weighs five kilograms."
+  answer: キログラム
+  wrong: [キロクラム, ギログラム, キログラン]
+  difficulty: 1
+  note: "This asks how きろぐらむ, a kilogram, is written: キログラム."
+
+- id: n5-g2-0143
+  type: spelling
+  status: reviewed
+  word: キロメートル
+  sentence: "うみまで 30 __きろめーとる__ ぐらいです。"
+  en: "It's about thirty kilometres to the sea."
+  answer: キロメートル
+  wrong: [キロメードル, キロメートレ, ギロメートル]
+  difficulty: 1
+  note: "This asks how きろめーとる, a kilometre, is written: キロメートル."

@@ -2021,3 +2021,721 @@
       why: "はしる is to run. You climb a mountain: のぼる."
   difficulty: 2
   note: "This asks the verb for climbing a mountain: のぼる."
+
+- id: n5-g3-0144
+  type: context
+  status: reviewed
+  sentence: "あさごはんに （　）を ふたつ たべました。"
+  en: "I ate two pieces of bread for breakfast."
+  answer: パン
+  wrong: [かさ, とけい, ほん]
+  difficulty: 1
+  note: "This asks what you can eat for breakfast: パン, bread."
+
+- id: n5-g3-0145
+  type: context
+  status: reviewed
+  sentence: "まいにち （　）に のって、がっこうへ いきます。"
+  en: "Every day I take the bus to school."
+  answer: バス
+  wrong: [テレビ, へや, しんぶん]
+  difficulty: 1
+  note: "This asks what you ride to school: a バス, a bus."
+
+- id: n5-g3-0146
+  type: context
+  status: reviewed
+  sentence: "（　）に かんじを かいて、れんしゅうします。"
+  en: "I practise kanji by writing them in a notebook."
+  answer: ノート
+  wrong: [みず, かぜ, こえ]
+  difficulty: 1
+  note: "This asks what you write kanji in: a ノート, a notebook."
+
+- id: n5-g3-0147
+  type: context
+  status: reviewed
+  sentence: "すみません、（　）を かして ください。ここに なまえを かきます。"
+  en: "Excuse me, could you lend me a pen? I'll write my name here."
+  answer: ペン
+  wrong: [かさ, とけい, かぎ]
+  difficulty: 1
+  note: "This asks what you borrow to write your name: a ペン, a pen."
+
+- id: n5-g3-0148
+  type: context
+  status: reviewed
+  sentence: "ちちは くるまの なかで いつも （　）を ききます。"
+  en: "My father always listens to the radio in the car."
+  answer: ラジオ
+  wrong:
+    - option: しんぶん
+      why: "You read a newspaper. ききます means to listen."
+    - option: かさ
+      why: "A かさ is an umbrella. There is nothing to listen to."
+    - option: かみ
+      why: "A かみ is a sheet of paper. There is nothing to listen to."
+  difficulty: 2
+  note: "This asks what you listen to in a car: the ラジオ, the radio."
+
+- id: n5-g3-0149
+  type: context
+  status: reviewed
+  sentence: "てがみを （　）に いれました。あしたの あさ、ゆうびんきょくの ひとが もって いきます。"
+  en: "I put the letter in the postbox. Tomorrow morning someone from the post office will take it."
+  answer: ポスト
+  wrong:
+    - option: かびん
+      why: "A かびん is a vase, for flowers. The post office does not collect letters from it."
+    - option: かばん
+      why: "The post office does not collect letters from your bag."
+    - option: れいぞうこ
+      why: "A れいぞうこ is a fridge, for food. The post office does not collect letters from it."
+  difficulty: 2
+  note: "This asks where to put a letter so the post office takes it: a ポスト, a postbox."
+
+- id: n5-g3-0150
+  type: context
+  status: reviewed
+  sentence: "あには かぞくで いちばん （　）が たかいです。"
+  en: "My older brother is the tallest in my family."
+  answer: せ
+  wrong: [かお, みみ, からだ]
+  difficulty: 1
+  note: "This asks what is tall when a person is tall: せ, height, as in せが たかい."
+
+- id: n5-g3-0151
+  type: context
+  status: reviewed
+  sentence: "ばんごはんの あとで、だいどころで （　）を あらいました。"
+  en: "After dinner, I washed the dishes in the kitchen."
+  answer: おさら
+  wrong: [てがみ, しんぶん, きって]
+  difficulty: 1
+  note: "This asks what you wash in the kitchen after dinner: おさら, the dishes."
+
+- id: n5-g3-0152
+  type: context
+  status: reviewed
+  sentence: "この （　）は かんじで どう かきますか。"
+  en: "How do you write this word in kanji?"
+  answer: ことば
+  wrong: [こえ, てんき, でんき]
+  difficulty: 1
+  note: "This asks what you can write in kanji: a ことば, a word."
+
+- id: n5-g3-0153
+  type: context
+  status: reviewed
+  sentence: "あねは らいげつ （　）して、あたらしい いえに ふたりで すみます。"
+  en: "My older sister is getting married next month, and the two of them will live in a new house."
+  answer: けっこん
+  wrong:
+    - option: さんぽ
+      why: "さんぽ is a walk. Taking a walk does not start a new home for two."
+    - option: せんたく
+      why: "せんたく is doing the laundry. It does not make two people live together."
+    - option: しつもん
+      why: "しつもん is a question. Asking one does not start a new home."
+  difficulty: 2
+  note: "This asks what makes two people start living together: けっこん, marriage, as in けっこんします."
+
+- id: n5-g3-0154
+  type: context
+  status: reviewed
+  sentence: "みちの （　）に ゆうびんきょくが あります。この みちを わたって ください。"
+  en: "The post office is across the road. Please cross this road."
+  answer: むこう
+  wrong:
+    - option: なか
+      why: "なか is inside: the middle of the road itself. You cross a road to reach the other side."
+    - option: まえ
+      why: "まえ is in front of you. Then you would not need to cross the road."
+    - option: となり
+      why: "となり is right next to something. You cross the road because the post office is on the other side."
+  difficulty: 2
+  note: "This asks where you go when you cross a road: the むこう, the other side."
+
+- id: n5-g3-0155
+  type: context
+  status: reviewed
+  sentence: "あさは いつも （　）に さとうを いれて のみます。"
+  en: "In the morning I always drink black tea with sugar in it."
+  answer: こうちゃ
+  wrong: [ごはん, りんご, さかな]
+  difficulty: 1
+  note: "This asks what you put sugar in and drink: こうちゃ, black tea."
+
+- id: n5-g3-0156
+  type: context
+  status: reviewed
+  sentence: "（　）は ちゃいろで、からいです。さかなに つけて たべます。"
+  en: "Soy sauce is brown and salty. You dip fish in it."
+  answer: しょうゆ
+  wrong:
+    - option: しお
+      why: "しお, salt, is からい, but it is white, not brown."
+    - option: さとう
+      why: "さとう, sugar, is white and sweet, not brown and からい."
+    - option: コーヒー
+      why: "コーヒー is brown, but it is bitter, not からい. You don't dip fish in it."
+  difficulty: 2
+  note: "This asks what is brown and salty and goes with fish: しょうゆ, soy sauce."
+
+- id: n5-g3-0157
+  type: context
+  status: reviewed
+  sentence: "にほんでは はたちから （　）を のんでも いいです。"
+  en: "In Japan you may drink alcohol from the age of twenty."
+  answer: おさけ
+  wrong:
+    - option: みず
+      why: "みず is water. Anyone may drink it at any age."
+    - option: コーヒー
+      why: "コーヒー is coffee. No law says you must be twenty to drink it."
+    - option: ぎゅうにゅう
+      why: "ぎゅうにゅう is milk. Children drink it every day."
+  difficulty: 2
+  note: "This asks what you may drink in Japan from the age of twenty (はたち): おさけ, alcohol."
+
+- id: n5-g3-0158
+  type: context
+  status: reviewed
+  sentence: "がっこうでは まいにち 6じかん （　）が あります。"
+  en: "At school there are six hours of lessons every day."
+  answer: じゅぎょう
+  wrong: [えいが, かいもの, せんたく]
+  difficulty: 1
+  note: "This asks what a school has for hours every day: じゅぎょう, lessons."
+
+- id: n5-g3-0159
+  type: context
+  status: reviewed
+  sentence: "ふゆの ほっかいどうは よく （　）が ふります。"
+  en: "It often snows in Hokkaido in winter."
+  answer: ゆき
+  wrong:
+    - option: くも
+      why: "くも is a cloud. Clouds stay in the sky; they don't fall."
+    - option: てんき
+      why: "てんき is the weather itself. It does not fall."
+    - option: かぜ
+      why: "かぜ is the wind. Wind blows, with ふく; it does not fall."
+  difficulty: 2
+  note: "This asks what falls in winter: ゆき, snow, as in ゆきが ふります."
+
+- id: n5-g3-0160
+  type: context
+  status: reviewed
+  sentence: "この がっこうには せんせいが 20にん、（　）が 400にん います。"
+  en: "This school has 20 teachers and 400 pupils."
+  answer: せいと
+  wrong:
+    - option: へや
+      why: "へや is a room. A room is not a person, so you don't count it with にん."
+    - option: こうえん
+      why: "こうえん is a park. A park is not a person, so you don't count it with にん."
+    - option: びょういん
+      why: "びょういん is a hospital. It is not a person, so you don't count it with にん."
+  difficulty: 2
+  note: "This asks who a school has hundreds of, counted with にん: せいと, pupils."
+
+- id: n5-g3-0161
+  type: context
+  status: reviewed
+  sentence: "あの （　）を みぎに まがって ください。えきは すぐ そこです。"
+  en: "Please turn right at that corner. The station is just there."
+  answer: かど
+  wrong: [え, こえ, なまえ]
+  difficulty: 1
+  note: "This asks what you turn right at: a かど, a corner."
+
+- id: n5-g3-0162
+  type: context
+  status: reviewed
+  sentence: "そとは あめですから、（　）で あそばないで ください。"
+  en: "It's raining, so please don't play in the garden."
+  answer: にわ
+  wrong:
+    - option: へや
+      why: "へや is a room, inside the house. Rain does not stop you playing there."
+    - option: だいどころ
+      why: "だいどころ is the kitchen, inside the house. Rain does not reach it."
+    - option: げんかん
+      why: "げんかん is the entrance hall, inside the front door. Rain does not stop play there."
+  difficulty: 2
+  note: "This asks where rain stops you playing: the にわ, the garden, which is outside."
+
+- id: n5-g3-0163
+  type: context
+  status: reviewed
+  sentence: "A「でんわ（　）は なんですか。」\nB「090-1234-5678です。」"
+  en: "A: What's your phone number? B: It's 090-1234-5678."
+  answer: ばんごう
+  wrong: [なまえ, しごと, てがみ]
+  difficulty: 1
+  note: "This asks the second half of でんわばんごう, phone number. B's answer is a ばんごう, a number."
+
+- id: n5-g3-0164
+  type: context
+  status: reviewed
+  sentence: "めの したに （　）が あります。その したに くちが あります。"
+  en: "Under your eyes is your nose. Under that is your mouth."
+  answer: はな
+  wrong:
+    - option: みみ
+      why: "みみ, the ears, are at the sides of your head, not under your eyes."
+    - option: かお
+      why: "かお is your whole face. The eyes and the mouth are on it."
+    - option: くび
+      why: "くび, the neck, is under your mouth, not above it."
+  difficulty: 2
+  note: "This asks what is between your eyes and your mouth: your はな, nose."
+
+- id: n5-g3-0165
+  type: context
+  status: reviewed
+  sentence: "（　）を たくさん いれましたから、この りょうりは からいです。"
+  en: "I put in a lot of salt, so this dish is salty."
+  answer: しお
+  wrong:
+    - option: さとう
+      why: "さとう is sugar. It makes food sweet, not からい."
+    - option: みず
+      why: "みず is water. More water makes food weaker, not saltier."
+    - option: ごはん
+      why: "ごはん is rice. Adding rice does not make food からい."
+  difficulty: 2
+  note: "This asks what makes food からい, salty: しお, salt."
+
+- id: n5-g3-0166
+  type: context
+  status: reviewed
+  sentence: "はるから なつまで、やまの きは （　）です。あきに なると、あかく なります。"
+  en: "From spring to summer the trees on the mountain are green. In autumn they turn red."
+  answer: みどり
+  wrong:
+    - option: あか
+      why: "The sentence says the trees turn red in autumn, so they are not red in spring and summer."
+    - option: しろ
+      why: "しろ is white, like snow. Trees in summer are not white."
+    - option: くろ
+      why: "くろ is black. Trees in summer are not black."
+  difficulty: 2
+  note: "This asks the colour of trees in spring and summer: みどり, green."
+
+- id: n5-g3-0167
+  type: context
+  status: reviewed
+  sentence: "にほんの しんぶんは、じを うえから したへ （　）に かきます。"
+  en: "Japanese newspapers write their text from top to bottom, vertically."
+  answer: たて
+  wrong:
+    - option: よこ
+      why: "よこ is across, from side to side. うえから したへ is top to bottom: たて."
+    - option: まえ
+      why: "まえ is the front. It is not a direction you write in."
+    - option: なか
+      why: "なか is inside. It is not a direction you write in."
+  difficulty: 3
+  note: "This asks the word for top to bottom: たて, vertical."
+
+- id: n5-g3-0168
+  type: context
+  status: reviewed
+  sentence: "この （　）を おして ください。ドアが あきます。"
+  en: "Please press this button. The door will open."
+  answer: ボタン
+  wrong: [え, かばん, しんぶん]
+  difficulty: 1
+  note: "This asks what you press to open a door: a ボタン, a button."
+
+- id: n5-g3-0169
+  type: context
+  status: reviewed
+  sentence: "うちの （　）は 「にゃあ」と なきます。"
+  en: 'Our cat goes "meow".'
+  answer: ねこ
+  wrong: [いぬ, とり, さかな]
+  difficulty: 1
+  note: "This asks which animal says にゃあ: a ねこ, a cat."
+
+- id: n5-g3-0170
+  type: context
+  status: reviewed
+  sentence: "ふうとうに いれないで、（　）に きってを はって だしました。"
+  en: "I stuck a stamp straight on a postcard and sent it, without an envelope."
+  answer: はがき
+  wrong:
+    - option: てがみ
+      why: "A てがみ, a letter, goes in a ふうとう. The sentence says nothing went in one."
+    - option: ふうとう
+      why: "The sentence says it was not put in a ふうとう, an envelope, so you did not post one."
+    - option: きって
+      why: "きって is the stamp itself. You stick it on something; you don't stick a stamp on a stamp."
+  difficulty: 3
+  note: "This asks what you post with a stamp and no envelope: a はがき, a postcard."
+
+- id: n5-g3-0171
+  type: context
+  status: reviewed
+  sentence: "おかしの （　）を あけて、ひとつ たべました。"
+  en: "I opened the box of sweets and ate one."
+  answer: はこ
+  wrong: [でんき, てがみ, しんぶん]
+  difficulty: 1
+  note: "This asks what sweets come in and you open: a はこ, a box."
+
+- id: n5-g3-0172
+  type: context
+  status: reviewed
+  sentence: "おちゃと いっしょに （　）を たべました。"
+  en: "I ate some sweets with my tea."
+  answer: おかし
+  wrong: [みず, コーヒー, こうちゃ]
+  difficulty: 1
+  note: "This asks what you can eat (たべる) with tea: おかし, sweets. The others are drinks."
+
+- id: n5-g3-0173
+  type: context
+  status: reviewed
+  sentence: "（　）を 3こ つかって、ケーキを つくりました。"
+  en: "I made a cake with three eggs."
+  answer: たまご
+  wrong:
+    - option: みず
+      why: "みず is water. You don't count water with こ."
+    - option: しお
+      why: "しお is salt. You don't count salt with こ."
+    - option: ごはん
+      why: "ごはん is cooked rice. You don't count it with こ, and it does not go in a cake."
+  difficulty: 2
+  note: "This asks what you count with こ and use in a cake: たまご, eggs."
+
+- id: n5-g3-0174
+  type: context
+  status: reviewed
+  sentence: "（　）が たくさん ありますから、くるまで いきましょう。"
+  en: "We have a lot of luggage, so let's go by car."
+  answer: にもつ
+  wrong: [てんき, なまえ, えいが]
+  difficulty: 1
+  note: "This asks what makes you take the car when you have a lot of it: にもつ, luggage."
+
+- id: n5-g3-0175
+  type: context
+  status: reviewed
+  sentence: "（　）に おかねが 3000えん はいって います。"
+  en: "There is 3,000 yen in my wallet."
+  answer: さいふ
+  wrong: [でんき, ちず, え]
+  difficulty: 1
+  note: "This asks what you keep money in: a さいふ, a wallet."
+
+- id: n5-g3-0176
+  type: context
+  status: reviewed
+  sentence: "（　）を あけて、へやに かぜを いれました。"
+  en: "I opened the window and let air into the room."
+  answer: まど
+  wrong: [かばん, てがみ, しんぶん]
+  difficulty: 1
+  note: "This asks what you open to let air in: a まど, a window."
+
+- id: n5-g3-0177
+  type: context
+  status: reviewed
+  sentence: "（　）に ほんが たくさん ならんで います。"
+  en: "Lots of books are lined up on the bookshelf."
+  answer: ほんだな
+  wrong: [いけ, くも, かわ]
+  difficulty: 1
+  note: "This asks where books stand in a row: a ほんだな, a bookshelf."
+
+- id: n5-g3-0178
+  type: context
+  status: reviewed
+  sentence: "そとは あついですから、（　）を かぶって でかけましょう。"
+  en: "It's hot outside, so let's wear a hat when we go out."
+  answer: ぼうし
+  wrong:
+    - option: めがね
+      why: "めがね, glasses, go on with かけます, not かぶります."
+    - option: くつした
+      why: "くつした, socks, go on with はきます, not かぶります."
+    - option: セーター
+      why: "A セーター goes on with きます. It is for cold days, too."
+  difficulty: 2
+  note: "This asks what you put on with かぶります: a ぼうし, a hat."
+
+- id: n5-g3-0179
+  type: context
+  status: reviewed
+  sentence: "ちいさい じが よく みえませんから、（　）を かけました。"
+  en: "I couldn't see the small letters well, so I put on my glasses."
+  answer: めがね
+  wrong:
+    - option: でんき
+      why: "You turn on a light with つけます, not かけます."
+    - option: かぎ
+      why: "かぎを かけます is locking a door. It does not help you see."
+    - option: でんわ
+      why: "でんわを かけます is making a phone call. It does not help you see."
+  difficulty: 2
+  note: "This asks what you put on (かけます) to see small letters: めがね, glasses."
+
+- id: n5-g3-0180
+  type: context
+  status: reviewed
+  sentence: "くつを はく まえに、（　）を はきます。"
+  en: "I put on my socks before my shoes."
+  answer: くつした
+  wrong:
+    - option: ふく
+      why: "ふく, clothes, go on with きます, not はきます."
+    - option: ぼうし
+      why: "A ぼうし, a hat, goes on with かぶります, not はきます."
+    - option: めがね
+      why: "めがね, glasses, go on with かけます, not はきます."
+  difficulty: 2
+  note: "This asks what you put on your feet before shoes: くつした, socks."
+
+- id: n5-g3-0181
+  type: context
+  status: reviewed
+  sentence: "テストは （　）で かいて ください。ペンは だめです。"
+  en: "Please write the test in pencil. Pens are not allowed."
+  answer: えんぴつ
+  wrong: [ノート, きって, てがみ]
+  difficulty: 1
+  note: "This asks what you write with when a pen is not allowed: an えんぴつ, a pencil."
+
+- id: n5-g3-0182
+  type: context
+  status: reviewed
+  sentence: "へやを でて、ながい （　）を あるいて、だいどころへ いきました。"
+  en: "I left my room, walked down the long corridor and went to the kitchen."
+  answer: ろうか
+  wrong: [でんき, かばん, え]
+  difficulty: 1
+  note: "This asks what you walk along inside a building: a ろうか, a corridor."
+
+- id: n5-g3-0183
+  type: context
+  status: reviewed
+  sentence: "かわの なかで さかなが （　） います。"
+  en: "Fish are swimming in the river."
+  answer: およいで
+  wrong: [はしって, あるいて, うたって]
+  difficulty: 1
+  note: "This asks what fish do in the water: およぐ, swim."
+
+- id: n5-g3-0184
+  type: context
+  status: reviewed
+  sentence: "あさ、まどの そとで とりが きれいな こえで （　） います。"
+  en: "In the morning, birds are singing prettily outside the window."
+  answer: ないて
+  wrong: [はしって, ねて, たべて]
+  difficulty: 1
+  note: "This asks what a bird does with its voice: なく, sing or call."
+
+- id: n5-g3-0185
+  type: context
+  status: reviewed
+  sentence: "やすみの ひに、ともだちと ボールで （　）。"
+  en: "On my day off, I played ball with my friends."
+  answer: あそびました
+  wrong: [ねました, はたらきました, およぎました]
+  difficulty: 1
+  note: "This asks what you do with a ball and friends on a day off: あそぶ, play."
+
+- id: n5-g3-0186
+  type: context
+  status: reviewed
+  sentence: "あめが ふって いますね。まどを （　）。"
+  en: "It's raining. Let's close the window."
+  answer: しめましょう
+  wrong: [あけましょう, つけましょう, けしましょう]
+  difficulty: 1
+  note: "This asks what you do with a window when it rains: しめる, close."
+
+- id: n5-g3-0187
+  type: context
+  status: reviewed
+  sentence: "A「その かさは どんな いろですか。」\nB「（　）です。」"
+  en: "A: What colour is that umbrella? B: It's yellow."
+  answer: きいろい
+  wrong: [やすい, ひくい, あたらしい]
+  difficulty: 1
+  note: "This asks a colour, because A asks どんな いろ: きいろい, yellow."
+
+- id: n5-g3-0188
+  type: context
+  status: reviewed
+  sentence: "まいにちでは ありませんが、（　） りょうりを します。"
+  en: "Not every day, but I sometimes cook."
+  answer: ときどき
+  wrong: [いつも, まいばん, まいあさ]
+  difficulty: 1
+  note: "This asks for something you do, but not every day: ときどき, sometimes."
+
+- id: n5-g3-0189
+  type: context
+  status: reviewed
+  sentence: "あめの ひは、かさを （　） あるきます。"
+  en: "On rainy days, I walk with my umbrella up."
+  answer: さして
+  wrong:
+    - option: きて
+      why: "きる is for clothes such as a shirt, not an umbrella."
+    - option: はいて
+      why: "はく is for shoes, socks or trousers, not an umbrella."
+    - option: しめて
+      why: "しめる is to close a door or a window. On a rainy day you hold an umbrella up: さす."
+  difficulty: 2
+  note: "This asks the verb for holding up an umbrella: かさを さす."
+
+- id: n5-g3-0190
+  type: context
+  status: reviewed
+  sentence: "たって いないで、この いすに （　） ください。"
+  en: "Don't stay standing; please sit on this chair."
+  answer: すわって
+  wrong:
+    - option: たって
+      why: "たつ is to stand, and the sentence says たって いないで: don't stay standing."
+    - option: のって
+      why: "のる on a chair would mean standing on it. You sit on a chair: すわる."
+    - option: はいって
+      why: "はいる is to go into a room or a box, not a chair."
+  difficulty: 2
+  note: "This asks what you do on a chair in place of standing: すわる, sit."
+
+- id: n5-g3-0191
+  type: context
+  status: reviewed
+  sentence: "この かみを かべに （　） ください。みんなが よみますから。"
+  en: "Please put this paper up on the wall, so that everyone reads it."
+  answer: はって
+  wrong:
+    - option: おくって
+      why: "おくる is to send something to a person or a place far away. A paper isn't sent to a wall."
+    - option: あらって
+      why: "あらう is to wash. Washing does not put a paper on a wall."
+    - option: よんで
+      why: "よむ is to read. Everyone reads the paper after it is on the wall."
+  difficulty: 2
+  note: "This asks what you do to put a paper on a wall: はる, stick."
+
+- id: n5-g3-0192
+  type: context
+  status: reviewed
+  sentence: "あの みせは ゆうめいですから、あさから ひとが （　） まって います。"
+  en: "That shop is famous, so people have been lining up and waiting since the morning."
+  answer: ならんで
+  wrong:
+    - option: はしって
+      why: "はしる is to run. People who are waiting stay where they are."
+    - option: あるいて
+      why: "あるく is to walk. People who are waiting don't walk away."
+    - option: かえって
+      why: "かえる is to go home. Then nobody would be waiting at the shop."
+  difficulty: 2
+  note: "This asks what people do while they wait at a famous shop: ならぶ, line up."
+
+- id: n5-g3-0193
+  type: context
+  status: reviewed
+  sentence: "きょうは いそがしいですから、あにに いぬの さんぽを （　）。"
+  en: "I'm busy today, so I asked my older brother to walk the dog."
+  answer: たのみました
+  wrong:
+    - option: おしえました
+      why: "おしえる is to teach. When you are busy, you ask someone else to do the job."
+    - option: かしました
+      why: "かす is to lend a thing. A walk is not a thing you lend."
+    - option: あげました
+      why: "あげる is to give a thing, such as a present. You can't give a walk."
+  difficulty: 2
+  note: "This asks what you do when you want someone else to do a job for you: たのむ, ask."
+
+- id: n5-g3-0194
+  type: context
+  status: reviewed
+  sentence: "まいあさ、にわの はなに みずを （　）。"
+  en: "Every morning I water the flowers in the garden."
+  answer: やります
+  wrong:
+    - option: のみます
+      why: "のむ is to drink, for yourself. You give water to flowers: みずを やる."
+    - option: かします
+      why: "かす is to lend, to a person, who gives the thing back. Flowers don't borrow water."
+    - option: あらいます
+      why: "あらう takes what you wash: はなを あらう. It does not take に."
+  difficulty: 2
+  note: "This asks the verb for giving water to plants or food to animals: やる."
+
+- id: n5-g3-0195
+  type: context
+  status: reviewed
+  sentence: "まいにち すこし れんしゅうしましたから、（　） じょうずに なりました。"
+  en: "I practised a little every day, so I gradually got better."
+  answer: だんだん
+  wrong:
+    - option: すぐ
+      why: "すぐ is at once. A little practice every day makes you better slowly, not at once."
+    - option: いっしょに
+      why: "いっしょに is together with someone, and no one else is in the sentence."
+    - option: いつも
+      why: "いつも is always, for things you do again and again, not for a change."
+  difficulty: 2
+  note: "This asks how a little practice every day changes you: だんだん, gradually."
+
+- id: n5-g3-0196
+  type: context
+  status: reviewed
+  sentence: "じゅぎょうの まえに、いすを よこに （　） ください。"
+  en: "Before the class, please set the chairs out side by side."
+  answer: ならべて
+  wrong:
+    - option: ならんで
+      why: "ならぶ is to stand in a row yourself: ひとが ならぶ. You set chairs out: いすを ならべる."
+    - option: すわって
+      why: "すわる is to sit, and you sit on a chair: いすに すわる, not いすを."
+    - option: あらって
+      why: "あらう is to wash. Washing does not put chairs side by side."
+  difficulty: 3
+  note: "This asks the verb for setting things out in a row: ならべる. ならぶ is for people, or things that stand in a row themselves."
+
+- id: n5-g3-0197
+  type: context
+  status: reviewed
+  sentence: "へやの でんきが （　）、なにも みえません。"
+  en: "The light in the room went out, and I can't see anything."
+  answer: きえて
+  wrong:
+    - option: ついて
+      why: "つく is to come on. With the light on, you could see."
+    - option: けして
+      why: "けす is to turn something off: でんきを けす. With が, the light goes out by itself: きえる."
+    - option: あいて
+      why: "あく is to open, for a door or a window, not a light."
+  difficulty: 3
+  note: "This asks what a light does when it goes out by itself: きえる. けす is what you do to it."
+
+- id: n5-g3-0198
+  type: context
+  status: reviewed
+  sentence: "さいふから おかねを だして、みせの ひとに （　）。"
+  en: "I took money out of my wallet and handed it to the shop assistant."
+  answer: わたしました
+  wrong:
+    - option: かりました
+      why: "かりる is to borrow from someone. The money came out of your own wallet, so you gave it."
+    - option: ならいました
+      why: "ならう is to learn from someone. You can't learn money."
+    - option: うりました
+      why: "うる is to sell. You sell things for money, not money itself."
+  difficulty: 3
+  note: "This asks what you do when you give money into someone's hand: わたす, hand over."

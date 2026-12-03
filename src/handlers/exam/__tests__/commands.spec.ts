@@ -25,6 +25,7 @@ const recordingDeps = () => {
     followUps: { send: async () => {} },
     session,
     items: [],
+    conflicts: {},
     review: {},
     pictures: {},
     random: Math.random,

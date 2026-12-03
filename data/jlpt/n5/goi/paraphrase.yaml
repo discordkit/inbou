@@ -1358,3 +1358,270 @@
       why: "Yesterday was Wednesday, so today is Thursday and tomorrow is Friday, not Saturday."
   difficulty: 3
   note: "This asks you to count the days: yesterday was Wednesday, so tomorrow is Friday, きんようび."
+
+- id: n5-g4-0090
+  type: paraphrase
+  status: reviewed
+  sentence: "こうばんの まえに おまわりさんが たって います。"
+  en: "A police officer is standing in front of the police box."
+  answer: "こうばんの まえに けいかんが たって います。"
+  wrong:
+    - "こうばんの まえに いしゃが たって います。"
+    - "こうばんの まえに がくせいが たって います。"
+    - "こうばんの まえに おくさんが たって います。"
+  difficulty: 1
+  note: "This asks for another way to say おまわりさん, a police officer: けいかん."
+
+- id: n5-g4-0091
+  type: paraphrase
+  status: reviewed
+  sentence: "この へんに ぎんこうは ありますか。"
+  en: "Is there a bank around here?"
+  answer: "この ちかくに ぎんこうは ありますか。"
+  wrong:
+    - option: "この まちの そとに ぎんこうは ありますか。"
+      why: "そと is outside. この へん is the area right around you."
+    - option: "えきの なかに ぎんこうは ありますか。"
+      why: "This asks about inside the station. この へん is the area around you."
+    - option: "とおい ところに ぎんこうは ありますか。"
+      why: "とおい is far. この へん means near here."
+  difficulty: 2
+  note: "This asks for another way to say この へん, around here: この ちかく."
+
+- id: n5-g4-0092
+  type: paraphrase
+  status: reviewed
+  sentence: "わたしの りょうしんは おおさかに すんで います。"
+  en: "My parents live in Osaka."
+  answer: "わたしの ちちと ははは おおさかに すんで います。"
+  wrong:
+    - option: "わたしの あにと あねは おおさかに すんで います。"
+      why: "あに and あね are your older brother and sister. りょうしん are your father and mother."
+    - option: "わたしの おじいさんと おばあさんは おおさかに すんで います。"
+      why: "Those are your grandparents. りょうしん are your father and mother."
+    - option: "わたしの ちちと あには おおさかに すんで います。"
+      why: "りょうしん are your father and your mother, not your father and your brother."
+  difficulty: 2
+  note: "This asks what りょうしん means: your parents, ちちと はは."
+
+- id: n5-g4-0093
+  type: paraphrase
+  status: reviewed
+  sentence: "きのうの ばん、あめが ふりました。"
+  en: "It rained last night."
+  answer: "きのうの よる、あめが ふりました。"
+  wrong:
+    - "きのうの あさ、あめが ふりました。"
+    - "きのうの ひる、あめが ふりました。"
+    - "おとといの よる、あめが ふりました。"
+  difficulty: 1
+  note: "This asks for another way to say ばん, evening: よる."
+
+- id: n5-g4-0094
+  type: paraphrase
+  status: reviewed
+  sentence: "この みせでは くつを うって います。"
+  en: "This shop sells shoes."
+  answer: "この みせでは あしに はく ものを うって います。"
+  wrong:
+    - option: "この みせでは あたまに かぶる ものを うって います。"
+      why: "Something you wear with かぶる goes on your head. くつ go on your feet."
+    - option: "この みせでは めに かける ものを うって います。"
+      why: "Something you wear with かける goes over your eyes. くつ go on your feet."
+    - option: "この みせでは よむ ものを うって います。"
+      why: "Things to read are books and magazines. くつ are shoes."
+  difficulty: 2
+  note: "This asks what くつ are: shoes, something you wear on your feet with はく."
+
+- id: n5-g4-0095
+  type: paraphrase
+  status: reviewed
+  sentence: "あしたは はれでしょう。"
+  en: "It will probably be sunny tomorrow."
+  answer: "あしたは いい てんきでしょう。"
+  wrong:
+    - "あしたは あめでしょう。"
+    - "あしたは ゆきでしょう。"
+    - "あしたは さむいでしょう。"
+  difficulty: 1
+  note: "This asks for another way to say はれ, sunny: いい てんき, good weather."
+
+- id: n5-g4-0096
+  type: paraphrase
+  status: reviewed
+  sentence: "きょうは くもりです。"
+  en: "It's cloudy today."
+  answer: "きょうは そらに くもが たくさん あります。"
+  wrong:
+    - option: "きょうは そらに くもが ありません。"
+      why: "No clouds at all is はれ, a clear day."
+    - option: "きょうは あめが たくさん ふって います。"
+      why: "くもり is cloudy, but it is not raining."
+    - option: "きょうは かぜが とても つよいです。"
+      why: "くもり is about clouds, not wind."
+  difficulty: 2
+  note: "This asks what くもり means: cloudy, with lots of くも, clouds, in the sky."
+
+- id: n5-g4-0097
+  type: paraphrase
+  status: reviewed
+  sentence: "にちようびに へやを そうじしました。"
+  en: "I cleaned my room on Sunday."
+  answer: "にちようびに へやを きれいに しました。"
+  wrong:
+    - option: "にちようびに へやを ひろく しました。"
+      why: "ひろく する is making the room bigger. そうじ is cleaning it."
+    - option: "にちようびに へやを あかるく しました。"
+      why: "あかるく する is making the room brighter. そうじ is cleaning it."
+    - option: "にちようびに へやを しずかに しました。"
+      why: "しずかに する is making the room quiet. そうじ is cleaning it."
+  difficulty: 2
+  note: "This asks what そうじ means: cleaning, making a place きれい."
+
+- id: n5-g4-0098
+  type: paraphrase
+  status: reviewed
+  sentence: "びょういんの そばに こうえんが あります。"
+  en: "There is a park near the hospital."
+  answer: "びょういんの ちかくに こうえんが あります。"
+  wrong:
+    - "びょういんの なかに こうえんが あります。"
+    - "びょういんから とおい ところに こうえんが あります。"
+    - "びょういんの うえに こうえんが あります。"
+  difficulty: 1
+  note: "This asks for another way to say そば, near or beside: ちかく."
+
+- id: n5-g4-0099
+  type: paraphrase
+  status: reviewed
+  sentence: "ぎんこうの よこに ゆうびんきょくが あります。"
+  en: "The post office is beside the bank."
+  answer: "ぎんこうの となりに ゆうびんきょくが あります。"
+  wrong:
+    - option: "ぎんこうの まえに ゆうびんきょくが あります。"
+      why: "まえ is in front. よこ is at the side."
+    - option: "ぎんこうの うしろに ゆうびんきょくが あります。"
+      why: "うしろ is behind. よこ is at the side."
+    - option: "ぎんこうの なかに ゆうびんきょくが あります。"
+      why: "なか is inside the bank. よこ is at its side."
+  difficulty: 2
+  note: "This asks for another way to say よこ, at the side: となり, next to."
+
+- id: n5-g4-0100
+  type: paraphrase
+  status: reviewed
+  sentence: "きょうは しゅくだいが ありません。"
+  en: "I have no homework today."
+  answer: "きょうは いえで する べんきょうが ありません。"
+  wrong:
+    - option: "きょうは がっこうで する べんきょうが ありません。"
+      why: "Study at school is じゅぎょう, lessons. しゅくだい is study you do at home."
+    - option: "きょうは いえで する しごとが ありません。"
+      why: "しごと is work or jobs, not study for school."
+    - option: "きょうは がっこうが ありません。"
+      why: "This says there is no school today. しゅくだい is only the study you take home."
+  difficulty: 3
+  note: "This asks what しゅくだい means: homework, study you do at home."
+
+- id: n5-g4-0101
+  type: paraphrase
+  status: reviewed
+  sentence: "きのう ははの いもうとが あそびに きました。"
+  en: "Yesterday my mother's younger sister came to visit."
+  answer: "きのう おばさんが あそびに きました。"
+  wrong:
+    - option: "きのう おばあさんが あそびに きました。"
+      why: "おばあさん, with a long あ, is your grandmother: your mother's mother."
+    - option: "きのう おじさんが あそびに きました。"
+      why: "おじさん is an uncle, a man. Your mother's sister is a woman."
+    - option: "きのう いもうとが あそびに きました。"
+      why: "いもうと alone is your own younger sister, not your mother's."
+  difficulty: 2
+  note: "This asks who your mother's younger sister is: your おばさん, your aunt."
+
+- id: n5-g4-0102
+  type: paraphrase
+  status: reviewed
+  sentence: "まいにち ちかてつで かいしゃへ いきます。"
+  en: "I go to work by subway every day."
+  answer: "まいにち みちの したを はしる でんしゃで かいしゃへ いきます。"
+  wrong:
+    - option: "まいにち そらを とぶ もので かいしゃへ いきます。"
+      why: "Something that flies is a plane. A ちかてつ runs under the ground."
+    - option: "まいにち みちを はしる バスで かいしゃへ いきます。"
+      why: "A バス runs on the road. A ちかてつ is a train that runs under it."
+    - option: "まいにち じてんしゃで かいしゃへ いきます。"
+      why: "じてんしゃ is a bicycle. A ちかてつ is a train."
+  difficulty: 2
+  note: "This asks what a ちかてつ is: a subway, a train that runs under the streets."
+
+- id: n5-g4-0103
+  type: paraphrase
+  status: reviewed
+  sentence: "わたしは かていで にほんごを はなします。"
+  en: "I speak Japanese at home."
+  answer: "わたしは いえで にほんごを はなします。"
+  wrong:
+    - "わたしは がっこうで にほんごを はなします。"
+    - "わたしは かいしゃで にほんごを はなします。"
+    - "わたしは みせで にほんごを はなします。"
+  difficulty: 1
+  note: "This asks for another way to say かてい, home or family: いえ."
+
+- id: n5-g4-0104
+  type: paraphrase
+  status: reviewed
+  sentence: "ゆうべ ともだちに でんわを しました。"
+  en: "I phoned a friend last night."
+  answer: "きのうの よる ともだちに でんわを しました。"
+  wrong:
+    - "きのうの あさ ともだちに でんわを しました。"
+    - "けさ ともだちに でんわを しました。"
+    - "おととい ともだちに でんわを しました。"
+  difficulty: 1
+  note: "This asks for another way to say ゆうべ, last night: きのうの よる."
+
+- id: n5-g4-0105
+  type: paraphrase
+  status: reviewed
+  sentence: "かぎを わすれましたから、もういちど いえへ かえりました。"
+  en: "I forgot my key, so I went back home once more."
+  answer: "かぎを わすれましたから、もう いっかい いえへ かえりました。"
+  wrong:
+    - "かぎを わすれましたから、すぐ いえへ かえりました。"
+    - "かぎを わすれましたから、ひとりで いえへ かえりました。"
+    - "かぎを わすれましたから、はじめて いえへ かえりました。"
+  difficulty: 1
+  note: "This asks for another way to say もういちど, once more: もう いっかい."
+
+- id: n5-g4-0106
+  type: paraphrase
+  status: reviewed
+  sentence: "すみません、もっと やすい かばんは ありませんか。"
+  en: "Excuse me, don't you have a cheaper bag?"
+  answer: "すみません、これより やすい かばんは ありませんか。"
+  wrong:
+    - option: "すみません、これと おなじぐらい やすい かばんは ありませんか。"
+      why: "おなじぐらい is about the same. もっと asks for one cheaper than this."
+    - option: "すみません、これより たかい かばんは ありませんか。"
+      why: "たかい is expensive, the opposite of やすい."
+    - option: "すみません、とても やすい かばんは ありませんか。"
+      why: "とても is very. もっと compares with the bag you are looking at."
+  difficulty: 2
+  note: "This asks for another way to say もっと, more: これより, more than this one."
+
+- id: n5-g4-0107
+  type: paraphrase
+  status: reviewed
+  sentence: "この みちは ほそいですから、くるまで いかないで ください。"
+  en: "This road is narrow, so please don't go by car."
+  answer: "この みちは せまいですから、くるまで いかないで ください。"
+  wrong:
+    - option: "この みちは ひろいですから、くるまで いかないで ください。"
+      why: "ひろい is wide, the opposite of ほそい."
+    - option: "この みちは ながいですから、くるまで いかないで ください。"
+      why: "ながい is long. A long road can still be wide."
+    - option: "この みちは あかるいですから、くるまで いかないで ください。"
+      why: "あかるい is bright. It says nothing about how wide the road is."
+  difficulty: 2
+  note: "This asks for another way to say ほそい for a road: せまい, narrow."

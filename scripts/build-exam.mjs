@@ -21,6 +21,9 @@
  *    is a hash of what the picture draws (see `lib/pictures.mjs`), so the
  *    handlers can link a picture's URL before it is drawn, and a changed
  *    picture gets a new URL.
+ *  - **The give-away conflicts are worked out here**, by the draw's own rule
+ *    (`conflictsOf`), because comparing every pair of vocabulary cards in the
+ *    Worker cost most of a draw's CPU. The draw only looks them up.
  *
  * Usage: `vp run exam:build`, or `vp run exam:build -- --drafts` to preview.
  */
@@ -33,6 +36,7 @@ import { BLUEPRINTS, READING_MIX } from "../src/handlers/exam/blueprint.ts";
 import {
   corpusProblems,
   grammarPointsSchema,
+  isVocab,
   itemHints,
   itemProblems,
   itemsSchema,
@@ -50,6 +54,8 @@ const { materialHtml, materialWidth } = await import(
   `../src/handlers/exam/material/index.ts`
 );
 const { bare } = await import(`../src/handlers/exam/items.ts`);
+// The draw's own give-away rule, so the build and the draw cannot disagree.
+const { conflictsOf } = await import(`../src/handlers/exam/draw.ts`);
 
 const ROOT = `data/jlpt/n5`;
 const OUT = `src/handlers/exam/corpus.json`;
@@ -133,15 +139,23 @@ const pictures = Object.fromEntries(
       )
     ])
 );
+const conflicts = conflictsOf(shipped);
 writeFileSync(
   OUT,
-  `${JSON.stringify({ level: `N5`, drafts: DRAFTS, items: shipped, review, pictures }, null, 2)}\n`
+  `${JSON.stringify({ level: `N5`, drafts: DRAFTS, items: shipped, conflicts, review, pictures }, null, 2)}\n`
 );
 
 console.log(
   `Wrote ${String(shipped.length)} of ${String(items.length)} items to ${OUT}${
     DRAFTS ? ` — DRAFTS INCLUDED, do not commit` : ``
   }.`
+);
+
+// Give-away pairs: each one narrows which cards can share a test, so a batch's cost shows here.
+const pairs =
+  Object.values(conflicts).reduce((sum, ids) => sum + ids.length, 0) / 2;
+console.log(
+  `Give-away conflicts: ${String(pairs)} pairs over ${String(Object.keys(conflicts).length)} of ${String(shipped.filter(isVocab).length)} vocabulary items.`
 );
 
 // Review links: which points in use have no Tofugu page, so the gaps stay visible.

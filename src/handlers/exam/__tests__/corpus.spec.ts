@@ -7,6 +7,7 @@ import { BLUEPRINTS, type MixPlan, type PassagePlan } from "../blueprint.js";
 import corpus from "../corpus.json" with { type: "json" };
 import {
   composeQuestion,
+  conflictsOf,
   drawTest,
   formQuestion,
   passageQuestions,
@@ -381,7 +382,7 @@ describe(`the mock-test corpus`, () => {
       (sum, test) =>
         sum +
         Array.from({ length: RUNS }, () =>
-          drawTest(test, shipped, {}, random).reduce(
+          drawTest(test, shipped, {}, {}, random).reduce(
             (total, question) => total + question.timeoutMs,
             0
           )
@@ -405,9 +406,10 @@ describe(`the mock-test corpus`, () => {
       return state / 4_294_967_296;
     };
     const RUNS = 300;
+    const conflicts = conflictsOf(pool);
     const perQuestion =
       Array.from({ length: RUNS }, () => {
-        const test = drawTest(`goi`, pool, {}, random);
+        const test = drawTest(`goi`, pool, conflicts, {}, random);
         return (
           test.reduce((total, question) => total + question.timeoutMs, 0) /
           test.length
@@ -427,9 +429,10 @@ describe(`the mock-test corpus`, () => {
       state = (state * 1_664_525 + 1_013_904_223) % 4_294_967_296;
       return state / 4_294_967_296;
     };
+    const conflicts = conflictsOf(shipped);
     const short = Array.from(
       { length: 300 },
-      () => drawTest(`goi`, shipped, {}, random).length
+      () => drawTest(`goi`, shipped, conflicts, {}, random).length
     ).filter((length) => length < 21);
     expect(short).toEqual([]);
   });
@@ -560,6 +563,13 @@ describe(`the mock-test corpus`, () => {
             )
           ])
       )
+    );
+  });
+
+  it(`ships the give-away conflicts the rule finds today`, () => {
+    // WHY: the conflicts are built into corpus.json, and the draw only looks them up. An item edited without a rebuild could offer or show another's answer while the table still lets the two share a test, and nothing else would catch it.
+    expect(corpus.conflicts).toEqual(
+      conflictsOf(items.filter((item) => item.status === `reviewed`))
     );
   });
 

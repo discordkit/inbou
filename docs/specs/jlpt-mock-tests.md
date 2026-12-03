@@ -2,7 +2,7 @@
 
 Practice tests in the shape of the real JLPT, played in a Discord channel. The bot asks one question at a time with numbered buttons, everyone answers privately, and everyone who is right scores. Students repeat the tests until they can hold a steady score before the real exam.
 
-Status: **draft 4**, 2026-11-22. Decisions here are settled unless marked open; section 10 lists what is not. Phases 1 to 3 of section 9 are built, and so are the reading half of phase 5 and phase 6: `/bunpou` ships with 230 reviewed items, `/dokkai` with 94 reading items (258 questions), and `/goi` with 490 vocabulary items. Results history and full-section tests (`/moshi`) come next.
+Status: **draft 4**, 2026-11-22. Decisions here are settled unless marked open; section 10 lists what is not. Phases 1 to 3 of section 9 are built, and so are the reading half of phase 5 and phase 6: `/bunpou` ships with 230 reviewed items, `/dokkai` with 94 reading items (258 questions), and `/goi` with 608 vocabulary items. Results history and full-section tests (`/moshi`) come next.
 
 ## Why a poll and not a race
 
@@ -290,7 +290,7 @@ Think of each question type as a deck of cards.
 - **Each deck is drawn by difficulty.** The blueprint fixes the difficulty mix, for example 3 easy, 4 medium and 2 hard for 問題1. Every test is then about equally hard, and a student's scores can be compared from test to test. If a level runs short, the draw borrows from the nearest level and does not fail.
 - **Reading shares one mix across its decks.** Every `/dokkai` test asks 2 easy, 2 medium and 1 hard question (`READING_MIX`), shuffled across its five questions each time. Tests stay equally hard, and every approved question can come up: a fixed level per deck would never ask 問題6's easy or hard questions, because 問題6 asks only one. 問題5 asks the two questions of its text nearest the levels it was dealt, in text order.
 - **Vocabulary draws each deck by its own mix**: 2 easy, 3 medium and 2 hard 漢字読み; 2, 2 and 1 表記; 2, 3 and 1 文脈規定; and one of each level for 言い換え.
-- **No vocabulary card gives another's answer away.** Two cards never share a test when one card's kanji, or its 表記 answer, appears anywhere in the other (sentence, options, note or whys), or when its 漢字読み, 文脈規定 or 言い換え answer is one of the other's options. A 夏 card that offers ふゆ and explains it would answer a later 冬 card, so seasons, directions and times of day are spread across tests, as the paper spreads them. A corpus test checks that the real decks still fill every test to 21 questions. Each item's texts are worked out once and kept, so a draw of the 490-item corpus takes about 4 ms on average and 7.5 ms on a cold first draw, inside the free plan's 10 ms of CPU.
+- **No vocabulary card gives another's answer away.** Two cards never share a test when one card's kanji, or its 表記 answer, appears anywhere in the other (sentence, options, note or whys), or when its 漢字読み, 文脈規定 or 言い換え answer is one of the other's options. A 夏 card that offers ふゆ and explains it would answer a later 冬 card, so seasons, directions and times of day are spread across tests, as the paper spreads them. A corpus test checks that the real decks still fill every test to 21 questions. `exam:build` works out which cards conflict, once, and writes the table into `corpus.json`; the draw only looks it up, and a corpus test checks the table against the rule. Comparing every pair in the draw took most of a cold draw's CPU, about 9.5 ms at 582 items. With the table, a cold first draw takes about 4 ms and later draws about 1 ms, inside the free plan's 10 ms of CPU.
 - **The draw prefers different grammar points within a deck**, because the real paper does not test one point twice.
 - **The whole test is drawn when it starts** and stored in the session. Questions are numbered 1–17 straight through 問題1, 2 and 3, as on the paper.
 
@@ -339,7 +339,7 @@ Phases 1 to 3 are done, and so are `/dokkai` from phase 5 and `/goi` (phase 6).
 3. **Content.** Complete the grammar point list, then draft batches of about 20 items per category for review. `exam:build` reports how many items each deck holds at each difficulty. A deck is playable when each difficulty level holds at least twice what one test draws. Targets: 150 or more for 問題1 (weighted to particles), 60 ★ sentences, 15 passages.
 4. **Results, history and calibration.** A player's results are stored only if they have not opted out of tracking, and `/privacy forget` erases them. Item statistics hold no user ids. `/moshi history`, `exam:stats`, and an update to `docs/PRIVACY.md`.
 5. **`/dokkai` and `/moshi section:2`.** `/dokkai` is built: the reading item types, 問題6 pictures drawn in code and hosted on `inbou-assets`, and private explanations. `/moshi section:2`, grammar then reading in one sitting, is next.
-6. **`/goi`, Section 1.** Questions keyed by type rather than 問題 number, the four vocabulary item types, the word list from JMdict, the give-away rule, and 490 reviewed items. An earlier draft said JMdict could generate the 漢字読み and 表記 items. It cannot: the word corpus keeps only words that conjugate, and JMdict's example sentences are often unnatural. So JMdict checks items, and people write them (section 4).
+6. **`/goi`, Section 1.** Questions keyed by type rather than 問題 number, the four vocabulary item types, the word list from JMdict, the give-away rule, and 608 reviewed items. An earlier draft said JMdict could generate the 漢字読み and 表記 items. It cannot: the word corpus keeps only words that conjugate, and JMdict's example sentences are often unnatural. So JMdict checks items, and people write them (section 4).
 
 Later: N4; then `/choukai`, which needs audio.
 
@@ -349,8 +349,13 @@ Later: N4; then `/choukai`, which needs audio.
 - **Timer constants.** The pair is set to the real paper's 40 minutes; how that time is spread across 問題 is a first guess, to tune in play. So is /goi's 35-second base for every vocabulary type.
 - **The difficulty mix.** 3 / 4 / 2 for 問題1, 2 / 2 / 1 for reading and the four vocabulary mixes are first guesses. Students' real results (phase 4) should decide them: a test that feels beyond students is a reason to shift the mix, not to rewrite items.
 - **More than 40 wrong voters on one reading card.** Past the cap, follow-ups would need a second invocation; for now those students read their whys in My results.
-- **The give-away conflicts, built by `exam:build`.** The draw works out which vocabulary cards conflict each time it runs, and its cost grows with the corpus, about 0.3 ms for every 50 items. Built once into `corpus.json`, the conflicts could be shown on the review page, and a draw would only look them up.
-- **Vocabulary coverage.** The decks test 465 of the 667 N5 words: 295 of the 355 the paper could write in kanji, 50 of the 80 katakana words and 120 of the 232 words written only in kana. New batches should aim at the words not yet asked.
+- **Vocabulary coverage.** The decks test 603 of the 667 N5 words: 337 of the 355 the paper could write in kanji, 73 of the 80 katakana words and 193 of the 232 words written only in kana. The rest are left out on purpose, and N5 batches stop here:
+  - grammar words (こそあど words, conjunctions, set replies), which `/bunpou` tests;
+  - dated words: はいざら, まんねんひつ, 字引, テープレコーダー, ラジカセ, フィルム, マッチ, せびろ and タバコ;
+  - JMdict spellings the paper never prints: 何れ, 何方, 何所, 何の, 画, 円い and 下さい;
+  - 私 read わたくし, because わたし is just as right;
+  - the plain number readings いち to じゅう, and はん. 26 number words already ask every irregular reading, such as ついたち, なのか and やおや;
+  - words a reviewed sentence already shows in their only natural frame (は for a tooth, さとう, さく, すう), and words no sentence can single out (つくえ, ぶんしょう, みなさん, れい, ぶたにく, ふろ, きいろ, まるい).
 - **Writing the 問題6 templates as JSX.** takumi takes React elements, which would give typed styles in place of CSS strings. Worth doing when the templates next change much; proved by comparing every drawn picture before and after.
 
 ## 11. Sources and licensing

@@ -13942,6 +13942,975 @@
       "sentence": "あさ はやく おきて、ふじさんに （　）。"
     },
     {
+      "id": "n5-g3-0144",
+      "status": "reviewed",
+      "en": "I ate two pieces of bread for breakfast.",
+      "answer": "パン",
+      "wrong": ["かさ", "とけい", "ほん"],
+      "difficulty": 1,
+      "note": "This asks what you can eat for breakfast: パン, bread.",
+      "type": "context",
+      "sentence": "あさごはんに （　）を ふたつ たべました。"
+    },
+    {
+      "id": "n5-g3-0145",
+      "status": "reviewed",
+      "en": "Every day I take the bus to school.",
+      "answer": "バス",
+      "wrong": ["テレビ", "へや", "しんぶん"],
+      "difficulty": 1,
+      "note": "This asks what you ride to school: a バス, a bus.",
+      "type": "context",
+      "sentence": "まいにち （　）に のって、がっこうへ いきます。"
+    },
+    {
+      "id": "n5-g3-0146",
+      "status": "reviewed",
+      "en": "I practise kanji by writing them in a notebook.",
+      "answer": "ノート",
+      "wrong": ["みず", "かぜ", "こえ"],
+      "difficulty": 1,
+      "note": "This asks what you write kanji in: a ノート, a notebook.",
+      "type": "context",
+      "sentence": "（　）に かんじを かいて、れんしゅうします。"
+    },
+    {
+      "id": "n5-g3-0147",
+      "status": "reviewed",
+      "en": "Excuse me, could you lend me a pen? I'll write my name here.",
+      "answer": "ペン",
+      "wrong": ["かさ", "とけい", "かぎ"],
+      "difficulty": 1,
+      "note": "This asks what you borrow to write your name: a ペン, a pen.",
+      "type": "context",
+      "sentence": "すみません、（　）を かして ください。ここに なまえを かきます。"
+    },
+    {
+      "id": "n5-g3-0148",
+      "status": "reviewed",
+      "en": "My father always listens to the radio in the car.",
+      "answer": "ラジオ",
+      "wrong": [
+        {
+          "option": "しんぶん",
+          "why": "You read a newspaper. ききます means to listen."
+        },
+        {
+          "option": "かさ",
+          "why": "A かさ is an umbrella. There is nothing to listen to."
+        },
+        {
+          "option": "かみ",
+          "why": "A かみ is a sheet of paper. There is nothing to listen to."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you listen to in a car: the ラジオ, the radio.",
+      "type": "context",
+      "sentence": "ちちは くるまの なかで いつも （　）を ききます。"
+    },
+    {
+      "id": "n5-g3-0149",
+      "status": "reviewed",
+      "en": "I put the letter in the postbox. Tomorrow morning someone from the post office will take it.",
+      "answer": "ポスト",
+      "wrong": [
+        {
+          "option": "かびん",
+          "why": "A かびん is a vase, for flowers. The post office does not collect letters from it."
+        },
+        {
+          "option": "かばん",
+          "why": "The post office does not collect letters from your bag."
+        },
+        {
+          "option": "れいぞうこ",
+          "why": "A れいぞうこ is a fridge, for food. The post office does not collect letters from it."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks where to put a letter so the post office takes it: a ポスト, a postbox.",
+      "type": "context",
+      "sentence": "てがみを （　）に いれました。あしたの あさ、ゆうびんきょくの ひとが もって いきます。"
+    },
+    {
+      "id": "n5-g3-0150",
+      "status": "reviewed",
+      "en": "My older brother is the tallest in my family.",
+      "answer": "せ",
+      "wrong": ["かお", "みみ", "からだ"],
+      "difficulty": 1,
+      "note": "This asks what is tall when a person is tall: せ, height, as in せが たかい.",
+      "type": "context",
+      "sentence": "あには かぞくで いちばん （　）が たかいです。"
+    },
+    {
+      "id": "n5-g3-0151",
+      "status": "reviewed",
+      "en": "After dinner, I washed the dishes in the kitchen.",
+      "answer": "おさら",
+      "wrong": ["てがみ", "しんぶん", "きって"],
+      "difficulty": 1,
+      "note": "This asks what you wash in the kitchen after dinner: おさら, the dishes.",
+      "type": "context",
+      "sentence": "ばんごはんの あとで、だいどころで （　）を あらいました。"
+    },
+    {
+      "id": "n5-g3-0152",
+      "status": "reviewed",
+      "en": "How do you write this word in kanji?",
+      "answer": "ことば",
+      "wrong": ["こえ", "てんき", "でんき"],
+      "difficulty": 1,
+      "note": "This asks what you can write in kanji: a ことば, a word.",
+      "type": "context",
+      "sentence": "この （　）は かんじで どう かきますか。"
+    },
+    {
+      "id": "n5-g3-0153",
+      "status": "reviewed",
+      "en": "My older sister is getting married next month, and the two of them will live in a new house.",
+      "answer": "けっこん",
+      "wrong": [
+        {
+          "option": "さんぽ",
+          "why": "さんぽ is a walk. Taking a walk does not start a new home for two."
+        },
+        {
+          "option": "せんたく",
+          "why": "せんたく is doing the laundry. It does not make two people live together."
+        },
+        {
+          "option": "しつもん",
+          "why": "しつもん is a question. Asking one does not start a new home."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what makes two people start living together: けっこん, marriage, as in けっこんします.",
+      "type": "context",
+      "sentence": "あねは らいげつ （　）して、あたらしい いえに ふたりで すみます。"
+    },
+    {
+      "id": "n5-g3-0154",
+      "status": "reviewed",
+      "en": "The post office is across the road. Please cross this road.",
+      "answer": "むこう",
+      "wrong": [
+        {
+          "option": "なか",
+          "why": "なか is inside: the middle of the road itself. You cross a road to reach the other side."
+        },
+        {
+          "option": "まえ",
+          "why": "まえ is in front of you. Then you would not need to cross the road."
+        },
+        {
+          "option": "となり",
+          "why": "となり is right next to something. You cross the road because the post office is on the other side."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks where you go when you cross a road: the むこう, the other side.",
+      "type": "context",
+      "sentence": "みちの （　）に ゆうびんきょくが あります。この みちを わたって ください。"
+    },
+    {
+      "id": "n5-g3-0155",
+      "status": "reviewed",
+      "en": "In the morning I always drink black tea with sugar in it.",
+      "answer": "こうちゃ",
+      "wrong": ["ごはん", "りんご", "さかな"],
+      "difficulty": 1,
+      "note": "This asks what you put sugar in and drink: こうちゃ, black tea.",
+      "type": "context",
+      "sentence": "あさは いつも （　）に さとうを いれて のみます。"
+    },
+    {
+      "id": "n5-g3-0156",
+      "status": "reviewed",
+      "en": "Soy sauce is brown and salty. You dip fish in it.",
+      "answer": "しょうゆ",
+      "wrong": [
+        {
+          "option": "しお",
+          "why": "しお, salt, is からい, but it is white, not brown."
+        },
+        {
+          "option": "さとう",
+          "why": "さとう, sugar, is white and sweet, not brown and からい."
+        },
+        {
+          "option": "コーヒー",
+          "why": "コーヒー is brown, but it is bitter, not からい. You don't dip fish in it."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what is brown and salty and goes with fish: しょうゆ, soy sauce.",
+      "type": "context",
+      "sentence": "（　）は ちゃいろで、からいです。さかなに つけて たべます。"
+    },
+    {
+      "id": "n5-g3-0157",
+      "status": "reviewed",
+      "en": "In Japan you may drink alcohol from the age of twenty.",
+      "answer": "おさけ",
+      "wrong": [
+        {
+          "option": "みず",
+          "why": "みず is water. Anyone may drink it at any age."
+        },
+        {
+          "option": "コーヒー",
+          "why": "コーヒー is coffee. No law says you must be twenty to drink it."
+        },
+        {
+          "option": "ぎゅうにゅう",
+          "why": "ぎゅうにゅう is milk. Children drink it every day."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you may drink in Japan from the age of twenty (はたち): おさけ, alcohol.",
+      "type": "context",
+      "sentence": "にほんでは はたちから （　）を のんでも いいです。"
+    },
+    {
+      "id": "n5-g3-0158",
+      "status": "reviewed",
+      "en": "At school there are six hours of lessons every day.",
+      "answer": "じゅぎょう",
+      "wrong": ["えいが", "かいもの", "せんたく"],
+      "difficulty": 1,
+      "note": "This asks what a school has for hours every day: じゅぎょう, lessons.",
+      "type": "context",
+      "sentence": "がっこうでは まいにち 6じかん （　）が あります。"
+    },
+    {
+      "id": "n5-g3-0159",
+      "status": "reviewed",
+      "en": "It often snows in Hokkaido in winter.",
+      "answer": "ゆき",
+      "wrong": [
+        {
+          "option": "くも",
+          "why": "くも is a cloud. Clouds stay in the sky; they don't fall."
+        },
+        {
+          "option": "てんき",
+          "why": "てんき is the weather itself. It does not fall."
+        },
+        {
+          "option": "かぜ",
+          "why": "かぜ is the wind. Wind blows, with ふく; it does not fall."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what falls in winter: ゆき, snow, as in ゆきが ふります.",
+      "type": "context",
+      "sentence": "ふゆの ほっかいどうは よく （　）が ふります。"
+    },
+    {
+      "id": "n5-g3-0160",
+      "status": "reviewed",
+      "en": "This school has 20 teachers and 400 pupils.",
+      "answer": "せいと",
+      "wrong": [
+        {
+          "option": "へや",
+          "why": "へや is a room. A room is not a person, so you don't count it with にん."
+        },
+        {
+          "option": "こうえん",
+          "why": "こうえん is a park. A park is not a person, so you don't count it with にん."
+        },
+        {
+          "option": "びょういん",
+          "why": "びょういん is a hospital. It is not a person, so you don't count it with にん."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks who a school has hundreds of, counted with にん: せいと, pupils.",
+      "type": "context",
+      "sentence": "この がっこうには せんせいが 20にん、（　）が 400にん います。"
+    },
+    {
+      "id": "n5-g3-0161",
+      "status": "reviewed",
+      "en": "Please turn right at that corner. The station is just there.",
+      "answer": "かど",
+      "wrong": ["え", "こえ", "なまえ"],
+      "difficulty": 1,
+      "note": "This asks what you turn right at: a かど, a corner.",
+      "type": "context",
+      "sentence": "あの （　）を みぎに まがって ください。えきは すぐ そこです。"
+    },
+    {
+      "id": "n5-g3-0162",
+      "status": "reviewed",
+      "en": "It's raining, so please don't play in the garden.",
+      "answer": "にわ",
+      "wrong": [
+        {
+          "option": "へや",
+          "why": "へや is a room, inside the house. Rain does not stop you playing there."
+        },
+        {
+          "option": "だいどころ",
+          "why": "だいどころ is the kitchen, inside the house. Rain does not reach it."
+        },
+        {
+          "option": "げんかん",
+          "why": "げんかん is the entrance hall, inside the front door. Rain does not stop play there."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks where rain stops you playing: the にわ, the garden, which is outside.",
+      "type": "context",
+      "sentence": "そとは あめですから、（　）で あそばないで ください。"
+    },
+    {
+      "id": "n5-g3-0163",
+      "status": "reviewed",
+      "en": "A: What's your phone number? B: It's 090-1234-5678.",
+      "answer": "ばんごう",
+      "wrong": ["なまえ", "しごと", "てがみ"],
+      "difficulty": 1,
+      "note": "This asks the second half of でんわばんごう, phone number. B's answer is a ばんごう, a number.",
+      "type": "context",
+      "sentence": "A「でんわ（　）は なんですか。」\nB「090-1234-5678です。」"
+    },
+    {
+      "id": "n5-g3-0164",
+      "status": "reviewed",
+      "en": "Under your eyes is your nose. Under that is your mouth.",
+      "answer": "はな",
+      "wrong": [
+        {
+          "option": "みみ",
+          "why": "みみ, the ears, are at the sides of your head, not under your eyes."
+        },
+        {
+          "option": "かお",
+          "why": "かお is your whole face. The eyes and the mouth are on it."
+        },
+        {
+          "option": "くび",
+          "why": "くび, the neck, is under your mouth, not above it."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what is between your eyes and your mouth: your はな, nose.",
+      "type": "context",
+      "sentence": "めの したに （　）が あります。その したに くちが あります。"
+    },
+    {
+      "id": "n5-g3-0165",
+      "status": "reviewed",
+      "en": "I put in a lot of salt, so this dish is salty.",
+      "answer": "しお",
+      "wrong": [
+        {
+          "option": "さとう",
+          "why": "さとう is sugar. It makes food sweet, not からい."
+        },
+        {
+          "option": "みず",
+          "why": "みず is water. More water makes food weaker, not saltier."
+        },
+        {
+          "option": "ごはん",
+          "why": "ごはん is rice. Adding rice does not make food からい."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what makes food からい, salty: しお, salt.",
+      "type": "context",
+      "sentence": "（　）を たくさん いれましたから、この りょうりは からいです。"
+    },
+    {
+      "id": "n5-g3-0166",
+      "status": "reviewed",
+      "en": "From spring to summer the trees on the mountain are green. In autumn they turn red.",
+      "answer": "みどり",
+      "wrong": [
+        {
+          "option": "あか",
+          "why": "The sentence says the trees turn red in autumn, so they are not red in spring and summer."
+        },
+        {
+          "option": "しろ",
+          "why": "しろ is white, like snow. Trees in summer are not white."
+        },
+        {
+          "option": "くろ",
+          "why": "くろ is black. Trees in summer are not black."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the colour of trees in spring and summer: みどり, green.",
+      "type": "context",
+      "sentence": "はるから なつまで、やまの きは （　）です。あきに なると、あかく なります。"
+    },
+    {
+      "id": "n5-g3-0167",
+      "status": "reviewed",
+      "en": "Japanese newspapers write their text from top to bottom, vertically.",
+      "answer": "たて",
+      "wrong": [
+        {
+          "option": "よこ",
+          "why": "よこ is across, from side to side. うえから したへ is top to bottom: たて."
+        },
+        {
+          "option": "まえ",
+          "why": "まえ is the front. It is not a direction you write in."
+        },
+        {
+          "option": "なか",
+          "why": "なか is inside. It is not a direction you write in."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the word for top to bottom: たて, vertical.",
+      "type": "context",
+      "sentence": "にほんの しんぶんは、じを うえから したへ （　）に かきます。"
+    },
+    {
+      "id": "n5-g3-0168",
+      "status": "reviewed",
+      "en": "Please press this button. The door will open.",
+      "answer": "ボタン",
+      "wrong": ["え", "かばん", "しんぶん"],
+      "difficulty": 1,
+      "note": "This asks what you press to open a door: a ボタン, a button.",
+      "type": "context",
+      "sentence": "この （　）を おして ください。ドアが あきます。"
+    },
+    {
+      "id": "n5-g3-0169",
+      "status": "reviewed",
+      "en": "Our cat goes \"meow\".",
+      "answer": "ねこ",
+      "wrong": ["いぬ", "とり", "さかな"],
+      "difficulty": 1,
+      "note": "This asks which animal says にゃあ: a ねこ, a cat.",
+      "type": "context",
+      "sentence": "うちの （　）は 「にゃあ」と なきます。"
+    },
+    {
+      "id": "n5-g3-0170",
+      "status": "reviewed",
+      "en": "I stuck a stamp straight on a postcard and sent it, without an envelope.",
+      "answer": "はがき",
+      "wrong": [
+        {
+          "option": "てがみ",
+          "why": "A てがみ, a letter, goes in a ふうとう. The sentence says nothing went in one."
+        },
+        {
+          "option": "ふうとう",
+          "why": "The sentence says it was not put in a ふうとう, an envelope, so you did not post one."
+        },
+        {
+          "option": "きって",
+          "why": "きって is the stamp itself. You stick it on something; you don't stick a stamp on a stamp."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks what you post with a stamp and no envelope: a はがき, a postcard.",
+      "type": "context",
+      "sentence": "ふうとうに いれないで、（　）に きってを はって だしました。"
+    },
+    {
+      "id": "n5-g3-0171",
+      "status": "reviewed",
+      "en": "I opened the box of sweets and ate one.",
+      "answer": "はこ",
+      "wrong": ["でんき", "てがみ", "しんぶん"],
+      "difficulty": 1,
+      "note": "This asks what sweets come in and you open: a はこ, a box.",
+      "type": "context",
+      "sentence": "おかしの （　）を あけて、ひとつ たべました。"
+    },
+    {
+      "id": "n5-g3-0172",
+      "status": "reviewed",
+      "en": "I ate some sweets with my tea.",
+      "answer": "おかし",
+      "wrong": ["みず", "コーヒー", "こうちゃ"],
+      "difficulty": 1,
+      "note": "This asks what you can eat (たべる) with tea: おかし, sweets. The others are drinks.",
+      "type": "context",
+      "sentence": "おちゃと いっしょに （　）を たべました。"
+    },
+    {
+      "id": "n5-g3-0173",
+      "status": "reviewed",
+      "en": "I made a cake with three eggs.",
+      "answer": "たまご",
+      "wrong": [
+        {
+          "option": "みず",
+          "why": "みず is water. You don't count water with こ."
+        },
+        {
+          "option": "しお",
+          "why": "しお is salt. You don't count salt with こ."
+        },
+        {
+          "option": "ごはん",
+          "why": "ごはん is cooked rice. You don't count it with こ, and it does not go in a cake."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you count with こ and use in a cake: たまご, eggs.",
+      "type": "context",
+      "sentence": "（　）を 3こ つかって、ケーキを つくりました。"
+    },
+    {
+      "id": "n5-g3-0174",
+      "status": "reviewed",
+      "en": "We have a lot of luggage, so let's go by car.",
+      "answer": "にもつ",
+      "wrong": ["てんき", "なまえ", "えいが"],
+      "difficulty": 1,
+      "note": "This asks what makes you take the car when you have a lot of it: にもつ, luggage.",
+      "type": "context",
+      "sentence": "（　）が たくさん ありますから、くるまで いきましょう。"
+    },
+    {
+      "id": "n5-g3-0175",
+      "status": "reviewed",
+      "en": "There is 3,000 yen in my wallet.",
+      "answer": "さいふ",
+      "wrong": ["でんき", "ちず", "え"],
+      "difficulty": 1,
+      "note": "This asks what you keep money in: a さいふ, a wallet.",
+      "type": "context",
+      "sentence": "（　）に おかねが 3000えん はいって います。"
+    },
+    {
+      "id": "n5-g3-0176",
+      "status": "reviewed",
+      "en": "I opened the window and let air into the room.",
+      "answer": "まど",
+      "wrong": ["かばん", "てがみ", "しんぶん"],
+      "difficulty": 1,
+      "note": "This asks what you open to let air in: a まど, a window.",
+      "type": "context",
+      "sentence": "（　）を あけて、へやに かぜを いれました。"
+    },
+    {
+      "id": "n5-g3-0177",
+      "status": "reviewed",
+      "en": "Lots of books are lined up on the bookshelf.",
+      "answer": "ほんだな",
+      "wrong": ["いけ", "くも", "かわ"],
+      "difficulty": 1,
+      "note": "This asks where books stand in a row: a ほんだな, a bookshelf.",
+      "type": "context",
+      "sentence": "（　）に ほんが たくさん ならんで います。"
+    },
+    {
+      "id": "n5-g3-0178",
+      "status": "reviewed",
+      "en": "It's hot outside, so let's wear a hat when we go out.",
+      "answer": "ぼうし",
+      "wrong": [
+        {
+          "option": "めがね",
+          "why": "めがね, glasses, go on with かけます, not かぶります."
+        },
+        {
+          "option": "くつした",
+          "why": "くつした, socks, go on with はきます, not かぶります."
+        },
+        {
+          "option": "セーター",
+          "why": "A セーター goes on with きます. It is for cold days, too."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you put on with かぶります: a ぼうし, a hat.",
+      "type": "context",
+      "sentence": "そとは あついですから、（　）を かぶって でかけましょう。"
+    },
+    {
+      "id": "n5-g3-0179",
+      "status": "reviewed",
+      "en": "I couldn't see the small letters well, so I put on my glasses.",
+      "answer": "めがね",
+      "wrong": [
+        {
+          "option": "でんき",
+          "why": "You turn on a light with つけます, not かけます."
+        },
+        {
+          "option": "かぎ",
+          "why": "かぎを かけます is locking a door. It does not help you see."
+        },
+        {
+          "option": "でんわ",
+          "why": "でんわを かけます is making a phone call. It does not help you see."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you put on (かけます) to see small letters: めがね, glasses.",
+      "type": "context",
+      "sentence": "ちいさい じが よく みえませんから、（　）を かけました。"
+    },
+    {
+      "id": "n5-g3-0180",
+      "status": "reviewed",
+      "en": "I put on my socks before my shoes.",
+      "answer": "くつした",
+      "wrong": [
+        {
+          "option": "ふく",
+          "why": "ふく, clothes, go on with きます, not はきます."
+        },
+        {
+          "option": "ぼうし",
+          "why": "A ぼうし, a hat, goes on with かぶります, not はきます."
+        },
+        {
+          "option": "めがね",
+          "why": "めがね, glasses, go on with かけます, not はきます."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you put on your feet before shoes: くつした, socks.",
+      "type": "context",
+      "sentence": "くつを はく まえに、（　）を はきます。"
+    },
+    {
+      "id": "n5-g3-0181",
+      "status": "reviewed",
+      "en": "Please write the test in pencil. Pens are not allowed.",
+      "answer": "えんぴつ",
+      "wrong": ["ノート", "きって", "てがみ"],
+      "difficulty": 1,
+      "note": "This asks what you write with when a pen is not allowed: an えんぴつ, a pencil.",
+      "type": "context",
+      "sentence": "テストは （　）で かいて ください。ペンは だめです。"
+    },
+    {
+      "id": "n5-g3-0182",
+      "status": "reviewed",
+      "en": "I left my room, walked down the long corridor and went to the kitchen.",
+      "answer": "ろうか",
+      "wrong": ["でんき", "かばん", "え"],
+      "difficulty": 1,
+      "note": "This asks what you walk along inside a building: a ろうか, a corridor.",
+      "type": "context",
+      "sentence": "へやを でて、ながい （　）を あるいて、だいどころへ いきました。"
+    },
+    {
+      "id": "n5-g3-0183",
+      "status": "reviewed",
+      "en": "Fish are swimming in the river.",
+      "answer": "およいで",
+      "wrong": ["はしって", "あるいて", "うたって"],
+      "difficulty": 1,
+      "note": "This asks what fish do in the water: およぐ, swim.",
+      "type": "context",
+      "sentence": "かわの なかで さかなが （　） います。"
+    },
+    {
+      "id": "n5-g3-0184",
+      "status": "reviewed",
+      "en": "In the morning, birds are singing prettily outside the window.",
+      "answer": "ないて",
+      "wrong": ["はしって", "ねて", "たべて"],
+      "difficulty": 1,
+      "note": "This asks what a bird does with its voice: なく, sing or call.",
+      "type": "context",
+      "sentence": "あさ、まどの そとで とりが きれいな こえで （　） います。"
+    },
+    {
+      "id": "n5-g3-0185",
+      "status": "reviewed",
+      "en": "On my day off, I played ball with my friends.",
+      "answer": "あそびました",
+      "wrong": ["ねました", "はたらきました", "およぎました"],
+      "difficulty": 1,
+      "note": "This asks what you do with a ball and friends on a day off: あそぶ, play.",
+      "type": "context",
+      "sentence": "やすみの ひに、ともだちと ボールで （　）。"
+    },
+    {
+      "id": "n5-g3-0186",
+      "status": "reviewed",
+      "en": "It's raining. Let's close the window.",
+      "answer": "しめましょう",
+      "wrong": ["あけましょう", "つけましょう", "けしましょう"],
+      "difficulty": 1,
+      "note": "This asks what you do with a window when it rains: しめる, close.",
+      "type": "context",
+      "sentence": "あめが ふって いますね。まどを （　）。"
+    },
+    {
+      "id": "n5-g3-0187",
+      "status": "reviewed",
+      "en": "A: What colour is that umbrella? B: It's yellow.",
+      "answer": "きいろい",
+      "wrong": ["やすい", "ひくい", "あたらしい"],
+      "difficulty": 1,
+      "note": "This asks a colour, because A asks どんな いろ: きいろい, yellow.",
+      "type": "context",
+      "sentence": "A「その かさは どんな いろですか。」\nB「（　）です。」"
+    },
+    {
+      "id": "n5-g3-0188",
+      "status": "reviewed",
+      "en": "Not every day, but I sometimes cook.",
+      "answer": "ときどき",
+      "wrong": ["いつも", "まいばん", "まいあさ"],
+      "difficulty": 1,
+      "note": "This asks for something you do, but not every day: ときどき, sometimes.",
+      "type": "context",
+      "sentence": "まいにちでは ありませんが、（　） りょうりを します。"
+    },
+    {
+      "id": "n5-g3-0189",
+      "status": "reviewed",
+      "en": "On rainy days, I walk with my umbrella up.",
+      "answer": "さして",
+      "wrong": [
+        {
+          "option": "きて",
+          "why": "きる is for clothes such as a shirt, not an umbrella."
+        },
+        {
+          "option": "はいて",
+          "why": "はく is for shoes, socks or trousers, not an umbrella."
+        },
+        {
+          "option": "しめて",
+          "why": "しめる is to close a door or a window. On a rainy day you hold an umbrella up: さす."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the verb for holding up an umbrella: かさを さす.",
+      "type": "context",
+      "sentence": "あめの ひは、かさを （　） あるきます。"
+    },
+    {
+      "id": "n5-g3-0190",
+      "status": "reviewed",
+      "en": "Don't stay standing; please sit on this chair.",
+      "answer": "すわって",
+      "wrong": [
+        {
+          "option": "たって",
+          "why": "たつ is to stand, and the sentence says たって いないで: don't stay standing."
+        },
+        {
+          "option": "のって",
+          "why": "のる on a chair would mean standing on it. You sit on a chair: すわる."
+        },
+        {
+          "option": "はいって",
+          "why": "はいる is to go into a room or a box, not a chair."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you do on a chair in place of standing: すわる, sit.",
+      "type": "context",
+      "sentence": "たって いないで、この いすに （　） ください。"
+    },
+    {
+      "id": "n5-g3-0191",
+      "status": "reviewed",
+      "en": "Please put this paper up on the wall, so that everyone reads it.",
+      "answer": "はって",
+      "wrong": [
+        {
+          "option": "おくって",
+          "why": "おくる is to send something to a person or a place far away. A paper isn't sent to a wall."
+        },
+        {
+          "option": "あらって",
+          "why": "あらう is to wash. Washing does not put a paper on a wall."
+        },
+        {
+          "option": "よんで",
+          "why": "よむ is to read. Everyone reads the paper after it is on the wall."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you do to put a paper on a wall: はる, stick.",
+      "type": "context",
+      "sentence": "この かみを かべに （　） ください。みんなが よみますから。"
+    },
+    {
+      "id": "n5-g3-0192",
+      "status": "reviewed",
+      "en": "That shop is famous, so people have been lining up and waiting since the morning.",
+      "answer": "ならんで",
+      "wrong": [
+        {
+          "option": "はしって",
+          "why": "はしる is to run. People who are waiting stay where they are."
+        },
+        {
+          "option": "あるいて",
+          "why": "あるく is to walk. People who are waiting don't walk away."
+        },
+        {
+          "option": "かえって",
+          "why": "かえる is to go home. Then nobody would be waiting at the shop."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what people do while they wait at a famous shop: ならぶ, line up.",
+      "type": "context",
+      "sentence": "あの みせは ゆうめいですから、あさから ひとが （　） まって います。"
+    },
+    {
+      "id": "n5-g3-0193",
+      "status": "reviewed",
+      "en": "I'm busy today, so I asked my older brother to walk the dog.",
+      "answer": "たのみました",
+      "wrong": [
+        {
+          "option": "おしえました",
+          "why": "おしえる is to teach. When you are busy, you ask someone else to do the job."
+        },
+        {
+          "option": "かしました",
+          "why": "かす is to lend a thing. A walk is not a thing you lend."
+        },
+        {
+          "option": "あげました",
+          "why": "あげる is to give a thing, such as a present. You can't give a walk."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what you do when you want someone else to do a job for you: たのむ, ask.",
+      "type": "context",
+      "sentence": "きょうは いそがしいですから、あにに いぬの さんぽを （　）。"
+    },
+    {
+      "id": "n5-g3-0194",
+      "status": "reviewed",
+      "en": "Every morning I water the flowers in the garden.",
+      "answer": "やります",
+      "wrong": [
+        {
+          "option": "のみます",
+          "why": "のむ is to drink, for yourself. You give water to flowers: みずを やる."
+        },
+        {
+          "option": "かします",
+          "why": "かす is to lend, to a person, who gives the thing back. Flowers don't borrow water."
+        },
+        {
+          "option": "あらいます",
+          "why": "あらう takes what you wash: はなを あらう. It does not take に."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the verb for giving water to plants or food to animals: やる.",
+      "type": "context",
+      "sentence": "まいあさ、にわの はなに みずを （　）。"
+    },
+    {
+      "id": "n5-g3-0195",
+      "status": "reviewed",
+      "en": "I practised a little every day, so I gradually got better.",
+      "answer": "だんだん",
+      "wrong": [
+        {
+          "option": "すぐ",
+          "why": "すぐ is at once. A little practice every day makes you better slowly, not at once."
+        },
+        {
+          "option": "いっしょに",
+          "why": "いっしょに is together with someone, and no one else is in the sentence."
+        },
+        {
+          "option": "いつも",
+          "why": "いつも is always, for things you do again and again, not for a change."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how a little practice every day changes you: だんだん, gradually.",
+      "type": "context",
+      "sentence": "まいにち すこし れんしゅうしましたから、（　） じょうずに なりました。"
+    },
+    {
+      "id": "n5-g3-0196",
+      "status": "reviewed",
+      "en": "Before the class, please set the chairs out side by side.",
+      "answer": "ならべて",
+      "wrong": [
+        {
+          "option": "ならんで",
+          "why": "ならぶ is to stand in a row yourself: ひとが ならぶ. You set chairs out: いすを ならべる."
+        },
+        {
+          "option": "すわって",
+          "why": "すわる is to sit, and you sit on a chair: いすに すわる, not いすを."
+        },
+        {
+          "option": "あらって",
+          "why": "あらう is to wash. Washing does not put chairs side by side."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the verb for setting things out in a row: ならべる. ならぶ is for people, or things that stand in a row themselves.",
+      "type": "context",
+      "sentence": "じゅぎょうの まえに、いすを よこに （　） ください。"
+    },
+    {
+      "id": "n5-g3-0197",
+      "status": "reviewed",
+      "en": "The light in the room went out, and I can't see anything.",
+      "answer": "きえて",
+      "wrong": [
+        {
+          "option": "ついて",
+          "why": "つく is to come on. With the light on, you could see."
+        },
+        {
+          "option": "けして",
+          "why": "けす is to turn something off: でんきを けす. With が, the light goes out by itself: きえる."
+        },
+        {
+          "option": "あいて",
+          "why": "あく is to open, for a door or a window, not a light."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks what a light does when it goes out by itself: きえる. けす is what you do to it.",
+      "type": "context",
+      "sentence": "へやの でんきが （　）、なにも みえません。"
+    },
+    {
+      "id": "n5-g3-0198",
+      "status": "reviewed",
+      "en": "I took money out of my wallet and handed it to the shop assistant.",
+      "answer": "わたしました",
+      "wrong": [
+        {
+          "option": "かりました",
+          "why": "かりる is to borrow from someone. The money came out of your own wallet, so you gave it."
+        },
+        {
+          "option": "ならいました",
+          "why": "ならう is to learn from someone. You can't learn money."
+        },
+        {
+          "option": "うりました",
+          "why": "うる is to sell. You sell things for money, not money itself."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks what you do when you give money into someone's hand: わたす, hand over.",
+      "type": "context",
+      "sentence": "さいふから おかねを だして、みせの ひとに （　）。"
+    },
+    {
       "id": "n5-g1-0001",
       "status": "reviewed",
       "en": "There is a white notebook on the desk.",
@@ -16770,6 +17739,528 @@
       "sentence": "__六日__に ははが くにから きます。"
     },
     {
+      "id": "n5-g1-0137",
+      "status": "reviewed",
+      "en": "Where does your older sister live?",
+      "answer": "おねえさん",
+      "wrong": ["おねいさん", "おあねさん", "おねさん"],
+      "difficulty": 1,
+      "note": "This asks the reading of お姉さん, someone's older sister: おねえさん.",
+      "type": "kanji",
+      "word": "お姉さん",
+      "sentence": "__お姉さん__は どこに すんで いますか。"
+    },
+    {
+      "id": "n5-g1-0138",
+      "status": "reviewed",
+      "en": "One apple, please.",
+      "answer": "ひとつ",
+      "wrong": ["いちつ", "ひとっつ", "ひいつ"],
+      "difficulty": 1,
+      "note": "This asks the reading of 一つ, one thing: ひとつ.",
+      "type": "kanji",
+      "word": "一つ",
+      "sentence": "りんごを __一つ__ ください。"
+    },
+    {
+      "id": "n5-g1-0139",
+      "status": "reviewed",
+      "en": "Please buy three eggs.",
+      "answer": "みっつ",
+      "wrong": [
+        {
+          "option": "さんつ",
+          "why": "三 is さん when you count, but with つ it is みっつ."
+        },
+        {
+          "option": "みつつ",
+          "why": "みっつ has a small っ, not a big つ."
+        },
+        {
+          "option": "みいつ",
+          "why": "After み comes a small っ, not い: みっつ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 三つ, three things: みっつ.",
+      "type": "kanji",
+      "word": "三つ",
+      "sentence": "たまごを __三つ__ かって きて ください。"
+    },
+    {
+      "id": "n5-g1-0140",
+      "status": "reviewed",
+      "en": "There are four boxes on the desk.",
+      "answer": "よっつ",
+      "wrong": [
+        {
+          "option": "よんつ",
+          "why": "四 is よん when you count, but with つ it is よっつ."
+        },
+        {
+          "option": "しつ",
+          "why": "四 can be し, but with つ it is よっつ."
+        },
+        {
+          "option": "よつつ",
+          "why": "よっつ has a small っ, not a big つ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 四つ, four things: よっつ.",
+      "type": "kanji",
+      "word": "四つ",
+      "sentence": "つくえの うえに はこが __四つ__ あります。"
+    },
+    {
+      "id": "n5-g1-0141",
+      "status": "reviewed",
+      "en": "The child ate six sweets.",
+      "answer": "むっつ",
+      "wrong": [
+        {
+          "option": "ろくつ",
+          "why": "六 is ろく when you count, but with つ it is むっつ."
+        },
+        {
+          "option": "むつつ",
+          "why": "むっつ has a small っ, not a big つ."
+        },
+        {
+          "option": "むいつ",
+          "why": "むい is in むいか, the 6th of the month. With つ it is むっつ."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 六つ, six things: むっつ.",
+      "type": "kanji",
+      "word": "六つ",
+      "sentence": "こどもは おかしを __六つ__ たべました。"
+    },
+    {
+      "id": "n5-g1-0142",
+      "status": "reviewed",
+      "en": "A friend is coming over on the 10th.",
+      "answer": "とおか",
+      "wrong": [
+        {
+          "option": "とうか",
+          "why": "The long sound is written お here: とおか, like おおきい."
+        },
+        {
+          "option": "じゅうにち",
+          "why": "The 10th of the month has its own reading: とおか."
+        },
+        {
+          "option": "とおにち",
+          "why": "日 is か in とおか, as in ふつか and みっか."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 十日, the 10th of the month: とおか.",
+      "type": "kanji",
+      "word": "十日",
+      "sentence": "__十日__に ともだちが あそびに きます。"
+    },
+    {
+      "id": "n5-g1-0143",
+      "status": "reviewed",
+      "en": "There are five foreigners in my class.",
+      "answer": "がいこくじん",
+      "wrong": [
+        {
+          "option": "がいごくじん",
+          "why": "国 is こく here, with no dakuten: がいこく."
+        },
+        {
+          "option": "かいこくじん",
+          "why": "外 is がい, with a dakuten."
+        },
+        {
+          "option": "がいこくにん",
+          "why": "人 is じん after a country: にほんじん, がいこくじん."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 外国人, a foreigner: がいこくじん.",
+      "type": "kanji",
+      "word": "外国人",
+      "sentence": "わたしの クラスには __外国人__が ごにん います。"
+    },
+    {
+      "id": "n5-g1-0144",
+      "status": "reviewed",
+      "en": "I like black best.",
+      "answer": "くろ",
+      "wrong": ["ぐろ", "くる", "くら"],
+      "difficulty": 1,
+      "note": "This asks the reading of 黒, black: くろ.",
+      "type": "kanji",
+      "word": "黒",
+      "sentence": "わたしは __黒__が いちばん すきです。"
+    },
+    {
+      "id": "n5-g1-0145",
+      "status": "reviewed",
+      "en": "That dog is white.",
+      "answer": "しろ",
+      "wrong": ["じろ", "しる", "すろ"],
+      "difficulty": 1,
+      "note": "This asks the reading of 白, white: しろ.",
+      "type": "kanji",
+      "word": "白",
+      "sentence": "あの いぬは __白__です。"
+    },
+    {
+      "id": "n5-g1-0146",
+      "status": "reviewed",
+      "en": "I'm busy with work this month.",
+      "answer": "こんげつ",
+      "wrong": [
+        {
+          "option": "いまげつ",
+          "why": "今 is こん here, as in こんばん."
+        },
+        {
+          "option": "こんがつ",
+          "why": "月 is げつ here. がつ is for months by name, like いちがつ."
+        },
+        {
+          "option": "こんづき",
+          "why": "月 is げつ in こんげつ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 今月, this month: こんげつ.",
+      "type": "kanji",
+      "word": "今月",
+      "sentence": "__今月__は しごとが いそがしいです。"
+    },
+    {
+      "id": "n5-g1-0147",
+      "status": "reviewed",
+      "en": "I'm going home to my country next month.",
+      "answer": "らいげつ",
+      "wrong": [
+        {
+          "option": "らいがつ",
+          "why": "月 is げつ here. がつ is for months by name, like いちがつ."
+        },
+        {
+          "option": "きげつ",
+          "why": "来 is き in きます, but らい here."
+        },
+        {
+          "option": "らいつき",
+          "why": "月 is げつ in らいげつ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 来月, next month: らいげつ.",
+      "type": "kanji",
+      "word": "来月",
+      "sentence": "__来月__ くにへ かえります。"
+    },
+    {
+      "id": "n5-g1-0148",
+      "status": "reviewed",
+      "en": "The fish I kept died.",
+      "answer": "しにました",
+      "wrong": [
+        {
+          "option": "しなました",
+          "why": "死ぬ becomes しにます: ぬ changes to に."
+        },
+        {
+          "option": "じにました",
+          "why": "死 is し, with no dakuten."
+        },
+        {
+          "option": "ちにました",
+          "why": "死 is し, not ち."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 死にました, from 死ぬ, to die: しにました.",
+      "type": "kanji",
+      "word": "死ぬ",
+      "sentence": "かって いた さかなが __死にました__。"
+    },
+    {
+      "id": "n5-g1-0149",
+      "status": "reviewed",
+      "en": "I sent a letter at the post office.",
+      "answer": "だしました",
+      "wrong": [
+        {
+          "option": "でしました",
+          "why": "で is in でます, to go out. To send something is だします: だしました."
+        },
+        {
+          "option": "たしました",
+          "why": "出 is だ here, with a dakuten."
+        },
+        {
+          "option": "だじました",
+          "why": "し has no dakuten here: だしました."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 出しました, from 出す, to send or take out: だしました.",
+      "type": "kanji",
+      "word": "出す",
+      "sentence": "ゆうびんきょくで てがみを __出しました__。"
+    },
+    {
+      "id": "n5-g1-0150",
+      "status": "reviewed",
+      "en": "The beginning of the film was boring.",
+      "answer": "はじめ",
+      "wrong": [
+        {
+          "option": "しめ",
+          "why": "始 is はじ in はじめ."
+        },
+        {
+          "option": "はしめ",
+          "why": "じ has a dakuten here: はじめ."
+        },
+        {
+          "option": "はじま",
+          "why": "始め ends in め: はじめ. はじまる is the verb."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 始め, the beginning: はじめ.",
+      "type": "kanji",
+      "word": "始め",
+      "sentence": "えいがの __始め__は つまらなかったです。"
+    },
+    {
+      "id": "n5-g1-0151",
+      "status": "reviewed",
+      "en": "If you understand, please raise your hand.",
+      "answer": "あげて",
+      "wrong": [
+        {
+          "option": "あがって",
+          "why": "あがって means going up yourself. To raise something is あげて."
+        },
+        {
+          "option": "あけて",
+          "why": "あけて means to open. This あ has a dakuten after it: あげて."
+        },
+        {
+          "option": "うえて",
+          "why": "上 is うえ on its own, but in this verb it is あ: あげて."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 上げて, from 上げる, to raise: あげて.",
+      "type": "kanji",
+      "word": "上げる",
+      "sentence": "わかった ひとは てを __上げて__ ください。"
+    },
+    {
+      "id": "n5-g1-0152",
+      "status": "reviewed",
+      "en": "Go down the stairs and turn right.",
+      "answer": "おりて",
+      "wrong": [
+        {
+          "option": "くだりて",
+          "why": "下 can be くだ in other words, but this verb is おりる: おりて."
+        },
+        {
+          "option": "したりて",
+          "why": "下 is した on its own, but this verb is おりる: おりて."
+        },
+        {
+          "option": "おちて",
+          "why": "おちて means falling. To go down stairs is おりて."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 下りて, from 下りる, to go down: おりて.",
+      "type": "kanji",
+      "word": "下りる",
+      "sentence": "かいだんを __下りて__、みぎへ まがって ください。"
+    },
+    {
+      "id": "n5-g1-0153",
+      "status": "reviewed",
+      "en": "There is a bag under the desk.",
+      "answer": "した",
+      "wrong": ["しだ", "さた", "ちた"],
+      "difficulty": 1,
+      "note": "This asks the reading of 下, under: した.",
+      "type": "kanji",
+      "word": "下",
+      "sentence": "つくえの __下__に かばんが あります。"
+    },
+    {
+      "id": "n5-g1-0154",
+      "status": "reviewed",
+      "en": "I ate half of my packed lunch.",
+      "answer": "はんぶん",
+      "wrong": [
+        {
+          "option": "はんふん",
+          "why": "分 is ぶん after ん, with a dakuten: はんぶん."
+        },
+        {
+          "option": "はぶん",
+          "why": "半 is はん: はんぶん has two ん."
+        },
+        {
+          "option": "はんぼん",
+          "why": "分 is ぶん, not ぼん."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 半分, half: はんぶん.",
+      "type": "kanji",
+      "word": "半分",
+      "sentence": "おべんとうを __半分__ たべました。"
+    },
+    {
+      "id": "n5-g1-0155",
+      "status": "reviewed",
+      "en": "This notebook is 300 yen.",
+      "answer": "さんびゃく",
+      "wrong": [
+        {
+          "option": "さんひゃく",
+          "why": "After さん, ひゃく becomes びゃく: さんびゃく."
+        },
+        {
+          "option": "さんぴゃく",
+          "why": "ぴゃく is in ろっぴゃく and はっぴゃく. After さん it is びゃく."
+        },
+        {
+          "option": "みひゃく",
+          "why": "三 is さん when you count money."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks the reading of 三百, three hundred: さんびゃく.",
+      "type": "kanji",
+      "word": "百",
+      "sentence": "この ノートは __三百__えんです。"
+    },
+    {
+      "id": "n5-g1-0156",
+      "status": "reviewed",
+      "en": "This watch was 10,000 yen.",
+      "answer": "いちまん",
+      "wrong": [
+        {
+          "option": "いっまん",
+          "why": "一万 has no small っ: いちまん."
+        },
+        {
+          "option": "ひとまん",
+          "why": "一 is いち when you count money."
+        },
+        {
+          "option": "いちばん",
+          "why": "いちばん means the most, or number one. 一万 is いちまん."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 一万, ten thousand: いちまん.",
+      "type": "kanji",
+      "word": "万",
+      "sentence": "この とけいは __一万__えんでした。"
+    },
+    {
+      "id": "n5-g1-0157",
+      "status": "reviewed",
+      "en": "A cold drink, please.",
+      "answer": "のみもの",
+      "wrong": ["のみぶつ", "いんもの", "のみむの"],
+      "difficulty": 1,
+      "note": "This asks the reading of 飲み物, a drink: のみもの.",
+      "type": "kanji",
+      "word": "飲み物",
+      "sentence": "つめたい __飲み物__を ください。"
+    },
+    {
+      "id": "n5-g1-0158",
+      "status": "reviewed",
+      "en": "What is in this small box?",
+      "answer": "ちいさな",
+      "wrong": [
+        {
+          "option": "しょうさな",
+          "why": "小 is しょう in words such as しょうがっこう. Before さな, it is ちい."
+        },
+        {
+          "option": "ちさな",
+          "why": "ちさな has lost an い: 小さな is ちいさな, like ちいさい."
+        },
+        {
+          "option": "こさな",
+          "why": "小 is こ in a few longer words. 小さな is ちいさな."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 小さな, small, which comes before a noun: ちいさな.",
+      "type": "kanji",
+      "word": "小さな",
+      "sentence": "この __小さな__ はこに なにが はいって いますか。"
+    },
+    {
+      "id": "n5-g1-0159",
+      "status": "reviewed",
+      "en": "I had chicken for lunch.",
+      "answer": "とりにく",
+      "wrong": [
+        {
+          "option": "とおりにく",
+          "why": "とり has a short お: とり, not とおり."
+        },
+        {
+          "option": "どりにく",
+          "why": "とりにく has no dakuten: とり."
+        },
+        {
+          "option": "とりじく",
+          "why": "肉 is にく here."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 鳥肉, chicken: とり, then にく.",
+      "type": "kanji",
+      "word": "鳥肉",
+      "sentence": "ひるごはんに __鳥肉__を たべました。"
+    },
+    {
+      "id": "n5-g1-0160",
+      "status": "reviewed",
+      "en": "The summer holidays are about a month long.",
+      "answer": "ひとつき",
+      "wrong": [
+        {
+          "option": "いっつき",
+          "why": "一 is ひと here, as in ひとつ: ひとつき."
+        },
+        {
+          "option": "ひとがつ",
+          "why": "がつ is 月 in the names of months, such as いちがつ, January. For one month, 月 is つき."
+        },
+        {
+          "option": "ひとづき",
+          "why": "つき has no dakuten here: ひとつき."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 一月 when it means one month: ひとつき. As the name of a month, January, it is いちがつ.",
+      "type": "kanji",
+      "word": "一月",
+      "sentence": "なつやすみは __一月__ ぐらい あります。"
+    },
+    {
       "id": "n5-g4-0001",
       "status": "reviewed",
       "en": "This room is small.",
@@ -18652,6 +20143,375 @@
       "note": "This asks you to count the days: yesterday was Wednesday, so tomorrow is Friday, きんようび.",
       "type": "paraphrase",
       "sentence": "きのうは すいようびでした。"
+    },
+    {
+      "id": "n5-g4-0090",
+      "status": "reviewed",
+      "en": "A police officer is standing in front of the police box.",
+      "answer": "こうばんの まえに けいかんが たって います。",
+      "wrong": [
+        "こうばんの まえに いしゃが たって います。",
+        "こうばんの まえに がくせいが たって います。",
+        "こうばんの まえに おくさんが たって います。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say おまわりさん, a police officer: けいかん.",
+      "type": "paraphrase",
+      "sentence": "こうばんの まえに おまわりさんが たって います。"
+    },
+    {
+      "id": "n5-g4-0091",
+      "status": "reviewed",
+      "en": "Is there a bank around here?",
+      "answer": "この ちかくに ぎんこうは ありますか。",
+      "wrong": [
+        {
+          "option": "この まちの そとに ぎんこうは ありますか。",
+          "why": "そと is outside. この へん is the area right around you."
+        },
+        {
+          "option": "えきの なかに ぎんこうは ありますか。",
+          "why": "This asks about inside the station. この へん is the area around you."
+        },
+        {
+          "option": "とおい ところに ぎんこうは ありますか。",
+          "why": "とおい is far. この へん means near here."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks for another way to say この へん, around here: この ちかく.",
+      "type": "paraphrase",
+      "sentence": "この へんに ぎんこうは ありますか。"
+    },
+    {
+      "id": "n5-g4-0092",
+      "status": "reviewed",
+      "en": "My parents live in Osaka.",
+      "answer": "わたしの ちちと ははは おおさかに すんで います。",
+      "wrong": [
+        {
+          "option": "わたしの あにと あねは おおさかに すんで います。",
+          "why": "あに and あね are your older brother and sister. りょうしん are your father and mother."
+        },
+        {
+          "option": "わたしの おじいさんと おばあさんは おおさかに すんで います。",
+          "why": "Those are your grandparents. りょうしん are your father and mother."
+        },
+        {
+          "option": "わたしの ちちと あには おおさかに すんで います。",
+          "why": "りょうしん are your father and your mother, not your father and your brother."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what りょうしん means: your parents, ちちと はは.",
+      "type": "paraphrase",
+      "sentence": "わたしの りょうしんは おおさかに すんで います。"
+    },
+    {
+      "id": "n5-g4-0093",
+      "status": "reviewed",
+      "en": "It rained last night.",
+      "answer": "きのうの よる、あめが ふりました。",
+      "wrong": [
+        "きのうの あさ、あめが ふりました。",
+        "きのうの ひる、あめが ふりました。",
+        "おとといの よる、あめが ふりました。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say ばん, evening: よる.",
+      "type": "paraphrase",
+      "sentence": "きのうの ばん、あめが ふりました。"
+    },
+    {
+      "id": "n5-g4-0094",
+      "status": "reviewed",
+      "en": "This shop sells shoes.",
+      "answer": "この みせでは あしに はく ものを うって います。",
+      "wrong": [
+        {
+          "option": "この みせでは あたまに かぶる ものを うって います。",
+          "why": "Something you wear with かぶる goes on your head. くつ go on your feet."
+        },
+        {
+          "option": "この みせでは めに かける ものを うって います。",
+          "why": "Something you wear with かける goes over your eyes. くつ go on your feet."
+        },
+        {
+          "option": "この みせでは よむ ものを うって います。",
+          "why": "Things to read are books and magazines. くつ are shoes."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what くつ are: shoes, something you wear on your feet with はく.",
+      "type": "paraphrase",
+      "sentence": "この みせでは くつを うって います。"
+    },
+    {
+      "id": "n5-g4-0095",
+      "status": "reviewed",
+      "en": "It will probably be sunny tomorrow.",
+      "answer": "あしたは いい てんきでしょう。",
+      "wrong": [
+        "あしたは あめでしょう。",
+        "あしたは ゆきでしょう。",
+        "あしたは さむいでしょう。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say はれ, sunny: いい てんき, good weather.",
+      "type": "paraphrase",
+      "sentence": "あしたは はれでしょう。"
+    },
+    {
+      "id": "n5-g4-0096",
+      "status": "reviewed",
+      "en": "It's cloudy today.",
+      "answer": "きょうは そらに くもが たくさん あります。",
+      "wrong": [
+        {
+          "option": "きょうは そらに くもが ありません。",
+          "why": "No clouds at all is はれ, a clear day."
+        },
+        {
+          "option": "きょうは あめが たくさん ふって います。",
+          "why": "くもり is cloudy, but it is not raining."
+        },
+        {
+          "option": "きょうは かぜが とても つよいです。",
+          "why": "くもり is about clouds, not wind."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what くもり means: cloudy, with lots of くも, clouds, in the sky.",
+      "type": "paraphrase",
+      "sentence": "きょうは くもりです。"
+    },
+    {
+      "id": "n5-g4-0097",
+      "status": "reviewed",
+      "en": "I cleaned my room on Sunday.",
+      "answer": "にちようびに へやを きれいに しました。",
+      "wrong": [
+        {
+          "option": "にちようびに へやを ひろく しました。",
+          "why": "ひろく する is making the room bigger. そうじ is cleaning it."
+        },
+        {
+          "option": "にちようびに へやを あかるく しました。",
+          "why": "あかるく する is making the room brighter. そうじ is cleaning it."
+        },
+        {
+          "option": "にちようびに へやを しずかに しました。",
+          "why": "しずかに する is making the room quiet. そうじ is cleaning it."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what そうじ means: cleaning, making a place きれい.",
+      "type": "paraphrase",
+      "sentence": "にちようびに へやを そうじしました。"
+    },
+    {
+      "id": "n5-g4-0098",
+      "status": "reviewed",
+      "en": "There is a park near the hospital.",
+      "answer": "びょういんの ちかくに こうえんが あります。",
+      "wrong": [
+        "びょういんの なかに こうえんが あります。",
+        "びょういんから とおい ところに こうえんが あります。",
+        "びょういんの うえに こうえんが あります。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say そば, near or beside: ちかく.",
+      "type": "paraphrase",
+      "sentence": "びょういんの そばに こうえんが あります。"
+    },
+    {
+      "id": "n5-g4-0099",
+      "status": "reviewed",
+      "en": "The post office is beside the bank.",
+      "answer": "ぎんこうの となりに ゆうびんきょくが あります。",
+      "wrong": [
+        {
+          "option": "ぎんこうの まえに ゆうびんきょくが あります。",
+          "why": "まえ is in front. よこ is at the side."
+        },
+        {
+          "option": "ぎんこうの うしろに ゆうびんきょくが あります。",
+          "why": "うしろ is behind. よこ is at the side."
+        },
+        {
+          "option": "ぎんこうの なかに ゆうびんきょくが あります。",
+          "why": "なか is inside the bank. よこ is at its side."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks for another way to say よこ, at the side: となり, next to.",
+      "type": "paraphrase",
+      "sentence": "ぎんこうの よこに ゆうびんきょくが あります。"
+    },
+    {
+      "id": "n5-g4-0100",
+      "status": "reviewed",
+      "en": "I have no homework today.",
+      "answer": "きょうは いえで する べんきょうが ありません。",
+      "wrong": [
+        {
+          "option": "きょうは がっこうで する べんきょうが ありません。",
+          "why": "Study at school is じゅぎょう, lessons. しゅくだい is study you do at home."
+        },
+        {
+          "option": "きょうは いえで する しごとが ありません。",
+          "why": "しごと is work or jobs, not study for school."
+        },
+        {
+          "option": "きょうは がっこうが ありません。",
+          "why": "This says there is no school today. しゅくだい is only the study you take home."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks what しゅくだい means: homework, study you do at home.",
+      "type": "paraphrase",
+      "sentence": "きょうは しゅくだいが ありません。"
+    },
+    {
+      "id": "n5-g4-0101",
+      "status": "reviewed",
+      "en": "Yesterday my mother's younger sister came to visit.",
+      "answer": "きのう おばさんが あそびに きました。",
+      "wrong": [
+        {
+          "option": "きのう おばあさんが あそびに きました。",
+          "why": "おばあさん, with a long あ, is your grandmother: your mother's mother."
+        },
+        {
+          "option": "きのう おじさんが あそびに きました。",
+          "why": "おじさん is an uncle, a man. Your mother's sister is a woman."
+        },
+        {
+          "option": "きのう いもうとが あそびに きました。",
+          "why": "いもうと alone is your own younger sister, not your mother's."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks who your mother's younger sister is: your おばさん, your aunt.",
+      "type": "paraphrase",
+      "sentence": "きのう ははの いもうとが あそびに きました。"
+    },
+    {
+      "id": "n5-g4-0102",
+      "status": "reviewed",
+      "en": "I go to work by subway every day.",
+      "answer": "まいにち みちの したを はしる でんしゃで かいしゃへ いきます。",
+      "wrong": [
+        {
+          "option": "まいにち そらを とぶ もので かいしゃへ いきます。",
+          "why": "Something that flies is a plane. A ちかてつ runs under the ground."
+        },
+        {
+          "option": "まいにち みちを はしる バスで かいしゃへ いきます。",
+          "why": "A バス runs on the road. A ちかてつ is a train that runs under it."
+        },
+        {
+          "option": "まいにち じてんしゃで かいしゃへ いきます。",
+          "why": "じてんしゃ is a bicycle. A ちかてつ is a train."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks what a ちかてつ is: a subway, a train that runs under the streets.",
+      "type": "paraphrase",
+      "sentence": "まいにち ちかてつで かいしゃへ いきます。"
+    },
+    {
+      "id": "n5-g4-0103",
+      "status": "reviewed",
+      "en": "I speak Japanese at home.",
+      "answer": "わたしは いえで にほんごを はなします。",
+      "wrong": [
+        "わたしは がっこうで にほんごを はなします。",
+        "わたしは かいしゃで にほんごを はなします。",
+        "わたしは みせで にほんごを はなします。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say かてい, home or family: いえ.",
+      "type": "paraphrase",
+      "sentence": "わたしは かていで にほんごを はなします。"
+    },
+    {
+      "id": "n5-g4-0104",
+      "status": "reviewed",
+      "en": "I phoned a friend last night.",
+      "answer": "きのうの よる ともだちに でんわを しました。",
+      "wrong": [
+        "きのうの あさ ともだちに でんわを しました。",
+        "けさ ともだちに でんわを しました。",
+        "おととい ともだちに でんわを しました。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say ゆうべ, last night: きのうの よる.",
+      "type": "paraphrase",
+      "sentence": "ゆうべ ともだちに でんわを しました。"
+    },
+    {
+      "id": "n5-g4-0105",
+      "status": "reviewed",
+      "en": "I forgot my key, so I went back home once more.",
+      "answer": "かぎを わすれましたから、もう いっかい いえへ かえりました。",
+      "wrong": [
+        "かぎを わすれましたから、すぐ いえへ かえりました。",
+        "かぎを わすれましたから、ひとりで いえへ かえりました。",
+        "かぎを わすれましたから、はじめて いえへ かえりました。"
+      ],
+      "difficulty": 1,
+      "note": "This asks for another way to say もういちど, once more: もう いっかい.",
+      "type": "paraphrase",
+      "sentence": "かぎを わすれましたから、もういちど いえへ かえりました。"
+    },
+    {
+      "id": "n5-g4-0106",
+      "status": "reviewed",
+      "en": "Excuse me, don't you have a cheaper bag?",
+      "answer": "すみません、これより やすい かばんは ありませんか。",
+      "wrong": [
+        {
+          "option": "すみません、これと おなじぐらい やすい かばんは ありませんか。",
+          "why": "おなじぐらい is about the same. もっと asks for one cheaper than this."
+        },
+        {
+          "option": "すみません、これより たかい かばんは ありませんか。",
+          "why": "たかい is expensive, the opposite of やすい."
+        },
+        {
+          "option": "すみません、とても やすい かばんは ありませんか。",
+          "why": "とても is very. もっと compares with the bag you are looking at."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks for another way to say もっと, more: これより, more than this one.",
+      "type": "paraphrase",
+      "sentence": "すみません、もっと やすい かばんは ありませんか。"
+    },
+    {
+      "id": "n5-g4-0107",
+      "status": "reviewed",
+      "en": "This road is narrow, so please don't go by car.",
+      "answer": "この みちは せまいですから、くるまで いかないで ください。",
+      "wrong": [
+        {
+          "option": "この みちは ひろいですから、くるまで いかないで ください。",
+          "why": "ひろい is wide, the opposite of ほそい."
+        },
+        {
+          "option": "この みちは ながいですから、くるまで いかないで ください。",
+          "why": "ながい is long. A long road can still be wide."
+        },
+        {
+          "option": "この みちは あかるいですから、くるまで いかないで ください。",
+          "why": "あかるい is bright. It says nothing about how wide the road is."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks for another way to say ほそい for a road: せまい, narrow.",
+      "type": "paraphrase",
+      "sentence": "この みちは ほそいですから、くるまで いかないで ください。"
     },
     {
       "id": "n5-g2-0001",
@@ -21247,8 +23107,810 @@
       "type": "spelling",
       "word": "レコード",
       "sentence": "ちちは よる __れこーど__を ききます。"
+    },
+    {
+      "id": "n5-g2-0123",
+      "status": "reviewed",
+      "en": "My car is red.",
+      "answer": "赤",
+      "wrong": ["亦", "赦", "走"],
+      "difficulty": 1,
+      "note": "This asks how あか, red, is written: 赤.",
+      "type": "spelling",
+      "word": "赤",
+      "sentence": "わたしの くるまの いろは __あか__です。"
+    },
+    {
+      "id": "n5-g2-0124",
+      "status": "reviewed",
+      "en": "Please write with a blue pen.",
+      "answer": "青",
+      "wrong": ["責", "清", "晴"],
+      "difficulty": 1,
+      "note": "This asks how あお, blue, is written: 青.",
+      "type": "spelling",
+      "word": "青",
+      "sentence": "__あお__の ペンで かいて ください。"
+    },
+    {
+      "id": "n5-g2-0125",
+      "status": "reviewed",
+      "en": "My house is in the east of the town.",
+      "answer": "東",
+      "wrong": [
+        {
+          "option": "車",
+          "why": "車 is くるま, a car. 東 has a sun in the middle, inside the tree."
+        },
+        {
+          "option": "束",
+          "why": "束 has no sun in it. 東, east, has a sun inside."
+        },
+        {
+          "option": "果",
+          "why": "果 has its sun at the top. In 東 the sun is in the middle."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how ひがし, east, is written: 東.",
+      "type": "spelling",
+      "word": "東",
+      "sentence": "わたしの いえは まちの __ひがし__に あります。"
+    },
+    {
+      "id": "n5-g2-0126",
+      "status": "reviewed",
+      "en": "There are two men.",
+      "answer": "男",
+      "wrong": ["里", "町", "思"],
+      "difficulty": 1,
+      "note": "This asks how おとこ, a man, is written: 男, a field over strength.",
+      "type": "spelling",
+      "word": "男",
+      "sentence": "__おとこ__の ひとが ふたり います。"
+    },
+    {
+      "id": "n5-g2-0127",
+      "status": "reviewed",
+      "en": "What is in the box?",
+      "answer": "中",
+      "wrong": ["申", "虫", "由"],
+      "difficulty": 1,
+      "note": "This asks how なか, inside, is written: 中.",
+      "type": "spelling",
+      "word": "中",
+      "sentence": "はこの __なか__に なにが ありますか。"
+    },
+    {
+      "id": "n5-g2-0128",
+      "status": "reviewed",
+      "en": "There is a big tree in the garden.",
+      "answer": "木",
+      "wrong": ["未", "末", "朱"],
+      "difficulty": 1,
+      "note": "This asks how き, a tree, is written: 木.",
+      "type": "spelling",
+      "word": "木",
+      "sentence": "にわに おおきい __き__が あります。"
+    },
+    {
+      "id": "n5-g2-0129",
+      "status": "reviewed",
+      "en": "I'm waiting in front of the school gate.",
+      "answer": "門",
+      "wrong": [
+        {
+          "option": "問",
+          "why": "問 is the もん of もんだい, a question. A gate is 門 alone."
+        },
+        {
+          "option": "間",
+          "why": "間 is あいだ, between, or the かん of じかん."
+        },
+        {
+          "option": "聞",
+          "why": "聞 is the き of ききます, to listen."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how もん, a gate, is written: 門.",
+      "type": "spelling",
+      "word": "門",
+      "sentence": "がっこうの __もん__の まえで まって います。"
+    },
+    {
+      "id": "n5-g2-0130",
+      "status": "reviewed",
+      "en": "I heard an interesting story from my teacher.",
+      "answer": "話",
+      "wrong": [
+        {
+          "option": "語",
+          "why": "語 is the ご of えいご, a language. A story is 話."
+        },
+        {
+          "option": "詰",
+          "why": "詰 looks like 話, but its right side is different."
+        },
+        {
+          "option": "活",
+          "why": "活 has water drops on the left. 話 has the kanji for words."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks how はなし, a story or talk, is written: 話.",
+      "type": "spelling",
+      "word": "話",
+      "sentence": "せんせいから おもしろい __はなし__を ききました。"
+    },
+    {
+      "id": "n5-g2-0131",
+      "status": "reviewed",
+      "en": "My new shoes are very light.",
+      "answer": "軽い",
+      "wrong": [
+        {
+          "option": "経い",
+          "why": "経 has thread on the left. 軽 has the kanji for a car on the left."
+        },
+        {
+          "option": "転い",
+          "why": "転 has a car on the left too, but its right side is different."
+        },
+        {
+          "option": "怪い",
+          "why": "怪 has a heart on the left. 軽 has a car."
+        }
+      ],
+      "difficulty": 3,
+      "note": "This asks how かるい, light, is written: 軽い.",
+      "type": "spelling",
+      "word": "軽い",
+      "sentence": "あたらしい くつは とても __かるい__です。"
+    },
+    {
+      "id": "n5-g2-0132",
+      "status": "reviewed",
+      "en": "The entrance is over there.",
+      "answer": "入り口",
+      "wrong": [
+        {
+          "option": "人り口",
+          "why": "人 is a person. 入 leans the other way: 入り口."
+        },
+        {
+          "option": "八り口",
+          "why": "八 is eight. Its two lines do not meet; 入's do."
+        },
+        {
+          "option": "入り日",
+          "why": "日 is a day or the sun. An entrance is 口, a mouth or opening."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how いりぐち, an entrance, is written: 入り口.",
+      "type": "spelling",
+      "word": "入り口",
+      "sentence": "__いりぐち__は あちらです。"
+    },
+    {
+      "id": "n5-g2-0133",
+      "status": "reviewed",
+      "en": "Would you like to have lunch together?",
+      "answer": "昼ご飯",
+      "wrong": [
+        {
+          "option": "屋ご飯",
+          "why": "屋 is the や of へや, a room. Midday is 昼."
+        },
+        {
+          "option": "尽ご飯",
+          "why": "尽 looks like 昼, but it is a different kanji."
+        },
+        {
+          "option": "昼ご飲",
+          "why": "飲 is the の of のみます, to drink. A meal is 飯."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how ひるごはん, lunch, is written: 昼ご飯.",
+      "type": "spelling",
+      "word": "昼ご飯",
+      "sentence": "いっしょに __ひるごはん__を たべませんか。"
+    },
+    {
+      "id": "n5-g2-0134",
+      "status": "reviewed",
+      "en": "Tonight's dinner is curry.",
+      "answer": "カレー",
+      "wrong": ["ガレー", "カルー", "カレ"],
+      "difficulty": 1,
+      "note": "This asks how かれー, curry, is written: カレー.",
+      "type": "spelling",
+      "word": "カレー",
+      "sentence": "こんばんの ごはんは __かれー__です。"
+    },
+    {
+      "id": "n5-g2-0135",
+      "status": "reviewed",
+      "en": "It's two kilometres from my house to the station.",
+      "answer": "キロ",
+      "wrong": ["キコ", "ギロ", "キロー"],
+      "difficulty": 1,
+      "note": "This asks how きろ, a kilometre or kilogram, is written: キロ.",
+      "type": "spelling",
+      "word": "キロ",
+      "sentence": "いえから えきまで 2 __きろ__ あります。"
+    },
+    {
+      "id": "n5-g2-0136",
+      "status": "reviewed",
+      "en": "How much is this tape?",
+      "answer": "テープ",
+      "wrong": ["デープ", "テーブ", "ラープ"],
+      "difficulty": 1,
+      "note": "This asks how てーぷ, tape, is written: テープ.",
+      "type": "spelling",
+      "word": "テープ",
+      "sentence": "この __てーぷ__は いくらですか。"
+    },
+    {
+      "id": "n5-g2-0137",
+      "status": "reviewed",
+      "en": "I bought shoes at the department store.",
+      "answer": "デパート",
+      "wrong": [
+        {
+          "option": "デバート",
+          "why": "ぱ has a small circle, so it is パ: デパート."
+        },
+        {
+          "option": "テパート",
+          "why": "で has two dots, so it is デ: デパート."
+        },
+        {
+          "option": "デパーナ",
+          "why": "The last sound is と, which is ト: デパート."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how でぱーと, a department store, is written: デパート.",
+      "type": "spelling",
+      "word": "デパート",
+      "sentence": "__でぱーと__で くつを かいました。"
+    },
+    {
+      "id": "n5-g2-0138",
+      "status": "reviewed",
+      "en": "Please cut the apple with this knife.",
+      "answer": "ナイフ",
+      "wrong": [
+        {
+          "option": "メイフ",
+          "why": "な is ナ. メ is the katakana for め."
+        },
+        {
+          "option": "ナイワ",
+          "why": "ふ is フ. ワ is the katakana for わ."
+        },
+        {
+          "option": "ナイブ",
+          "why": "ふ has no dots, so it is フ: ナイフ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how ないふ, a knife, is written: ナイフ.",
+      "type": "spelling",
+      "word": "ナイフ",
+      "sentence": "この __ないふ__で りんごを きって ください。"
+    },
+    {
+      "id": "n5-g2-0139",
+      "status": "reviewed",
+      "en": "Please go and buy a little butter.",
+      "answer": "バター",
+      "wrong": ["パター", "バクー", "ハター"],
+      "difficulty": 1,
+      "note": "This asks how ばたー, butter, is written: バター.",
+      "type": "spelling",
+      "word": "バター",
+      "sentence": "__ばたー__を すこし かって きて ください。"
+    },
+    {
+      "id": "n5-g2-0140",
+      "status": "reviewed",
+      "en": "It's cold, so let's turn on the heater.",
+      "answer": "ストーブ",
+      "wrong": [
+        {
+          "option": "ストープ",
+          "why": "ぶ has two dots, so it is ブ. プ, with a circle, is ぷ."
+        },
+        {
+          "option": "スレーブ",
+          "why": "と is ト. レ is the katakana for れ."
+        },
+        {
+          "option": "ズトーブ",
+          "why": "す has no dots, so it is ス: ストーブ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how すとーぶ, a heater, is written: ストーブ.",
+      "type": "spelling",
+      "word": "ストーブ",
+      "sentence": "さむいですから、__すとーぶ__を つけましょう。"
+    },
+    {
+      "id": "n5-g2-0141",
+      "status": "reviewed",
+      "en": "This dress shirt is a little small.",
+      "answer": "ワイシャツ",
+      "wrong": [
+        {
+          "option": "ウイシャツ",
+          "why": "わ is ワ. ウ, with a short stroke on top, is う."
+        },
+        {
+          "option": "ワイシャシ",
+          "why": "つ is ツ, its strokes coming down from the top. シ is し."
+        },
+        {
+          "option": "ワイツャツ",
+          "why": "し is シ, its strokes rising from the left. ツ is つ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how わいしゃつ, a dress shirt, is written: ワイシャツ, with シャツ at the end.",
+      "type": "spelling",
+      "word": "ワイシャツ",
+      "sentence": "この __わいしゃつ__は すこし ちいさいです。"
+    },
+    {
+      "id": "n5-g2-0142",
+      "status": "reviewed",
+      "en": "This parcel weighs five kilograms.",
+      "answer": "キログラム",
+      "wrong": ["キロクラム", "ギログラム", "キログラン"],
+      "difficulty": 1,
+      "note": "This asks how きろぐらむ, a kilogram, is written: キログラム.",
+      "type": "spelling",
+      "word": "キログラム",
+      "sentence": "この にもつは 5 __きろぐらむ__ です。"
+    },
+    {
+      "id": "n5-g2-0143",
+      "status": "reviewed",
+      "en": "It's about thirty kilometres to the sea.",
+      "answer": "キロメートル",
+      "wrong": ["キロメードル", "キロメートレ", "ギロメートル"],
+      "difficulty": 1,
+      "note": "This asks how きろめーとる, a kilometre, is written: キロメートル.",
+      "type": "spelling",
+      "word": "キロメートル",
+      "sentence": "うみまで 30 __きろめーとる__ ぐらいです。"
     }
   ],
+  "conflicts": {
+    "n5-g3-0001": ["n5-g1-0084"],
+    "n5-g1-0084": ["n5-g3-0001"],
+    "n5-g3-0002": ["n5-g3-0096", "n5-g3-0138"],
+    "n5-g3-0096": [
+      "n5-g3-0002",
+      "n5-g3-0038",
+      "n5-g3-0080",
+      "n5-g3-0144",
+      "n5-g3-0147",
+      "n5-g3-0148",
+      "n5-g3-0179",
+      "n5-g3-0180",
+      "n5-g3-0181",
+      "n5-g1-0063"
+    ],
+    "n5-g3-0138": ["n5-g3-0002", "n5-g3-0147", "n5-g3-0156", "n5-g3-0179"],
+    "n5-g3-0003": ["n5-g3-0097"],
+    "n5-g3-0097": ["n5-g3-0003", "n5-g3-0197"],
+    "n5-g3-0004": ["n5-g3-0018"],
+    "n5-g3-0018": ["n5-g3-0004", "n5-g1-0029"],
+    "n5-g3-0005": ["n5-g3-0178", "n5-g3-0179"],
+    "n5-g3-0178": ["n5-g3-0005", "n5-g3-0179", "n5-g3-0180"],
+    "n5-g3-0179": [
+      "n5-g3-0005",
+      "n5-g3-0096",
+      "n5-g3-0138",
+      "n5-g3-0178",
+      "n5-g3-0180",
+      "n5-g1-0035"
+    ],
+    "n5-g3-0006": ["n5-g3-0008", "n5-g3-0013", "n5-g3-0020", "n5-g3-0144"],
+    "n5-g3-0008": ["n5-g3-0006", "n5-g3-0144"],
+    "n5-g3-0013": ["n5-g3-0006", "n5-g3-0020"],
+    "n5-g3-0020": ["n5-g3-0006", "n5-g3-0013"],
+    "n5-g3-0144": [
+      "n5-g3-0006",
+      "n5-g3-0008",
+      "n5-g3-0012",
+      "n5-g3-0096",
+      "n5-g3-0115",
+      "n5-g3-0132",
+      "n5-g1-0005"
+    ],
+    "n5-g3-0007": ["n5-g1-0039", "n5-g1-0060", "n5-g1-0100"],
+    "n5-g1-0039": ["n5-g3-0007", "n5-g3-0042", "n5-g1-0060"],
+    "n5-g1-0060": ["n5-g3-0007", "n5-g1-0039"],
+    "n5-g1-0100": ["n5-g3-0007", "n5-g3-0042"],
+    "n5-g3-0009": ["n5-g3-0104"],
+    "n5-g3-0104": ["n5-g3-0009", "n5-g3-0047", "n5-g1-0011"],
+    "n5-g3-0010": ["n5-g3-0039"],
+    "n5-g3-0039": ["n5-g3-0010", "n5-g3-0032"],
+    "n5-g3-0011": ["n5-g3-0028", "n5-g1-0109"],
+    "n5-g3-0028": ["n5-g3-0011", "n5-g3-0146", "n5-g3-0159"],
+    "n5-g1-0109": ["n5-g3-0011", "n5-g3-0072"],
+    "n5-g3-0012": ["n5-g3-0144", "n5-g3-0146", "n5-g2-0063"],
+    "n5-g3-0146": [
+      "n5-g3-0012",
+      "n5-g3-0028",
+      "n5-g3-0030",
+      "n5-g3-0126",
+      "n5-g3-0132",
+      "n5-g3-0181"
+    ],
+    "n5-g2-0063": ["n5-g3-0012"],
+    "n5-g3-0014": ["n5-g3-0103", "n5-g2-0134"],
+    "n5-g3-0103": ["n5-g3-0014", "n5-g3-0047", "n5-g3-0094"],
+    "n5-g2-0134": ["n5-g3-0014", "n5-g3-0029"],
+    "n5-g3-0015": ["n5-g1-0049"],
+    "n5-g1-0049": ["n5-g3-0015"],
+    "n5-g3-0016": ["n5-g2-0117"],
+    "n5-g2-0117": ["n5-g3-0016"],
+    "n5-g3-0017": ["n5-g1-0091", "n5-g1-0137"],
+    "n5-g1-0091": ["n5-g3-0017"],
+    "n5-g1-0137": ["n5-g3-0017", "n5-g1-0127"],
+    "n5-g1-0029": ["n5-g3-0018", "n5-g3-0040", "n5-g3-0050"],
+    "n5-g3-0021": ["n5-g3-0025", "n5-g1-0153"],
+    "n5-g3-0025": ["n5-g3-0021"],
+    "n5-g1-0153": ["n5-g3-0021", "n5-g1-0041", "n5-g1-0152", "n5-g2-0033"],
+    "n5-g3-0022": ["n5-g3-0182"],
+    "n5-g3-0182": ["n5-g3-0022", "n5-g3-0089"],
+    "n5-g3-0024": ["n5-g3-0109"],
+    "n5-g3-0109": ["n5-g3-0024"],
+    "n5-g3-0027": ["n5-g3-0113", "n5-g3-0162"],
+    "n5-g3-0113": ["n5-g3-0027", "n5-g3-0145"],
+    "n5-g3-0162": ["n5-g3-0027"],
+    "n5-g3-0159": ["n5-g3-0028"],
+    "n5-g3-0029": [
+      "n5-g3-0148",
+      "n5-g3-0149",
+      "n5-g2-0088",
+      "n5-g2-0121",
+      "n5-g2-0134"
+    ],
+    "n5-g3-0148": [
+      "n5-g3-0029",
+      "n5-g3-0061",
+      "n5-g3-0063",
+      "n5-g3-0096",
+      "n5-g3-0132",
+      "n5-g1-0063"
+    ],
+    "n5-g3-0149": [
+      "n5-g3-0029",
+      "n5-g3-0079",
+      "n5-g3-0114",
+      "n5-g3-0130",
+      "n5-g3-0133"
+    ],
+    "n5-g2-0088": ["n5-g3-0029", "n5-g1-0058"],
+    "n5-g2-0121": ["n5-g3-0029"],
+    "n5-g3-0030": ["n5-g3-0146", "n5-g3-0181"],
+    "n5-g3-0181": ["n5-g3-0030", "n5-g3-0096", "n5-g3-0146"],
+    "n5-g3-0031": ["n5-g2-0071"],
+    "n5-g2-0071": ["n5-g3-0031", "n5-g1-0062"],
+    "n5-g3-0032": ["n5-g3-0039", "n5-g2-0137"],
+    "n5-g2-0137": ["n5-g3-0032", "n5-g4-0073", "n5-g2-0048", "n5-g2-0077"],
+    "n5-g3-0034": ["n5-g3-0198"],
+    "n5-g3-0198": ["n5-g3-0034"],
+    "n5-g3-0035": ["n5-g3-0087"],
+    "n5-g3-0087": ["n5-g3-0035"],
+    "n5-g3-0037": ["n5-g3-0158"],
+    "n5-g3-0158": ["n5-g3-0037"],
+    "n5-g3-0038": ["n5-g3-0096"],
+    "n5-g3-0040": ["n5-g1-0011", "n5-g1-0029", "n5-g2-0084"],
+    "n5-g1-0011": [
+      "n5-g3-0040",
+      "n5-g3-0044",
+      "n5-g3-0055",
+      "n5-g3-0094",
+      "n5-g3-0104"
+    ],
+    "n5-g2-0084": ["n5-g3-0040", "n5-g3-0061"],
+    "n5-g3-0042": ["n5-g1-0038", "n5-g1-0039", "n5-g1-0100"],
+    "n5-g1-0038": ["n5-g3-0042", "n5-g2-0049"],
+    "n5-g3-0043": ["n5-g3-0108"],
+    "n5-g3-0108": ["n5-g3-0043", "n5-g3-0195"],
+    "n5-g3-0044": ["n5-g3-0105", "n5-g1-0011"],
+    "n5-g3-0105": ["n5-g3-0044", "n5-g3-0086", "n5-g3-0090"],
+    "n5-g3-0045": ["n5-g1-0007", "n5-g1-0045"],
+    "n5-g1-0007": ["n5-g3-0045", "n5-g1-0025", "n5-g1-0045"],
+    "n5-g1-0045": ["n5-g3-0045", "n5-g1-0007"],
+    "n5-g3-0046": ["n5-g1-0044", "n5-g1-0055", "n5-g1-0157"],
+    "n5-g1-0044": ["n5-g3-0046", "n5-g3-0172"],
+    "n5-g1-0055": ["n5-g3-0046"],
+    "n5-g1-0157": ["n5-g3-0046", "n5-g2-0047"],
+    "n5-g3-0047": ["n5-g3-0050", "n5-g3-0103", "n5-g3-0104"],
+    "n5-g3-0050": ["n5-g3-0047", "n5-g1-0029"],
+    "n5-g3-0048": ["n5-g3-0071", "n5-g2-0139"],
+    "n5-g3-0071": ["n5-g3-0048", "n5-g1-0152"],
+    "n5-g2-0139": ["n5-g3-0048"],
+    "n5-g3-0051": ["n5-g2-0062"],
+    "n5-g2-0062": ["n5-g3-0051", "n5-g3-0075"],
+    "n5-g3-0055": ["n5-g3-0058", "n5-g3-0059", "n5-g1-0011"],
+    "n5-g3-0058": ["n5-g3-0055", "n5-g3-0107"],
+    "n5-g3-0059": ["n5-g3-0055"],
+    "n5-g3-0056": ["n5-g3-0073"],
+    "n5-g3-0073": ["n5-g3-0056"],
+    "n5-g3-0057": ["n5-g3-0095", "n5-g3-0111"],
+    "n5-g3-0095": ["n5-g3-0057"],
+    "n5-g3-0111": ["n5-g3-0057"],
+    "n5-g3-0107": ["n5-g3-0058", "n5-g3-0065"],
+    "n5-g3-0061": ["n5-g3-0148", "n5-g2-0084", "n5-g2-0140"],
+    "n5-g2-0140": ["n5-g3-0061", "n5-g3-0081", "n5-g3-0133"],
+    "n5-g3-0062": ["n5-g3-0176"],
+    "n5-g3-0176": ["n5-g3-0062", "n5-g3-0072", "n5-g3-0117"],
+    "n5-g3-0063": ["n5-g3-0072", "n5-g3-0148"],
+    "n5-g3-0072": ["n5-g3-0063", "n5-g3-0176", "n5-g1-0109"],
+    "n5-g3-0064": ["n5-g3-0183"],
+    "n5-g3-0183": ["n5-g3-0064", "n5-g3-0142"],
+    "n5-g3-0065": ["n5-g3-0107"],
+    "n5-g3-0067": ["n5-g1-0152"],
+    "n5-g1-0152": ["n5-g3-0067", "n5-g3-0071", "n5-g1-0153"],
+    "n5-g3-0068": ["n5-g1-0085"],
+    "n5-g1-0085": ["n5-g3-0068"],
+    "n5-g3-0069": ["n5-g1-0097"],
+    "n5-g1-0097": [
+      "n5-g3-0069",
+      "n5-g1-0020",
+      "n5-g2-0005",
+      "n5-g2-0053",
+      "n5-g2-0125"
+    ],
+    "n5-g3-0075": ["n5-g2-0062"],
+    "n5-g3-0078": ["n5-g3-0165", "n5-g3-0175"],
+    "n5-g3-0165": ["n5-g3-0078", "n5-g3-0156", "n5-g3-0173"],
+    "n5-g3-0175": ["n5-g3-0078", "n5-g3-0119", "n5-g3-0130"],
+    "n5-g3-0079": ["n5-g3-0149", "n5-g2-0066", "n5-g2-0113"],
+    "n5-g2-0066": ["n5-g3-0079", "n5-g3-0089"],
+    "n5-g2-0113": ["n5-g3-0079"],
+    "n5-g3-0080": ["n5-g3-0096", "n5-g3-0173"],
+    "n5-g3-0173": ["n5-g3-0080", "n5-g3-0115", "n5-g3-0165", "n5-g1-0012"],
+    "n5-g3-0081": ["n5-g2-0118", "n5-g2-0138", "n5-g2-0140"],
+    "n5-g2-0118": ["n5-g3-0081"],
+    "n5-g2-0138": ["n5-g3-0081"],
+    "n5-g3-0086": ["n5-g3-0090", "n5-g3-0105", "n5-g1-0062"],
+    "n5-g3-0090": ["n5-g3-0086", "n5-g3-0105"],
+    "n5-g1-0062": ["n5-g3-0086", "n5-g2-0071"],
+    "n5-g3-0089": ["n5-g3-0182", "n5-g2-0066"],
+    "n5-g3-0093": ["n5-g1-0058", "n5-g1-0138", "n5-g1-0139", "n5-g1-0140"],
+    "n5-g1-0058": ["n5-g3-0093", "n5-g1-0014", "n5-g2-0012", "n5-g2-0088"],
+    "n5-g1-0138": ["n5-g3-0093", "n5-g1-0014"],
+    "n5-g1-0139": ["n5-g3-0093"],
+    "n5-g1-0140": ["n5-g3-0093", "n5-g1-0078"],
+    "n5-g3-0094": ["n5-g3-0103", "n5-g1-0011", "n5-g1-0082"],
+    "n5-g1-0082": ["n5-g3-0094"],
+    "n5-g3-0147": ["n5-g3-0096", "n5-g3-0133", "n5-g3-0138", "n5-g1-0005"],
+    "n5-g3-0180": ["n5-g3-0096", "n5-g3-0131", "n5-g3-0178", "n5-g3-0179"],
+    "n5-g1-0063": ["n5-g3-0096", "n5-g3-0148", "n5-g2-0046"],
+    "n5-g3-0197": ["n5-g3-0097"],
+    "n5-g3-0195": ["n5-g3-0108"],
+    "n5-g3-0112": ["n5-g3-0153"],
+    "n5-g3-0153": ["n5-g3-0112"],
+    "n5-g3-0145": ["n5-g3-0113", "n5-g2-0013"],
+    "n5-g3-0114": ["n5-g3-0149", "n5-g3-0177"],
+    "n5-g3-0177": ["n5-g3-0114", "n5-g3-0117", "n5-g3-0119", "n5-g3-0131"],
+    "n5-g3-0115": ["n5-g3-0144", "n5-g3-0157", "n5-g3-0173"],
+    "n5-g3-0157": ["n5-g3-0115"],
+    "n5-g3-0117": ["n5-g3-0176", "n5-g3-0177"],
+    "n5-g3-0119": ["n5-g3-0170", "n5-g3-0175", "n5-g3-0177"],
+    "n5-g3-0170": ["n5-g3-0119"],
+    "n5-g3-0126": ["n5-g3-0146"],
+    "n5-g3-0127": ["n5-g3-0188"],
+    "n5-g3-0188": ["n5-g3-0127", "n5-g3-0128"],
+    "n5-g3-0128": ["n5-g3-0188"],
+    "n5-g3-0130": ["n5-g3-0149", "n5-g3-0175"],
+    "n5-g3-0131": ["n5-g3-0177", "n5-g3-0180"],
+    "n5-g3-0132": ["n5-g3-0144", "n5-g3-0146", "n5-g3-0148"],
+    "n5-g3-0133": ["n5-g3-0147", "n5-g3-0149", "n5-g2-0140"],
+    "n5-g3-0156": ["n5-g3-0138", "n5-g3-0165"],
+    "n5-g3-0141": ["n5-g3-0190"],
+    "n5-g3-0190": ["n5-g3-0141", "n5-g3-0196", "n5-g1-0080"],
+    "n5-g3-0142": ["n5-g3-0183"],
+    "n5-g1-0005": ["n5-g3-0144", "n5-g3-0147", "n5-g1-0033"],
+    "n5-g2-0013": ["n5-g3-0145", "n5-g2-0087"],
+    "n5-g3-0155": ["n5-g3-0172"],
+    "n5-g3-0172": ["n5-g3-0155", "n5-g1-0044"],
+    "n5-g3-0166": ["n5-g1-0064", "n5-g1-0144", "n5-g1-0145"],
+    "n5-g1-0064": ["n5-g3-0166", "n5-g1-0048", "n5-g1-0144"],
+    "n5-g1-0144": [
+      "n5-g3-0166",
+      "n5-g1-0001",
+      "n5-g1-0064",
+      "n5-g1-0112",
+      "n5-g2-0120"
+    ],
+    "n5-g1-0145": ["n5-g3-0166", "n5-g1-0001"],
+    "n5-g3-0169": ["n5-g1-0010", "n5-g1-0027"],
+    "n5-g1-0010": ["n5-g3-0169", "n5-g1-0027"],
+    "n5-g1-0027": ["n5-g3-0169", "n5-g1-0010", "n5-g1-0159"],
+    "n5-g1-0012": ["n5-g3-0173", "n5-g1-0019", "n5-g1-0159"],
+    "n5-g1-0035": ["n5-g3-0179", "n5-g2-0130"],
+    "n5-g3-0196": ["n5-g3-0190", "n5-g3-0192"],
+    "n5-g1-0080": ["n5-g3-0190"],
+    "n5-g3-0192": ["n5-g3-0196"],
+    "n5-g1-0001": [
+      "n5-g1-0112",
+      "n5-g1-0126",
+      "n5-g1-0144",
+      "n5-g1-0145",
+      "n5-g2-0115",
+      "n5-g2-0123",
+      "n5-g2-0124"
+    ],
+    "n5-g1-0112": ["n5-g1-0001", "n5-g1-0144"],
+    "n5-g1-0126": ["n5-g1-0001", "n5-g2-0123"],
+    "n5-g2-0115": ["n5-g1-0001", "n5-g2-0124"],
+    "n5-g2-0123": ["n5-g1-0001", "n5-g1-0126", "n5-g2-0081"],
+    "n5-g2-0124": ["n5-g1-0001", "n5-g2-0115"],
+    "n5-g1-0002": ["n5-g1-0115", "n5-g1-0125", "n5-g2-0125"],
+    "n5-g1-0115": ["n5-g1-0002"],
+    "n5-g1-0125": ["n5-g1-0002"],
+    "n5-g2-0125": ["n5-g1-0002", "n5-g1-0097", "n5-g2-0005", "n5-g2-0067"],
+    "n5-g1-0003": ["n5-g1-0146"],
+    "n5-g1-0146": ["n5-g1-0003", "n5-g1-0004"],
+    "n5-g1-0004": ["n5-g1-0121", "n5-g1-0146", "n5-g1-0147"],
+    "n5-g1-0121": ["n5-g1-0004"],
+    "n5-g1-0147": ["n5-g1-0004"],
+    "n5-g1-0033": ["n5-g1-0005"],
+    "n5-g1-0006": ["n5-g1-0089", "n5-g1-0142"],
+    "n5-g1-0089": ["n5-g1-0006"],
+    "n5-g1-0142": ["n5-g1-0006"],
+    "n5-g1-0025": [
+      "n5-g1-0007",
+      "n5-g1-0024",
+      "n5-g1-0041",
+      "n5-g1-0134",
+      "n5-g2-0046",
+      "n5-g2-0078"
+    ],
+    "n5-g1-0008": ["n5-g1-0026", "n5-g1-0043", "n5-g1-0108"],
+    "n5-g1-0026": ["n5-g1-0008", "n5-g1-0043"],
+    "n5-g1-0043": ["n5-g1-0008", "n5-g1-0026"],
+    "n5-g1-0108": ["n5-g1-0008"],
+    "n5-g1-0009": ["n5-g1-0022", "n5-g1-0028"],
+    "n5-g1-0022": ["n5-g1-0009"],
+    "n5-g1-0028": ["n5-g1-0009", "n5-g2-0019", "n5-g2-0133"],
+    "n5-g1-0019": ["n5-g1-0012"],
+    "n5-g1-0159": ["n5-g1-0012", "n5-g1-0027"],
+    "n5-g1-0014": ["n5-g1-0058", "n5-g1-0138", "n5-g2-0012"],
+    "n5-g2-0012": [
+      "n5-g1-0014",
+      "n5-g1-0057",
+      "n5-g1-0058",
+      "n5-g1-0143",
+      "n5-g2-0068",
+      "n5-g2-0132"
+    ],
+    "n5-g1-0016": ["n5-g1-0143", "n5-g2-0033", "n5-g2-0074"],
+    "n5-g1-0143": ["n5-g1-0016", "n5-g2-0012", "n5-g2-0033", "n5-g2-0074"],
+    "n5-g2-0033": ["n5-g1-0016", "n5-g1-0143", "n5-g1-0153", "n5-g2-0127"],
+    "n5-g2-0074": ["n5-g1-0016", "n5-g1-0143"],
+    "n5-g1-0020": ["n5-g1-0097", "n5-g2-0053"],
+    "n5-g2-0053": ["n5-g1-0020", "n5-g1-0097"],
+    "n5-g1-0023": ["n5-g1-0090"],
+    "n5-g1-0090": ["n5-g1-0023"],
+    "n5-g1-0024": ["n5-g1-0025", "n5-g1-0041"],
+    "n5-g1-0041": ["n5-g1-0024", "n5-g1-0025", "n5-g1-0153"],
+    "n5-g1-0134": ["n5-g1-0025"],
+    "n5-g2-0046": ["n5-g1-0025", "n5-g1-0063", "n5-g2-0078"],
+    "n5-g2-0078": ["n5-g1-0025", "n5-g2-0046"],
+    "n5-g2-0019": ["n5-g1-0028"],
+    "n5-g2-0133": ["n5-g1-0028", "n5-g2-0038"],
+    "n5-g1-0030": ["n5-g1-0046", "n5-g1-0130", "n5-g2-0036"],
+    "n5-g1-0046": ["n5-g1-0030"],
+    "n5-g1-0130": ["n5-g1-0030", "n5-g2-0126"],
+    "n5-g2-0036": ["n5-g1-0030", "n5-g2-0039", "n5-g2-0045", "n5-g2-0126"],
+    "n5-g2-0130": ["n5-g1-0035", "n5-g2-0018"],
+    "n5-g2-0049": ["n5-g1-0038", "n5-g1-0101"],
+    "n5-g1-0047": ["n5-g1-0128", "n5-g2-0126"],
+    "n5-g1-0128": ["n5-g1-0047"],
+    "n5-g2-0126": ["n5-g1-0047", "n5-g1-0130", "n5-g2-0036"],
+    "n5-g1-0048": ["n5-g1-0064"],
+    "n5-g1-0057": ["n5-g2-0012"],
+    "n5-g1-0065": ["n5-g2-0023"],
+    "n5-g2-0023": ["n5-g1-0065", "n5-g1-0093", "n5-g1-0104"],
+    "n5-g1-0066": ["n5-g1-0107"],
+    "n5-g1-0107": ["n5-g1-0066", "n5-g2-0035"],
+    "n5-g1-0068": ["n5-g2-0022"],
+    "n5-g2-0022": ["n5-g1-0068", "n5-g2-0004", "n5-g2-0127"],
+    "n5-g1-0076": ["n5-g2-0045"],
+    "n5-g2-0045": ["n5-g1-0076", "n5-g2-0009", "n5-g2-0036"],
+    "n5-g1-0078": ["n5-g1-0140"],
+    "n5-g1-0093": ["n5-g2-0023"],
+    "n5-g2-0005": ["n5-g1-0097", "n5-g2-0125"],
+    "n5-g1-0099": ["n5-g2-0002"],
+    "n5-g2-0002": ["n5-g1-0099", "n5-g2-0009"],
+    "n5-g1-0101": ["n5-g2-0049"],
+    "n5-g1-0104": ["n5-g2-0023"],
+    "n5-g1-0105": ["n5-g2-0009"],
+    "n5-g2-0009": [
+      "n5-g1-0105",
+      "n5-g2-0002",
+      "n5-g2-0025",
+      "n5-g2-0026",
+      "n5-g2-0043",
+      "n5-g2-0045",
+      "n5-g2-0132"
+    ],
+    "n5-g2-0035": ["n5-g1-0107", "n5-g1-0122", "n5-g2-0114", "n5-g2-0128"],
+    "n5-g1-0113": ["n5-g2-0020"],
+    "n5-g2-0020": ["n5-g1-0113"],
+    "n5-g1-0116": ["n5-g1-0150"],
+    "n5-g1-0150": ["n5-g1-0116"],
+    "n5-g1-0122": ["n5-g2-0035", "n5-g2-0128"],
+    "n5-g2-0128": [
+      "n5-g1-0122",
+      "n5-g2-0001",
+      "n5-g2-0007",
+      "n5-g2-0014",
+      "n5-g2-0015",
+      "n5-g2-0035",
+      "n5-g2-0075",
+      "n5-g2-0080"
+    ],
+    "n5-g1-0127": ["n5-g1-0137", "n5-g2-0010"],
+    "n5-g2-0010": ["n5-g1-0127", "n5-g1-0129"],
+    "n5-g1-0129": ["n5-g2-0010"],
+    "n5-g2-0120": ["n5-g1-0144"],
+    "n5-g2-0047": ["n5-g1-0157"],
+    "n5-g4-0073": ["n5-g2-0137"],
+    "n5-g2-0001": ["n5-g2-0128"],
+    "n5-g2-0004": ["n5-g2-0022"],
+    "n5-g2-0007": ["n5-g2-0073", "n5-g2-0128"],
+    "n5-g2-0073": ["n5-g2-0007"],
+    "n5-g2-0025": ["n5-g2-0009"],
+    "n5-g2-0026": ["n5-g2-0009", "n5-g2-0016", "n5-g2-0129"],
+    "n5-g2-0043": ["n5-g2-0009", "n5-g2-0129"],
+    "n5-g2-0132": ["n5-g2-0009", "n5-g2-0012"],
+    "n5-g2-0068": ["n5-g2-0012"],
+    "n5-g2-0087": ["n5-g2-0013"],
+    "n5-g2-0014": ["n5-g2-0075", "n5-g2-0128"],
+    "n5-g2-0075": ["n5-g2-0014", "n5-g2-0128"],
+    "n5-g2-0015": ["n5-g2-0128"],
+    "n5-g2-0016": ["n5-g2-0026"],
+    "n5-g2-0018": ["n5-g2-0130"],
+    "n5-g2-0127": ["n5-g2-0022", "n5-g2-0033"],
+    "n5-g2-0129": ["n5-g2-0026", "n5-g2-0043"],
+    "n5-g2-0114": ["n5-g2-0035"],
+    "n5-g2-0039": ["n5-g2-0036"],
+    "n5-g2-0038": ["n5-g2-0133"],
+    "n5-g2-0048": ["n5-g2-0077", "n5-g2-0137"],
+    "n5-g2-0077": ["n5-g2-0048", "n5-g2-0137"],
+    "n5-g2-0055": ["n5-g2-0131"],
+    "n5-g2-0131": ["n5-g2-0055"],
+    "n5-g2-0065": ["n5-g2-0086"],
+    "n5-g2-0086": ["n5-g2-0065"],
+    "n5-g2-0067": ["n5-g2-0125"],
+    "n5-g2-0070": ["n5-g2-0141"],
+    "n5-g2-0141": ["n5-g2-0070"],
+    "n5-g2-0080": ["n5-g2-0128"],
+    "n5-g2-0081": ["n5-g2-0123"],
+    "n5-g2-0085": ["n5-g2-0136"],
+    "n5-g2-0136": ["n5-g2-0085"],
+    "n5-g2-0108": ["n5-g2-0143"],
+    "n5-g2-0143": ["n5-g2-0108", "n5-g2-0135"],
+    "n5-g2-0112": ["n5-g2-0142"],
+    "n5-g2-0142": ["n5-g2-0112", "n5-g2-0135"],
+    "n5-g2-0135": ["n5-g2-0142", "n5-g2-0143"]
+  },
   "review": {
     "particle-wa-topic": {
       "label": "は",
