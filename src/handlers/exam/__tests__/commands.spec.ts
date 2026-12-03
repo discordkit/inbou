@@ -20,7 +20,7 @@ const recordingDeps = () => {
     }
   });
   const deps: ExamDeps = {
-    discord: { reply: async () => {} },
+    discord: { reply: async () => {}, update: async () => {} },
     cards: { post: async () => `m1`, edit: async () => {} },
     followUps: { send: async () => {} },
     session,
@@ -64,7 +64,8 @@ const grammarOnly = () => {
       discord: {
         reply: async (_i: Interaction, body: { content?: string }) => {
           replies.push(body.content ?? ``);
-        }
+        },
+        update: async () => {}
       },
       items: [
         {
@@ -117,6 +118,37 @@ describe(`the exam router`, () => {
     await expect(handleExamInteraction(deps, button(`exam:end`))).resolves.toBe(
       true
     );
+  });
+
+  it(`sends Join, Start now and Lock in to their own handlers, with the presser and the id`, async () => {
+    // WHY: the three share a router with votes and results. Misrouted, a Lock in would join nobody and lock nothing, and the card would wait out its timer with no sign why.
+    const seen: string[] = [];
+    const answers: Record<string, unknown> = {
+      join: `late`,
+      start: `late`,
+      lock: { outcome: `stale` }
+    };
+    const session = new Proxy({} as ExamPort, {
+      get:
+        (_target, method: string) =>
+        async (...args: unknown[]) => {
+          seen.push(`${method}(${args.join(`,`)})`);
+          return answers[method] ?? null;
+        }
+    });
+    const { deps } = recordingDeps();
+    const routed = { ...deps, session };
+    for (const id of [`exam:join:mk3x9`, `exam:start:mk3x9`, `exam:l:abc123`]) {
+      // oxlint-disable-next-line no-await-in-loop -- in order, so `seen` lines up with the presses
+      await expect(handleExamInteraction(routed, button(id))).resolves.toBe(
+        true
+      );
+    }
+    expect(seen).toEqual([
+      `join(ann,mk3x9)`,
+      `start(ann,mk3x9)`,
+      `lock(ann,abc123)`
+    ]);
   });
 
   it(`starts the test each command names, and only that test`, async () => {

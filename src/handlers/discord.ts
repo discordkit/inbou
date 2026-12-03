@@ -46,6 +46,15 @@ export interface DiscordEffects {
       components?: ActionRow[];
     }
   ) => Promise<void>;
+  /**
+   * Answer a button press by replacing the message it was pressed on.
+   *
+   * For a press on a private reply: a Lock in button becomes "Locked in", in the same message, rather than a second reply beside a button that still looks live. The message keeps its privacy, so no flag is sent.
+   */
+  update: (
+    interaction: Interaction,
+    body: { content: string; components: ActionRow[] }
+  ) => Promise<void>;
 }
 
 /** Pull a status code out of whatever the client threw. */
@@ -230,6 +239,29 @@ export const discordEffects: DiscordEffects = {
       // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
       diagnostics.DISCORD_REQUEST_FAILED({
         action: `replying to an interaction`,
+        status: statusOf(error),
+        detail: detailOf(error)
+      });
+    }
+  },
+
+  update: async (interaction, { content, components }) => {
+    try {
+      await createInteractionResponse(
+        {
+          interaction: interaction.id,
+          token: interaction.token,
+          body: {
+            type: InteractionCallbackType.UPDATE_MESSAGE,
+            data: { content, components }
+          }
+        },
+        { anonymous: true }
+      );
+    } catch (error) {
+      // oxlint-disable-next-line new-cap -- nostics diagnostic codes are SCREAMING_CASE by design: stable, searchable codes that the docs anchors are built from
+      diagnostics.DISCORD_REQUEST_FAILED({
+        action: `updating a message from an interaction`,
         status: statusOf(error),
         detail: detailOf(error)
       });

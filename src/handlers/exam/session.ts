@@ -3,16 +3,22 @@ import {
   begin,
   castVote,
   closeQuestion,
+  joinTest,
+  lockIn,
   persist,
   restore,
+  startNow,
   viewOf,
   type Closed,
   type ExamActor,
   type ExamEvent,
   type ExamInput,
   type ExamView,
+  type JoinOutcome,
+  type LockResult,
   type PersistedExam,
   type Reply,
+  type StartOutcome,
   type VoteResult
 } from "./machine.js";
 
@@ -114,6 +120,33 @@ export class ExamSession extends DurableObject<ExamEnv> {
     if (result.outcome === `recorded` || result.outcome === `changed`) {
       await this.#save(actor);
     }
+    return result;
+  }
+
+  /** Join the test waiting here, while its intro runs. */
+  async join(userId: string, testId: string): Promise<JoinOutcome> {
+    const actor = await this.#load();
+    if (actor === null) return `stale`;
+    const outcome = joinTest(actor, { userId, testId, now: Date.now() });
+    if (outcome === `joined`) await this.#save(actor);
+    return outcome;
+  }
+
+  /** End the intro now, for the starter. Saving brings the alarm to now, and it opens question one. */
+  async start(userId: string, testId: string): Promise<StartOutcome> {
+    const actor = await this.#load();
+    if (actor === null) return `stale`;
+    const outcome = startNow(actor, { userId, testId, now: Date.now() });
+    if (outcome === `started`) await this.#save(actor);
+    return outcome;
+  }
+
+  /** Lock in a player's answers. The last player's lock-in brings the alarm to now, and it closes the card. */
+  async lock(userId: string, token: string): Promise<LockResult> {
+    const actor = await this.#load();
+    if (actor === null) return { outcome: `not-open` };
+    const result = lockIn(actor, { userId, token, now: Date.now() });
+    if (result.outcome === `locked`) await this.#save(actor);
     return result;
   }
 

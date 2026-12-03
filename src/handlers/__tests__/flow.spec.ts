@@ -47,7 +47,8 @@ const recorder = () => {
     react: async (_channelId, messageId, emoji) => {
       reactions.push({ messageId, emoji });
     },
-    reply: async () => undefined
+    reply: async () => undefined,
+    update: async () => undefined
   };
 
   return { discord, posts, says, reactions };

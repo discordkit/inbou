@@ -55,6 +55,8 @@ export interface ExamInput {
   introUntil: number;
   /** The intro's message, edited once question one opens. Null if it failed. */
   introId: string | null;
+  /** Who ran the command: the only one who may start the test before the intro ends. */
+  starter: string | null;
 }
 
 export interface ExamContext {
@@ -109,6 +111,20 @@ export interface ExamContext {
    * Null until Discord accepts the post, and for a post that failed.
    */
   messageId: string | null;
+  /**
+   * Who ran the command, and so who may start the test before the intro ends.
+   *
+   * Optional, like `players` and `locked`, because a test saved before the join step existed may still be running when it deploys. Such a test has no players, so it runs every question to its timer, as it always did.
+   */
+  starter?: string | null;
+  /**
+   * Who pressed Join during the intro. A card closes early once all of them have locked in.
+   *
+   * Fixed when the intro ends. Anyone else may still answer and is scored, but no card waits for them: they may not have seen it.
+   */
+  players?: string[];
+  /** The players who have locked in their answers on the open card. Cleared when the next card opens. */
+  locked?: string[];
 }
 
 export type ExamEvent =
@@ -130,6 +146,12 @@ export type ExamEvent =
   | { type: `PAUSE`; until: number }
   /** The open question reached the channel, as this message. */
   | { type: `POSTED`; messageId: string }
+  /** Play this test: the card waits for this player. Only during the intro. */
+  | { type: `JOIN`; userId: string; now: number }
+  /** End the intro now. Only from the starter. */
+  | { type: `START`; userId: string; now: number }
+  /** A player's answers on the open card are final. */
+  | { type: `LOCK`; userId: string; now: number }
   | { type: `END` };
 
 /**
@@ -149,6 +171,37 @@ export const cardAt = (
   }
   return on;
 };
+
+const playersOf = (context: ExamContext): readonly string[] =>
+  context.players ?? [];
+
+/** Has this player locked in on the open card? Then their answers there are final. */
+const isLocked = (context: ExamContext, userId: string): boolean =>
+  (context.locked ?? []).includes(userId);
+
+/** Is the intro still taking players? It holds question one until its deadline. */
+const introOpen = (context: ExamContext, now: number): boolean =>
+  !context.posted && context.deadline !== null && now < context.deadline;
+
+/** Has this player answered every question on the open card? A passage's every blank, not only one. */
+const answeredCard = (context: ExamContext, userId: string): boolean =>
+  cardAt(context.questions, context.index).every((_, offset) =>
+    Object.hasOwn(context.votes[context.index + offset] ?? {}, userId)
+  );
+
+/** May this player lock in now? Only a player, only once, and only with the whole card answered. */
+const canLock = (context: ExamContext, userId: string): boolean =>
+  playersOf(context).includes(userId) &&
+  !isLocked(context, userId) &&
+  answeredCard(context, userId);
+
+/**
+ * Bring a deadline forward to now, never back.
+ *
+ * Setting it is what closes a card early or starts a test: the session arms its alarm from the deadline, and the alarm takes the same path as a timer that ran out.
+ */
+const soonest = (deadline: number | null, now: number): number =>
+  deadline === null ? now : Math.min(deadline, now);
 
 /** Was the card that just closed the last one? */
 const testOver = ({ context }: { context: ExamContext }): boolean =>
@@ -171,6 +224,8 @@ const openQuestion = assign<
   votes: {},
   // The last card's tokens are spent: nothing more is said about it.
   replies: {},
+  // Locking in is per card: each one waits for every player again.
+  locked: [],
   posted: true,
   // The previous card's message, deliberately dropped: carrying it would make
   // the next timeout settle a message the channel has moved past.
@@ -200,7 +255,21 @@ export const examMachine = setup({
     events: {} as ExamEvent,
     input: {} as ExamInput
   },
-  guards: { testOver }
+  guards: {
+    testOver,
+    mayJoin: ({ context, event }) =>
+      event.type === `JOIN` &&
+      introOpen(context, event.now) &&
+      !playersOf(context).includes(event.userId),
+    mayStart: ({ context, event }) =>
+      event.type === `START` &&
+      introOpen(context, event.now) &&
+      event.userId === context.starter,
+    mayLock: ({ context, event }) =>
+      event.type === `LOCK` && canLock(context, event.userId),
+    mayVote: ({ context, event }) =>
+      event.type === `VOTE` && !isLocked(context, event.userId)
+  }
 }).createMachine({
   id: `exam`,
   // The intro is a pause like any other: question one is stored, not shown.
@@ -218,7 +287,10 @@ export const examMachine = setup({
     ballots: [],
     deadline: input.introUntil,
     posted: false,
-    messageId: null
+    messageId: null,
+    starter: input.starter,
+    players: [],
+    locked: []
   }),
   states: {
     /** A question is open and its timer is running. */
@@ -229,6 +301,8 @@ export const examMachine = setup({
          * The upsert replaces any earlier vote, so changing an answer is free.
          */
         VOTE: {
+          // A locked answer is final: that is what lets the card close before its timer.
+          guard: `mayVote`,
           actions: assign({
             votes: ({ context, event }) => ({
               ...context.votes,
@@ -247,6 +321,26 @@ export const examMachine = setup({
         // Only here: a `POSTED` arriving later would be for a closed question.
         POSTED: {
           actions: assign({ messageId: ({ event }) => event.messageId })
+        },
+        /**
+         * A player's answers on this card are final.
+         *
+         * The last player to lock in brings the deadline to now, so the alarm closes the card at once, by the same path as a timer that ran out. With no players, nobody can lock in, and every card runs to its timer.
+         */
+        LOCK: {
+          guard: `mayLock`,
+          actions: assign(({ context, event }) => {
+            const locked = [...(context.locked ?? []), event.userId];
+            const everyone = playersOf(context).every((player) =>
+              locked.includes(player)
+            );
+            return {
+              locked,
+              deadline: everyone
+                ? soonest(context.deadline, event.now)
+                : context.deadline
+            };
+          })
         },
         TIMEOUT: {
           target: `revealing`,
@@ -274,6 +368,24 @@ export const examMachine = setup({
      */
     paused: {
       on: {
+        /** Only during the intro: the players are fixed once question one opens. */
+        JOIN: {
+          guard: `mayJoin`,
+          actions: assign({
+            players: ({ context, event }) => [
+              ...playersOf(context),
+              event.userId
+            ]
+          })
+        },
+        /** The starter says everyone is in. The alarm then opens question one, as it would at the intro's end. */
+        START: {
+          guard: `mayStart`,
+          actions: assign({
+            deadline: ({ context, event }) =>
+              soonest(context.deadline, event.now)
+          })
+        },
         RESUME: { target: `asking`, actions: openQuestion },
         NEXT: { target: `asking`, actions: [advance, openQuestion] },
         END: { target: `finished` }
@@ -431,9 +543,13 @@ export interface VoteResult {
     /** Pressed a button from a question that has already closed. */
     | `stale`
     /** No test here, or none taking answers right now. */
-    | `not-open`;
+    | `not-open`
+    /** A player who locked in pressed again. Their answer stands. */
+    | `locked`;
   /** The option they are now on, for the private acknowledgement. */
   option?: number;
+  /** May they lock in now? A player with the whole card answered, not yet locked. Never a drop-in. */
+  lockable?: boolean;
   /**
    * The question voted on, when its card holds several — a passage's blanks —
    * so the acknowledgement can say which row it was.
@@ -482,6 +598,17 @@ export const castVote = (
   }
 
   const question = index + offset;
+  const number = card.length > 1 ? { number: card[offset]?.number } : {};
+  if (isLocked(before.context, vote.userId)) {
+    // Told what stands, so a stray press after locking is not mistaken for a change.
+    return {
+      outcome: `locked`,
+      ...(votes[question]?.[vote.userId] === undefined
+        ? {}
+        : { option: votes[question]?.[vote.userId] }),
+      ...number
+    };
+  }
   const hadVoted = Object.hasOwn(votes[question] ?? {}, vote.userId);
   // A token is a credential: kept only where a reveal will use it.
   const explains = card.some((on) => on.whys !== undefined);
@@ -493,12 +620,111 @@ export const castVote = (
     ...(explains && vote.reply !== undefined ? { reply: vote.reply } : {})
   });
 
-  const players = playersIn(actor.getSnapshot().context.votes);
+  const after = actor.getSnapshot().context;
+  const players = playersIn(after.votes);
   return {
     outcome: hadVoted ? `changed` : `recorded`,
     option: vote.option,
-    ...(card.length > 1 ? { number: card[offset]?.number } : {}),
-    ...(players > playersIn(votes) ? { voters: players } : {})
+    ...number,
+    ...(players > playersIn(votes) ? { voters: players } : {}),
+    ...(canLock(after, vote.userId) ? { lockable: true } : {})
+  };
+};
+
+/** What pressing Join did. */
+export type JoinOutcome =
+  | `joined`
+  | `already`
+  /** The intro is over, or no test is waiting: they may still answer, but no card waits for them. */
+  | `late`
+  /** A Join button from another test in this channel. */
+  | `stale`;
+
+/**
+ * Join the test waiting in this channel, if it still takes players.
+ *
+ * The test id comes from the button, so an earlier test's intro, left with its buttons, cannot join a player to this one.
+ */
+export const joinTest = (
+  actor: ExamActor,
+  join: { userId: string; testId: string; now: number }
+): JoinOutcome => {
+  const { value, context } = actor.getSnapshot();
+  if (context.testId !== join.testId) return `stale`;
+  if (value !== `paused` || !introOpen(context, join.now)) return `late`;
+  if (playersOf(context).includes(join.userId)) return `already`;
+  actor.send({ type: `JOIN`, userId: join.userId, now: join.now });
+  return `joined`;
+};
+
+/** What pressing Start did. */
+export type StartOutcome = `started` | `not-starter` | `late` | `stale`;
+
+/** End the intro now, if the starter asks while it is still running. */
+export const startNow = (
+  actor: ExamActor,
+  start: { userId: string; testId: string; now: number }
+): StartOutcome => {
+  const { value, context } = actor.getSnapshot();
+  if (context.testId !== start.testId) return `stale`;
+  if (value !== `paused` || !introOpen(context, start.now)) return `late`;
+  if (start.userId !== context.starter) return `not-starter`;
+  actor.send({ type: `START`, userId: start.userId, now: start.now });
+  return `started`;
+};
+
+/** What pressing Lock in did, with what the player is now held to. */
+export interface LockResult {
+  outcome:
+    | `locked`
+    | `already`
+    /** Some question on the card has no answer from them yet. */
+    | `incomplete`
+    /** Only players who joined lock in: no card waits for anyone else. */
+    | `not-player`
+    | `stale`
+    | `not-open`;
+  /** Their answer to each question on the card, by number, when they are locked in. */
+  choices?: Array<{ number: number; option: number }>;
+  /** Did this lock-in complete the card? Then it closes now. */
+  everyone?: boolean;
+}
+
+/**
+ * Lock in a player's answers on the open card.
+ *
+ * Any of the card's tokens names it, as a vote's does. The guard decides; this only says why it said no.
+ */
+export const lockIn = (
+  actor: ExamActor,
+  lock: { userId: string; token: string; now: number }
+): LockResult => {
+  const before = actor.getSnapshot();
+  if (before.value !== `asking`) return { outcome: `not-open` };
+  const { context } = before;
+  const card = cardAt(context.questions, context.index);
+  if (!card.some((question) => question.token === lock.token)) {
+    return { outcome: `stale` };
+  }
+  const choicesOf = (ctx: ExamContext): LockResult[`choices`] =>
+    card.flatMap((question, offset) => {
+      const option = ctx.votes[ctx.index + offset]?.[lock.userId];
+      return option === undefined ? [] : [{ number: question.number, option }];
+    });
+  if (isLocked(context, lock.userId)) {
+    return { outcome: `already`, choices: choicesOf(context) };
+  }
+  if (!playersOf(context).includes(lock.userId)) {
+    return { outcome: `not-player` };
+  }
+  if (!answeredCard(context, lock.userId)) return { outcome: `incomplete` };
+
+  actor.send({ type: `LOCK`, userId: lock.userId, now: lock.now });
+  const after = actor.getSnapshot().context;
+  return {
+    outcome: `locked`,
+    choices: choicesOf(after),
+    everyone: playersOf(after).every((player) => isLocked(after, player))
   };
 };
 
@@ -543,7 +769,8 @@ const RESTORE_INPUT: ExamInput = {
   test: `bunpou`,
   questions: [],
   introUntil: 0,
-  introId: null
+  introId: null,
+  starter: null
 };
 
 export const persist = (actor: ExamActor): PersistedExam => ({

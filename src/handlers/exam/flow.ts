@@ -11,13 +11,17 @@ import {
   type Closed,
   type ExamInput,
   type ExamView,
+  type JoinOutcome,
+  type LockResult,
   type Reply,
+  type StartOutcome,
   type VoteResult
 } from "./machine.js";
 import {
   closedQuestionMessage,
   followUpText,
   introMessage,
+  lockRow,
   myResultsPages,
   questionMessage,
   resultsMessage,
@@ -42,6 +46,9 @@ export interface ExamPort {
     option: number,
     reply?: Reply
   ) => Promise<VoteResult>;
+  join: (userId: string, testId: string) => Promise<JoinOutcome>;
+  start: (userId: string, testId: string) => Promise<StartOutcome>;
+  lock: (userId: string, token: string) => Promise<LockResult>;
   close: () => Promise<Closed | null>;
   resume: () => Promise<ExamView | null>;
   next: () => Promise<ExamView | null>;
@@ -51,8 +58,8 @@ export interface ExamPort {
 }
 
 export interface ExamDeps {
-  /** Private replies to the person who pressed or typed. */
-  discord: Pick<DiscordEffects, `reply`>;
+  /** Private replies to the person who pressed or typed, and updates to a private reply they pressed on. */
+  discord: Pick<DiscordEffects, `reply` | `update`>;
   /** Questions, reveals and results, which are Components V2. */
   cards: V2Effects;
   /** Private follow-ups, sent after a reveal to the players who pressed on its card. */
@@ -79,8 +86,12 @@ export interface ExamDeps {
   quizRunning: () => Promise<boolean>;
 }
 
-/** How long the channel gets to read the intro before question one. */
-export const INTRO_PAUSE_MS = 10_000;
+/**
+ * How long the intro waits for players before question one.
+ *
+ * A cap, not a wait everyone must sit through: the starter presses Start now once the class is in.
+ */
+export const INTRO_PAUSE_MS = 60_000;
 
 /**
  * How long the channel gets to read a reveal before the next question.
@@ -121,6 +132,22 @@ const viewOf = (view: ExamView): QuestionView | null => {
   };
 };
 
+/** The intro as the session stands: who has joined, and when question one opens or opened. */
+const introOf = (
+  view: ExamView,
+  started: { at: number } | null
+): ReturnType<typeof introMessage> => {
+  const { test, testId, questions, deadline, players = [] } = view.context;
+  return introMessage({
+    test,
+    testId,
+    questions: questions.length,
+    startsAt: Math.floor((started?.at ?? deadline ?? 0) / 1000),
+    players,
+    started: started !== null
+  });
+};
+
 /**
  * Start a test in a channel.
  *
@@ -132,7 +159,9 @@ export const startTest = async (
   interaction: Interaction,
   channelId: string,
   guildId: string | null,
-  test: TestId
+  test: TestId,
+  /** Who ran the command: the only one who may press Start now. */
+  starter: string | null
 ): Promise<void> => {
   const refuse = async (content: string): Promise<void> => {
     await deps.discord.reply(interaction, { content, ephemeral: true });
@@ -169,10 +198,17 @@ export const startTest = async (
   // turns that into one private message saying what to fix. One REST call
   // fits easily inside the three seconds an interaction allows.
   const now = deps.now();
+  const testId = now.toString(36);
   const introUntil = now + INTRO_PAUSE_MS;
   const intro = await deps.cards.post(
     channelId,
-    introMessage(test, questions.length, Math.floor(introUntil / 1000))
+    introMessage({
+      test,
+      testId,
+      questions: questions.length,
+      startsAt: Math.floor(introUntil / 1000),
+      players: []
+    })
   );
   if (intro === null) {
     await refuse(
@@ -182,13 +218,14 @@ export const startTest = async (
   }
 
   await deps.session.begin({
-    testId: now.toString(36),
+    testId,
     channelId,
     guildId,
     test,
     questions,
     introUntil,
-    introId: intro
+    introId: intro,
+    starter
   });
   await deps.discord.reply(interaction, {
     content: `Starting the test…`,
@@ -233,15 +270,108 @@ export const handleResume = async (
 
   // The test has started, so the intro's countdown has served its purpose.
   // Left alone, Discord keeps ticking it: "starts 12 minutes ago". After the
-  // question, so question one is never kept waiting on a cosmetic edit.
-  const { introId, test, questions } = opened.context;
+  // question, so question one is never kept waiting on a cosmetic edit. It
+  // names the final players, and its buttons go: nobody can join from now on.
+  const { introId } = opened.context;
   if (opening && introId !== null) {
     await deps.cards.edit(
       channelId,
       introId,
-      introMessage(test, questions.length, Math.floor(deps.now() / 1000), true)
+      introOf(opened, { at: deps.now() })
     );
   }
+};
+
+/** Join the test waiting in this channel. Every reply is private; the intro shows who is in. */
+export const handleJoin = async (
+  deps: ExamDeps,
+  interaction: Interaction,
+  channelId: string,
+  join: { userId: string; testId: string }
+): Promise<JoinOutcome> => {
+  const outcome = await deps.session.join(join.userId, join.testId);
+  const content =
+    outcome === `joined`
+      ? `You're in. When you are sure of an answer, press **Lock in**. Once every player has, the question closes early.`
+      : outcome === `already`
+        ? `You have already joined.`
+        : outcome === `late`
+          ? `The test has already started. You can still answer every question, and your answers score.`
+          : `That test is over.`;
+  await deps.discord.reply(interaction, { content, ephemeral: true });
+
+  // The whole list, from the session, every time: an edit that lands late or not at all is put right by the next one, and by the edit when question one opens.
+  if (outcome === `joined`) {
+    const view = await deps.session.current();
+    const introId = view?.context.introId ?? null;
+    if (view?.state === `paused` && !view.context.posted && introId !== null) {
+      await deps.cards.edit(channelId, introId, introOf(view, null));
+    }
+  }
+  return outcome;
+};
+
+/** Start the test now, for the person who ran the command. The alarm then opens question one. */
+export const handleStart = async (
+  deps: ExamDeps,
+  interaction: Interaction,
+  start: { userId: string; testId: string }
+): Promise<StartOutcome> => {
+  const outcome = await deps.session.start(start.userId, start.testId);
+  const content =
+    outcome === `started`
+      ? `Starting now.`
+      : outcome === `not-starter`
+        ? `Only the person who started the test can start it early. Otherwise it starts when the countdown ends.`
+        : outcome === `late`
+          ? `The test has already started.`
+          : `That test is over.`;
+  await deps.discord.reply(interaction, { content, ephemeral: true });
+  return outcome;
+};
+
+/** "**2**", or "［14］ **2** · ［15］ **4**" for a card of several questions. */
+const choicesText = (choices: LockResult[`choices`] = []): string =>
+  choices.length === 1
+    ? `**${String((choices[0]?.option ?? 0) + 1)}**`
+    : choices
+        .map(
+          ({ number, option }) =>
+            `［${String(number)}］ **${String(option + 1)}**`
+        )
+        .join(` · `);
+
+/**
+ * Lock in a player's answers on the open card.
+ *
+ * Answered in place: the private reply that carried the button becomes "Locked in", so no live-looking button is left behind. The last player to lock in is told the card closes now; the alarm does the closing.
+ */
+export const handleLock = async (
+  deps: ExamDeps,
+  interaction: Interaction,
+  lock: { userId: string; token: string }
+): Promise<LockResult> => {
+  const result = await deps.session.lock(lock.userId, lock.token);
+  const content =
+    result.outcome === `locked`
+      ? `Locked in ${choicesText(result.choices)}.${
+          result.everyone === true
+            ? ` Everyone has locked in, so the question closes now.`
+            : ``
+        }`
+      : result.outcome === `already`
+        ? `You already locked in ${choicesText(result.choices)}.`
+        : result.outcome === `incomplete`
+          ? `Answer every question on this card first, then lock in.`
+          : result.outcome === `not-player`
+            ? `Only players who joined at the start lock in. Your answer still counts.`
+            : `That question has already closed.`;
+  await deps.discord.update(interaction, {
+    content,
+    // Kept only while locking in is still to do.
+    components: result.outcome === `incomplete` ? [lockRow(lock.token)] : []
+  });
+  return result;
 };
 
 /**
@@ -361,15 +491,27 @@ export const handleVote = async (
   // On a passage card, say which row: four rows, one acknowledgement each.
   const row =
     result.number === undefined ? `` : `［${String(result.number)}］ `;
+  const lockable = result.lockable === true;
   const content =
     result.outcome === `recorded`
-      ? `${row}You chose **${chosen}**. You can change it until the question closes.`
+      ? `${row}You chose **${chosen}**. ${
+          lockable
+            ? `Lock it in when you are sure.`
+            : `You can change it until the question closes.`
+        }`
       : result.outcome === `changed`
         ? `${row}Changed to **${chosen}**.`
-        : result.outcome === `stale`
-          ? `That question has already closed.`
-          : `No question is open here right now.`;
-  await deps.discord.reply(interaction, { content, ephemeral: true });
+        : result.outcome === `locked`
+          ? `${row}You locked in **${String((result.option ?? vote.option) + 1)}**, so it stays.`
+          : result.outcome === `stale`
+            ? `That question has already closed.`
+            : `No question is open here right now.`;
+  await deps.discord.reply(interaction, {
+    content,
+    ephemeral: true,
+    // Only a player with the whole card answered: a drop-in's answer never holds a card open, so they have nothing to lock.
+    ...(lockable ? { components: [lockRow(vote.token)] } : {})
+  });
 
   // Show that people are answering, never WHAT they answered.
   if (

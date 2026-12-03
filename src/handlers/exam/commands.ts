@@ -4,13 +4,23 @@ import { diagnostics } from "../diagnostics.js";
 import { readCustomId, readInvoker, readOptions } from "../quiz/options.js";
 import {
   endTest,
+  handleJoin,
+  handleLock,
+  handleStart,
   handleVote,
   myResults,
   startTest,
   type ExamDeps
 } from "./flow.js";
 import type { TestId } from "./blueprint.js";
-import { BUTTON, parseResults, parseVote } from "./render.js";
+import {
+  BUTTON,
+  parseJoin,
+  parseLock,
+  parseResults,
+  parseStart,
+  parseVote
+} from "./render.js";
 
 /** Each test's slash command. `start` and `end` work the same for every test. */
 export const TESTS: Readonly<Partial<Record<string, TestId>>> = {
@@ -51,6 +61,24 @@ export const handleExamInteraction = async (
       });
       return true;
     }
+    const lock = parseLock(customId);
+    if (lock !== null) {
+      await handleLock(deps, interaction, { userId, token: lock });
+      return true;
+    }
+    const joining = parseJoin(customId);
+    if (joining !== null) {
+      await handleJoin(deps, interaction, channelId, {
+        userId,
+        testId: joining
+      });
+      return true;
+    }
+    const starting = parseStart(customId);
+    if (starting !== null) {
+      await handleStart(deps, interaction, { userId, testId: starting });
+      return true;
+    }
     const testId = parseResults(customId);
     if (testId !== null) {
       await myResults(deps, interaction, testId, userId);
@@ -80,7 +108,9 @@ export const handleExamInteraction = async (
         interaction,
         channelId,
         interaction.guildId ?? null,
-        test
+        test,
+        // Null only on a malformed interaction: then nobody can start early, and the intro runs to its end.
+        readInvoker(interaction)
       );
       return true;
     }
