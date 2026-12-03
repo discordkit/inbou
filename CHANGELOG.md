@@ -7,6 +7,17 @@
 
 
 
+
+## 1.5.0
+<sub>2026-12-03</sub>
+
+- [#26](https://github.com/discordkit/inbou/pull/26)  *(minor)* Thanks [@Saeris](https://github.com/Saeris)!
+  Add a join step to `/bunpou`, `/dokkai` and `/goi`, so a class can move through a test faster. Players press **Join** on the intro, and whoever started the test can press **Start now** once everyone is in; otherwise it starts after a minute. A player who is sure of an answer presses **Lock in** on their private reply, and when every player has locked in, the question closes at once instead of waiting out its timer. Anyone who did not join can still answer every question and is scored as before. The privacy policy now notes that a test holds who joined and who locked in.
+- [#23](https://github.com/discordkit/inbou/pull/23)  *(patch)* Thanks [@Saeris](https://github.com/Saeris)!
+  Upgrade to `@saeris/configs` 1.7, Vite+ 1.8 and Yarn 4.19, and fix what the new lint rules report. No change in behaviour, except that `/privacy` now counts and erases across its stores in parallel rather than one after another.
+- [#25](https://github.com/discordkit/inbou/pull/25)  *(patch)* Thanks [@Saeris](https://github.com/Saeris)!
+  Add 118 reviewed `/goi` questions, so the vocabulary test now asks 603 of the 667 N5 words, up from 465. The words left out are tested by `/bunpou`, dated, or have no sentence that singles them out. A test also starts faster: the check that keeps two questions from giving each other's answers away is now worked out once when the questions are built, not each time a test is drawn.
+
 ## 1.4.0
 <sub>2026-11-23</sub>
 
