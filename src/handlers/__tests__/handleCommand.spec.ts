@@ -33,7 +33,8 @@ const recorder = () => {
     react: async () => undefined,
     reply: async (_interaction, body) => {
       replies.push(body);
-    }
+    },
+    update: async () => undefined
   };
   return { discord, replies, posts };
 };

@@ -275,6 +275,24 @@ describe(`the Discord effects layer`, () => {
       expect(body.data?.flags).toBe(64);
     });
 
+    it(`updates the message a button was pressed on, in place`, async () => {
+      // WHY: Lock in is pressed on a private reply. Answered with a new message instead, the old one would keep a live-looking Lock in button beside "Locked in".
+      await discordEffects.update(interaction, {
+        content: `Locked in **2**.`,
+        components: []
+      });
+
+      const body = seen[0]?.body as {
+        type?: number;
+        data?: { content?: string; components?: unknown[] };
+      };
+      expect(body.type).toBe(7);
+      expect(body.data).toEqual({
+        content: `Locked in **2**.`,
+        components: []
+      });
+    });
+
     it(`omits the flag when the reply is public`, async () => {
       // WHY: the counterpart. Always setting it would make every reply
       // invisible to the channel, including ones meant to be seen.

@@ -3,7 +3,11 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   endTest,
   FOLLOW_UP_MAX,
+  INTRO_PAUSE_MS,
+  handleJoin,
+  handleLock,
   handleResume,
+  handleStart,
   handleTimeout,
   handleVote,
   myResults,
@@ -22,6 +26,9 @@ import {
   begin,
   castVote,
   closeQuestion,
+  joinTest,
+  lockIn,
+  startNow,
   viewOf,
   type ExamActor,
   type ExamEvent
@@ -37,7 +44,8 @@ import { CONTENT_MAX } from "../render.js";
  * free to drift — inbou has been bitten by that twice.
  */
 
-const memorySession = (): ExamPort => {
+/** The clock is the test's, as the Durable Object's is the runtime's: one clock for the intro, the timers and every lock-in. */
+const memorySession = (clock: () => number): ExamPort => {
   let actor: ExamActor | null = null;
   const send = (event: ExamEvent) => {
     if (actor === null) return null;
@@ -59,9 +67,21 @@ const memorySession = (): ExamPort => {
             option,
             ...(reply === undefined ? {} : { reply })
           }),
+    join: async (userId, testId) =>
+      actor === null
+        ? `stale`
+        : joinTest(actor, { userId, testId, now: clock() }),
+    start: async (userId, testId) =>
+      actor === null
+        ? `stale`
+        : startNow(actor, { userId, testId, now: clock() }),
+    lock: async (userId, token) =>
+      actor === null
+        ? { outcome: `not-open` }
+        : lockIn(actor, { userId, token, now: clock() }),
     close: async () => (actor === null ? null : closeQuestion(actor)),
-    resume: async () => send({ type: `RESUME`, now: 0 }),
-    next: async () => send({ type: `NEXT`, now: 0 }),
+    resume: async () => send({ type: `RESUME`, now: clock() }),
+    next: async () => send({ type: `NEXT`, now: clock() }),
     pause: async (ms) => {
       send({ type: `PAUSE`, until: ms });
     },
@@ -73,7 +93,10 @@ const memorySession = (): ExamPort => {
 };
 
 type Call =
-  | { kind: `reply`; content: string }
+  /** `buttons` only when the reply carries some, so most expectations need not mention them. */
+  | { kind: `reply`; content: string; buttons?: string }
+  /** A private reply replaced in place, from a press on it. */
+  | { kind: `update`; content: string; buttons: string }
   | { kind: `post`; id: string; body: string }
   | { kind: `edit`; id: string; body: string }
   | { kind: `followUp`; token: string; content: string };
@@ -99,7 +122,10 @@ const interaction = {} as unknown as Interaction;
 
 /** What a post or edit sent. A private reply has no message body. */
 const bodyOf = (call: Call | undefined): string =>
-  call === undefined || call.kind === `reply` || call.kind === `followUp`
+  call === undefined ||
+  call.kind === `reply` ||
+  call.kind === `update` ||
+  call.kind === `followUp`
     ? ``
     : call.body;
 
@@ -121,10 +147,25 @@ const setup = (
 ) => {
   const calls: Call[] = [];
   let posted = 0;
+  let time = 1_000_000;
+  const clock = (): number => time;
   const deps: ExamDeps = {
     discord: {
       reply: async (_interaction, body) => {
-        calls.push({ kind: `reply`, content: body.content ?? `` });
+        calls.push({
+          kind: `reply`,
+          content: body.content ?? ``,
+          ...(body.components === undefined
+            ? {}
+            : { buttons: JSON.stringify(body.components) })
+        });
+      },
+      update: async (_interaction, body) => {
+        calls.push({
+          kind: `update`,
+          content: body.content,
+          buttons: JSON.stringify(body.components)
+        });
       }
     },
     cards: {
@@ -143,7 +184,7 @@ const setup = (
         calls.push({ kind: `followUp`, token: reply.token, content });
       }
     },
-    session: memorySession(),
+    session: memorySession(clock),
     items: options.items ?? [item(1), item(2), item(3)],
     conflicts: {},
     review: options.review ?? {},
@@ -151,16 +192,20 @@ const setup = (
     // Seeded, not a constant: a constant would give every question the same
     // token, and the stale-press check would have nothing to tell apart.
     random: seeded(42),
-    now: () => 1_000_000,
+    now: clock,
     quizRunning: async () => options.quizRunning ?? false
   };
-  return { deps, calls };
+  /** Let time pass, as it does between presses. */
+  const tick = (ms: number): void => {
+    time += ms;
+  };
+  return { deps, calls, tick };
 };
 
 /** Start a test and open question one. */
 const started = async (options?: Parameters<typeof setup>[0]) => {
   const run = setup(options);
-  await startTest(run.deps, interaction, `chan`, `guild`, `bunpou`);
+  await startTest(run.deps, interaction, `chan`, `guild`, `bunpou`, `teacher`);
   await handleResume(run.deps, `chan`);
   return run;
 };
@@ -181,7 +226,7 @@ describe(`starting a test`, () => {
     // WHY: typed answers and button votes in one channel would confuse
     // everyone, and the quiz would grade chat about the test.
     const { deps, calls } = setup({ quizRunning: true });
-    await startTest(deps, interaction, `chan`, `guild`, `bunpou`);
+    await startTest(deps, interaction, `chan`, `guild`, `bunpou`, `teacher`);
     await expect(deps.session.current()).resolves.toBeNull();
     expect(calls).toEqual([
       {
@@ -195,7 +240,7 @@ describe(`starting a test`, () => {
     // WHY: starting over a running test would wipe everyone's votes.
     const { deps } = await started();
     const token = await tokenOfOpen(deps);
-    await startTest(deps, interaction, `chan`, `guild`, `bunpou`);
+    await startTest(deps, interaction, `chan`, `guild`, `bunpou`, `teacher`);
     await expect(tokenOfOpen(deps)).resolves.toBe(token);
   });
 
@@ -204,7 +249,7 @@ describe(`starting a test`, () => {
     // the one reply an interaction allows. Question one waits for the intro
     // to be read.
     const { deps, calls } = setup();
-    await startTest(deps, interaction, `chan`, `guild`, `bunpou`);
+    await startTest(deps, interaction, `chan`, `guild`, `bunpou`, `teacher`);
     expect(calls.map((call) => call.kind)).toEqual([`post`, `reply`]);
     expect((await deps.session.current())?.state).toBe(`paused`);
   });
@@ -215,7 +260,7 @@ describe(`starting a test`, () => {
     // End button, and the channel could not start another one.
     const { deps, calls } = setup();
     deps.cards.post = async () => null;
-    await startTest(deps, interaction, `chan`, `guild`, `bunpou`);
+    await startTest(deps, interaction, `chan`, `guild`, `bunpou`, `teacher`);
     await expect(deps.session.current()).resolves.toBeNull();
     expect(calls).toEqual([
       {
@@ -502,7 +547,7 @@ const long = (n: number): ShortItem => {
 /** A reading test with its first card open, and a way to vote by option text. */
 const opened = async () => {
   const run = setup({ items: [explained(1), explained(2)] });
-  await startTest(run.deps, interaction, `chan`, `guild`, `dokkai`);
+  await startTest(run.deps, interaction, `chan`, `guild`, `dokkai`, `teacher`);
   await handleResume(run.deps, `chan`);
   const view = await run.deps.session.current();
   const open = view?.context.questions.at(view.context.index);
@@ -549,7 +594,14 @@ describe(`private follow-ups after a reading reveal`, () => {
   it(`sends My results in more than one private message when the whys do not fit in one`, async () => {
     // WHY: Discord rejects a reply over 2,000 characters, and My results never drops a why. The rest must follow on the same press, privately and in order, or the student who missed the most sees nothing.
     const run = setup({ items: [long(1), long(2)] });
-    await startTest(run.deps, interaction, `chan`, `guild`, `dokkai`);
+    await startTest(
+      run.deps,
+      interaction,
+      `chan`,
+      `guild`,
+      `dokkai`,
+      `teacher`
+    );
     for (let card = 0; card < 2; card += 1) {
       // oxlint-disable-next-line no-await-in-loop -- in order: each card must be answered and closed before the next one opens
       await handleResume(run.deps, `chan`);
@@ -597,5 +649,116 @@ describe(`private follow-ups after a reading reveal`, () => {
     expect(calls.filter((call) => call.kind === `followUp`)).toHaveLength(
       FOLLOW_UP_MAX
     );
+  });
+});
+
+/** A one-question test with its intro up, and how to press things on it. */
+const lobby = async () => {
+  const run = setup({ items: [item(1)] });
+  await startTest(run.deps, interaction, `chan`, `guild`, `bunpou`, `teacher`);
+  const testId = (await run.deps.session.current())?.context.testId ?? ``;
+  const join = async (userId: string) =>
+    handleJoin(run.deps, interaction, `chan`, { userId, testId });
+  const choose = async (userId: string, option: number) =>
+    handleVote(run.deps, interaction, `chan`, {
+      userId,
+      token: await tokenOfOpen(run.deps),
+      option
+    });
+  const lock = async (userId: string) =>
+    handleLock(run.deps, interaction, {
+      userId,
+      token: await tokenOfOpen(run.deps)
+    });
+  return { ...run, testId, join, choose, lock };
+};
+
+describe(`playing with a join step`, () => {
+  it(`lists the players on the intro as they join, and for good once question one opens`, async () => {
+    // WHY: the class sees who is in before it starts, as on a Jackbox lobby. Once question one opens the list is final, so the intro must lose its buttons: a Join pressed later would look as if it had worked.
+    const { deps, calls, join } = await lobby();
+    await join(`ann`);
+    const joined = calls.findLast((call) => call.kind === `edit`);
+    expect(joined).toMatchObject({ kind: `edit`, id: `m1` });
+    expect(bodyOf(joined)).toContain(`<@ann>`);
+    expect(bodyOf(joined)).toContain(`exam:join:`);
+
+    await handleResume(deps, `chan`);
+    const final = calls.findLast((call) => call.kind === `edit`);
+    expect(final).toMatchObject({ kind: `edit`, id: `m1` });
+    expect(bodyOf(final)).toContain(`<@ann>`);
+    expect(bodyOf(final)).toContain(`started at`);
+    expect(bodyOf(final)).not.toContain(`exam:join:`);
+    expect(bodyOf(final)).not.toContain(`exam:start:`);
+  });
+
+  it(`starts early for the person who ran the command, and tells anyone else why not`, async () => {
+    // WHY: Start ends the join window for everyone. A student who presses it must be told it is not theirs to press, and the test must keep waiting for classmates.
+    const { deps, calls, testId } = await lobby();
+    await handleStart(deps, interaction, { userId: `ann`, testId });
+    expect(calls.at(-1)).toEqual({
+      kind: `reply`,
+      content: expect.stringContaining(`Only the person who started`) as string
+    });
+    const waiting = (await deps.session.current())?.context.deadline;
+    expect(waiting).toBe(deps.now() + INTRO_PAUSE_MS);
+
+    await handleStart(deps, interaction, { userId: `teacher`, testId });
+    expect(calls.at(-1)).toEqual({ kind: `reply`, content: `Starting now.` });
+    expect((await deps.session.current())?.context.deadline).toBe(deps.now());
+  });
+
+  it(`offers Lock in to a player who answered, never to a drop-in`, async () => {
+    // WHY: without the button a player cannot close the card early; with it, a drop-in would be offered something that does nothing, because no card waits for them.
+    const { deps, calls, join, choose } = await lobby();
+    await join(`ann`);
+    await handleResume(deps, `chan`);
+    // The last reply, not the last call: the answer counter's edit follows it.
+    const lastReply = () => calls.findLast((call) => call.kind === `reply`);
+    await choose(`ann`, 1);
+    const player = lastReply();
+    expect(player?.kind === `reply` ? player.buttons : ``).toContain(`exam:l:`);
+    await choose(`cid`, 1);
+    expect(lastReply()).toEqual({
+      kind: `reply`,
+      content: expect.stringContaining(`You chose **2**`) as string
+    });
+  });
+
+  it(`closes the card once every player has locked in, and still scores a drop-in`, async () => {
+    // WHY: this is the faster test the class asked for. The last lock-in brings the card's time to now, and the alarm then closes it by the usual path. A drop-in's answer must still count, or joining late would cost a student their score.
+    const { deps, calls, tick, join, choose, lock } = await lobby();
+    await join(`ann`);
+    await join(`bob`);
+    await handleResume(deps, `chan`);
+    const timer = (await deps.session.current())?.context.deadline;
+    const right = await correctOfOpen(deps);
+    await choose(`ann`, right);
+    await choose(`bob`, right);
+    await choose(`cid`, right);
+
+    tick(5000);
+    await lock(`ann`);
+    expect(calls.at(-1)).toEqual({
+      kind: `update`,
+      content: `Locked in **${String(right + 1)}**.`,
+      buttons: `[]`
+    });
+    expect((await deps.session.current())?.context.deadline).toBe(timer);
+
+    tick(1000);
+    await lock(`bob`);
+    expect(calls.at(-1)).toMatchObject({
+      kind: `update`,
+      content: expect.stringContaining(`closes now`) as string
+    });
+    expect((await deps.session.current())?.context.deadline).toBe(deps.now());
+
+    // What the alarm does when it fires.
+    await handleTimeout(deps, `chan`);
+    const results = calls.findLast((call) => call.kind === `post`);
+    for (const userId of [`ann`, `bob`, `cid`]) {
+      expect(bodyOf(results)).toContain(`<@${userId}>`);
+    }
   });
 });

@@ -6,10 +6,14 @@ import {
   fitLabel,
   followUpText,
   heading2,
+  introMessage,
   LABEL_MAX,
   myResultsPages,
   myResultsText,
+  parseJoin,
+  parseLock,
   parseResults,
+  parseStart,
   parseVote,
   questionMessage,
   resultsMessage,
@@ -350,6 +354,55 @@ describe(`button ids`, () => {
   it(`reads a results button's test id`, () => {
     expect(parseResults(`exam:r:mk3x9`)).toBe(`mk3x9`);
     expect(parseResults(`exam:r:`)).toBeNull();
+  });
+
+  it(`reads Join, Start now and Lock in, and nothing malformed`, () => {
+    // WHY: the router tries each parser in turn. One that matched too much would send a press to the wrong handler: a Lock in read as a Join would join nobody and lock nothing.
+    expect(parseJoin(`exam:join:mk3x9`)).toBe(`mk3x9`);
+    expect(parseStart(`exam:start:mk3x9`)).toBe(`mk3x9`);
+    expect(parseLock(`exam:l:abc123`)).toBe(`abc123`);
+    for (const id of [`exam:join:`, `exam:start:`, `exam:l:`, `exam:l:abc:1`]) {
+      expect([parseJoin(id), parseStart(id), parseLock(id)]).toEqual([
+        null,
+        null,
+        null
+      ]);
+    }
+    expect(parseJoin(`exam:start:mk3x9`)).toBeNull();
+    expect(parseLock(`exam:v:abc123:1`)).toBeNull();
+  });
+});
+
+const intro = (players: string[], started = false) =>
+  JSON.stringify(
+    introMessage({
+      test: `goi`,
+      testId: `mk3x9`,
+      questions: 21,
+      startsAt: 1_800_000_000,
+      players,
+      started
+    })
+  );
+
+describe(`the intro`, () => {
+  it(`offers Join and Start now for this test, and names who has joined`, () => {
+    // WHY: the buttons carry the test's id, so an earlier test's intro left in the channel cannot join anyone to this one. The names are how the class sees who is in.
+    const open = intro([`111`, `222`]);
+    expect(open).toContain(`"customId":"exam:join:mk3x9"`);
+    expect(open).toContain(`"customId":"exam:start:mk3x9"`);
+    expect(open).toContain(`**Players (2):** <@111> <@222>`);
+    expect(intro([])).toContain(`Nobody has joined yet.`);
+  });
+
+  it(`drops its buttons once the test starts, and says what nobody joining means`, () => {
+    // WHY: the players are fixed when question one opens. A Join button left live would look as if it worked; and a class that skipped Join should know every question runs its full time.
+    const started = intro([`111`], true);
+    expect(started).not.toContain(`exam:join:`);
+    expect(started).not.toContain(`exam:start:`);
+    expect(started).toContain(`started at <t:1800000000:t>`);
+    expect(started).toContain(`<@111>`);
+    expect(intro([], true)).toContain(`every question runs its full time`);
   });
 });
 

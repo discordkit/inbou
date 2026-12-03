@@ -44,10 +44,16 @@ Section 1, 言語知識（文字・語彙）, takes 20 minutes for 21 items. It 
 
 ## 2. The shape of a test
 
-One test belongs to one channel. The bot posts a question, players press a numbered button, and the question closes when its timer ends. Then the bot reveals the answer with a short teaching note, pauses, and asks the next one.
+One test belongs to one channel. It opens on an intro where players press **Join**. Then the bot posts a question, players press a numbered button, and the question closes when its timer ends, or sooner, once every player has locked in. Then the bot reveals the answer with a short teaching note, pauses, and asks the next one.
 
 ```
 鸚法 BOT
+  ┌ 文法(ぶんぽう) · N5 mock test
+  │ 17 questions · starts in 60 seconds
+  │ Press Join to play. When you are sure of an answer, lock it in: …
+  │ Players (2): @mika @ren
+  └ [Join] [Start now]
+
   ┌ もんだい１ · 3 / 17 · ends in 52 seconds
   │ （　）に 何(なに)を 入(い)れますか。１・２・３・４から いちばん いい ものを 一(ひと)つ えらんで ください。
   │ ## 電車(でんしゃ)（　） 学校(がっこう)へ 行(い)きます。
@@ -55,8 +61,10 @@ One test belongs to one channel. The bot posts a question, players press a numbe
   │ 3 answers so far
   └ [End test]
 
-  (mika presses 2)   → only mika sees: "You chose 2."
-  (mika presses 3)   → only mika sees: "Changed to 3."
+  (mika presses 2)   → only mika sees: "You chose 2. Lock it in when you are sure." [Lock in]
+  (mika presses 3)   → only mika sees: "Changed to 3." [Lock in]
+  (mika locks in)    → the same reply becomes "Locked in 3."
+  (ren locks in)     → "Locked in 1. Everyone has locked in, so the question closes now."
 
   ┌ もんだい１ · 3 / 17 · closed                                   (green)
   │ ## 電車(でんしゃ)で 学校(がっこう)へ 行(い)きます。
@@ -69,8 +77,10 @@ One test belongs to one channel. The bot posts a question, players press a numbe
 ### Rules
 
 - **Everyone who is right scores.** Not only the first.
-- **A player holds one vote per question, and it is the latest one.** Changing a vote is always allowed and costs nothing.
-- **The timer always runs to the end.** The number of players is not known, so the bot cannot tell when "everyone" has voted.
+- **A player holds one vote per question, and it is the latest one.** Changing a vote is allowed and costs nothing, until they lock it in.
+- **Players join on the intro.** The intro waits up to 60 seconds for players to press **Join**. Only the person who ran the command may press **Start now** to begin sooner; one student's press would shut classmates out. The starter is not joined for them: a teacher who runs the test without playing would otherwise hold every question open. The players are fixed once question one opens.
+- **A question closes early once every player has locked in.** A player who has answered every question on the card gets a **Lock in** button on their private reply. A locked answer is final. When the last player locks in, the question closes at once, by the same alarm that ends its timer. Without the lock-in, closing early would take away a player's chance to change their mind.
+- **Otherwise the timer runs to the end.** With nobody joined, or a player who never locks in, the bot cannot tell when "everyone" has voted.
 - **The vote counter shows a count, never a distribution.** "3 picked 2" would leak the answer and make players follow the crowd. The counter is debounced (edited at 1, 2, 4, 8 … votes), because Discord limits message edits per channel.
 - **A press on an old question does nothing** except a private "that question has closed". Each question carries a short random token in its buttons, and the session rejects any other token.
 - **The answer is never in a button's `customId`.** A client can read those. The correct position lives only in the session.
@@ -78,7 +88,7 @@ One test belongs to one channel. The bot posts a question, players press a numbe
 - **Together, the two tests take the real paper's 40 minutes.** `/bunpou` and `/dokkai` are the 22 questions of the real grammar-and-reading section, and students practise to finish inside its limit. Grammar runs at about a minute a question, as guides advise. Reading gets the rest, about 22 minutes, through a pace factor per question type (`PACE` in `draw.ts`): about 3.4 minutes for a 問題4 question, 5.4 for a 問題5 question and 4.5 for 問題6. A corpus test keeps the pair between 38 and 42 minutes, so a batch of longer texts that shifts it fails.
 - **`/goi` takes the real paper's 20 minutes.** Each vocabulary question has a base of 35 seconds plus its reading time, which comes to the paper's pace of about 57 seconds a question. A corpus test keeps the test between 19 and 21 minutes.
 - **Timers, instructions and layouts are keyed by question type, not by 問題 number.** Section 1 numbers its 問題 from 1 again, so /goi's 問題1 is not /bunpou's. The number is only what the card shows. A test that was running when this changed is given its types from its 問題 numbers when it restores, which was all Section 2 had.
-- **Players can join at any question.** Nothing depends on being there at the start.
+- **Anyone can answer at any question without joining.** Their answers score as a player's do, but no question waits for them: they may have left, or not seen the card.
 
 ### Results
 

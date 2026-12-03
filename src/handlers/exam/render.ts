@@ -73,7 +73,13 @@ export const BUTTON = {
     `exam:v:${token}:${String(index)}`,
   end: `exam:end`,
   /** `exam:r:<testId>`, so results from an earlier test are not confused. */
-  results: (testId: string): string => `exam:r:${testId}`
+  results: (testId: string): string => `exam:r:${testId}`,
+  /** `exam:join:<testId>`, so an earlier test's intro cannot join anyone to this one. */
+  join: (testId: string): string => `exam:join:${testId}`,
+  /** `exam:start:<testId>`, for the same reason. */
+  start: (testId: string): string => `exam:start:${testId}`,
+  /** `exam:l:<questionToken>`: any token on the card names it, as a vote's does. */
+  lock: (token: string): string => `exam:l:${token}`
 } as const;
 
 /** A vote id, parsed, or null if it is not one. */
@@ -97,6 +103,24 @@ export const parseVote = (
 export const parseResults = (customId: string): string | null => {
   const match = /^exam:r:(?<id>[a-z0-9]+)$/u.exec(customId);
   return match?.groups?.id ?? null;
+};
+
+/** The test a Join button belongs to, or null if it is not one. */
+export const parseJoin = (customId: string): string | null => {
+  const match = /^exam:join:(?<id>[a-z0-9]+)$/u.exec(customId);
+  return match?.groups?.id ?? null;
+};
+
+/** The test a Start now button belongs to, or null if it is not one. */
+export const parseStart = (customId: string): string | null => {
+  const match = /^exam:start:(?<id>[a-z0-9]+)$/u.exec(customId);
+  return match?.groups?.id ?? null;
+};
+
+/** The card a Lock in button names, by one of its tokens, or null if it is not one. */
+export const parseLock = (customId: string): string | null => {
+  const match = /^exam:l:(?<token>[a-z0-9]+)$/u.exec(customId);
+  return match?.groups?.token ?? null;
 };
 
 /** What each test is called on its cards. */
@@ -640,20 +664,44 @@ export const followUpText = (
   return parts.length === 0 ? null : parts.join(`\n\n`);
 };
 
+/** What the intro shows. */
+export interface IntroView {
+  test: TestId;
+  /** Carried by the Join and Start now buttons. */
+  testId: string;
+  questions: number;
+  /** Epoch seconds when question one opens, or opened. */
+  startsAt: number;
+  /** Who has joined, in the order they pressed. */
+  players: readonly string[];
+  /** Question one has opened: the countdown becomes a time, and the buttons go. */
+  started?: boolean;
+}
+
+/** Who is playing. Mentions name people; the card is posted with pings off. */
+const playersLine = (players: readonly string[], started: boolean): string =>
+  players.length > 0
+    ? `**Players (${String(players.length)}):** ${players.map((id) => `<@${id}>`).join(` `)}`
+    : started
+      ? `-# Nobody joined, so every question runs its full time.`
+      : `-# Nobody has joined yet.`;
+
 /**
- * Before question one: what the test is and how it works.
+ * Before question one: what the test is, how it works, and who is playing.
  *
  * A live countdown until the test starts, then an absolute time. Discord keeps
  * ticking a relative timestamp forever, so the intro is edited once when
  * question one opens — otherwise it says "starts 12 minutes ago" mid-test.
+ * That edit also drops the buttons: the players are fixed from then on.
  */
-export const introMessage = (
-  test: TestId,
-  questions: number,
-  /** Epoch seconds when question one opens, or opened. */
-  startsAt: number,
+export const introMessage = ({
+  test,
+  testId,
+  questions,
+  startsAt,
+  players,
   started = false
-): MessageComponent => [
+}: IntroView): MessageComponent => [
   {
     type: ComponentType.Container,
     accentColor: INDIGO,
@@ -669,14 +717,52 @@ export const introMessage = (
       {
         type: ComponentType.TextDisplay,
         content: [
-          `Anyone can answer. Press a number to vote.`,
-          `Your vote is private, and you can change it until the question closes.`,
+          `${started ? `` : `Press **Join** to play. `}Lock in each answer when you are sure: once every player has, the question closes early.`,
+          `Anyone can answer without joining. Votes are private, and you can change yours until you lock it in or the question closes.`,
           `Everyone who is right scores; speed does not matter. Harder questions are worth more.`
         ].join(`\n`)
+      },
+      {
+        type: ComponentType.TextDisplay,
+        content: playersLine(players, started)
       }
     ]
-  }
+  },
+  ...(started
+    ? []
+    : [
+        {
+          type: ComponentType.ActionRow as const,
+          components: [
+            {
+              type: ComponentType.Button as const,
+              style: ButtonStyle.Success as const,
+              label: `Join`,
+              customId: BUTTON.join(testId)
+            },
+            {
+              type: ComponentType.Button as const,
+              style: ButtonStyle.Secondary as const,
+              label: `Start now`,
+              customId: BUTTON.start(testId)
+            }
+          ]
+        }
+      ])
 ];
+
+/** The Lock in button on a player's private reply. */
+export const lockRow = (token: string): ActionRow => ({
+  type: ComponentType.ActionRow as const,
+  components: [
+    {
+      type: ComponentType.Button as const,
+      style: ButtonStyle.Primary as const,
+      label: `Lock in`,
+      customId: BUTTON.lock(token)
+    }
+  ]
+});
 
 /**
  * The real pass line, as a guide.

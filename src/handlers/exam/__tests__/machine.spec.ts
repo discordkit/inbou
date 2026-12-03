@@ -7,9 +7,12 @@ import {
   cardAt,
   castVote,
   closeQuestion,
+  joinTest,
+  lockIn,
   persist,
   restore,
   resultsOf,
+  startNow,
   viewOf,
   type ExamActor
 } from "../machine.js";
@@ -55,7 +58,8 @@ const started = (questions: ExamQuestion[]): ExamActor => {
     test: `bunpou`,
     questions,
     introUntil: 1000,
-    introId: null
+    introId: null,
+    starter: `teacher`
   });
   actor.send({ type: `RESUME`, now: 1000 });
   return actor;
@@ -110,7 +114,8 @@ describe(`a vote`, () => {
       test: `bunpou`,
       questions: [question(1)],
       introUntil: 1000,
-      introId: null
+      introId: null,
+      starter: `teacher`
     });
     expect(vote(actor, `ann`, 0).outcome).toBe(`not-open`);
   });
@@ -355,5 +360,155 @@ describe(`reply tokens`, () => {
     closeQuestion(actor);
     actor.send({ type: `NEXT`, now: 2000 });
     expect(viewOf(actor).context.replies).toEqual({});
+  });
+});
+
+/** A test held on its intro until 60 s, started by the teacher. */
+const inIntro = (questions: ExamQuestion[]): ExamActor =>
+  begin({
+    testId: `t1`,
+    channelId: `chan`,
+    guildId: `guild`,
+    test: `bunpou`,
+    questions,
+    introUntil: 60_000,
+    introId: null,
+    starter: `teacher`
+  });
+
+/** These players join during the intro, then question one opens at 1 s. */
+const playing = (
+  players: string[],
+  questions: ExamQuestion[] = [question(1), question(2)]
+): ExamActor => {
+  const actor = inIntro(questions);
+  for (const userId of players) {
+    joinTest(actor, { userId, testId: `t1`, now: 0 });
+  }
+  actor.send({ type: `RESUME`, now: 1000 });
+  return actor;
+};
+
+const lock = (actor: ExamActor, userId: string, now: number, token = `tok1`) =>
+  lockIn(actor, { userId, token, now });
+
+describe(`joining and locking in`, () => {
+  it(`takes players only while the intro runs`, () => {
+    // WHY: the players decide when a card closes early. Someone who joined mid-test may not have seen the open card, so it would wait for them; and a Join from an earlier test's intro must not join this one.
+    const actor = inIntro([question(1)]);
+    const join = (userId: string, now: number, testId = `t1`) =>
+      joinTest(actor, { userId, testId, now });
+    expect(join(`ann`, 0)).toBe(`joined`);
+    expect(join(`ann`, 10)).toBe(`already`);
+    expect(join(`bob`, 0, `t0`)).toBe(`stale`);
+    expect(join(`bob`, 60_000)).toBe(`late`);
+    actor.send({ type: `RESUME`, now: 60_000 });
+    expect(join(`cid`, 61_000)).toBe(`late`);
+    expect(viewOf(actor).context.players).toEqual([`ann`]);
+  });
+
+  it(`starts early only for the person who ran the command`, () => {
+    // WHY: Start ends the join window. If any student could press it, one impatient press would shut classmates out of the test they were about to join.
+    const actor = inIntro([question(1)]);
+    const start = (userId: string, now: number) =>
+      startNow(actor, { userId, testId: `t1`, now });
+    expect(start(`ann`, 5000)).toBe(`not-starter`);
+    expect(viewOf(actor).context.deadline).toBe(60_000);
+    expect(start(`teacher`, 5000)).toBe(`started`);
+    // The session arms its alarm from this, and the alarm opens question one.
+    expect(viewOf(actor).context.deadline).toBe(5000);
+    expect(start(`teacher`, 6000)).toBe(`late`);
+  });
+
+  it(`closes the card once every player has locked in, and not before`, () => {
+    // WHY: this is what moves a class through the test faster. Closing while one player is still choosing would take their answer away; a drop-in, who may have left, must neither hold the card open nor close it.
+    const actor = playing([`ann`, `bob`]);
+    const timer = viewOf(actor).context.deadline;
+    vote(actor, `ann`, 1);
+    vote(actor, `bob`, 2);
+    vote(actor, `cid`, 0);
+    expect(lock(actor, `ann`, 2000)).toMatchObject({
+      outcome: `locked`,
+      everyone: false
+    });
+    expect(lock(actor, `cid`, 2500).outcome).toBe(`not-player`);
+    expect(viewOf(actor).context.deadline).toBe(timer);
+    expect(lock(actor, `bob`, 3000)).toMatchObject({
+      outcome: `locked`,
+      everyone: true,
+      choices: [{ number: 1, option: 2 }]
+    });
+    expect(viewOf(actor).context.deadline).toBe(3000);
+    // Still open until the alarm closes it, so a drop-in's late vote counts.
+    expect(vote(actor, `dee`, 0).outcome).toBe(`recorded`);
+  });
+
+  it(`lets a player lock in only with every question on the card answered`, () => {
+    // WHY: locking in says "I am done with this card". With a blank of a passage still empty, the card would close on a question the player never answered.
+    const card = [question(1), { ...question(2), card: 1 }];
+    const actor = playing([`ann`], card);
+    expect(vote(actor, `ann`, 1).lockable).toBeUndefined();
+    expect(lock(actor, `ann`, 2000).outcome).toBe(`incomplete`);
+    expect(vote(actor, `ann`, 3, `tok2`).lockable).toBe(true);
+    expect(lock(actor, `ann`, 3000)).toMatchObject({
+      outcome: `locked`,
+      choices: [
+        { number: 1, option: 1 },
+        { number: 2, option: 3 }
+      ]
+    });
+  });
+
+  it(`keeps a locked answer`, () => {
+    // WHY: locking in is the player saying their answer is final, and the card may close that instant. A press after it must not change what they are scored on, and must say so.
+    const actor = playing([`ann`, `bob`]);
+    vote(actor, `ann`, 1);
+    lock(actor, `ann`, 2000);
+    expect(vote(actor, `ann`, 2)).toMatchObject({
+      outcome: `locked`,
+      option: 1
+    });
+    expect(lock(actor, `ann`, 2500).outcome).toBe(`already`);
+    closeQuestion(actor);
+    expect(viewOf(actor).context.ballots[0]).toEqual({ ann: 1 });
+  });
+
+  it(`never closes a card early when nobody joined`, () => {
+    // WHY: a class that skips Join must get the test as it always was, every card to its timer. Nobody may lock in, or one player's lock-in would close the card on everyone else.
+    const actor = playing([]);
+    const timer = viewOf(actor).context.deadline;
+    expect(vote(actor, `ann`, 1).lockable).toBeUndefined();
+    expect(lock(actor, `ann`, 2000).outcome).toBe(`not-player`);
+    expect(viewOf(actor).context.deadline).toBe(timer);
+  });
+
+  it(`asks every player to lock in again on the next card`, () => {
+    // WHY: a lock-in is for one card. Carried over, the next card would close as soon as it opened, before anyone had read it.
+    const actor = playing([`ann`]);
+    vote(actor, `ann`, 1);
+    lock(actor, `ann`, 2000);
+    closeQuestion(actor);
+    actor.send({ type: `NEXT`, now: 10_000 });
+    expect(viewOf(actor).context.locked).toEqual([]);
+    expect(viewOf(actor).context.deadline).toBe(10_000 + 30_000);
+    expect(vote(actor, `ann`, 0, `tok2`).lockable).toBe(true);
+  });
+
+  it(`keeps going when an older release saved it, before the join step`, () => {
+    // WHY: a test can be running when a release deploys. Saved without players, a starter or lock-ins, it must still take votes and run every card to its timer, as it did when it began.
+    const older = structuredClone(persist(started([question(1)])));
+    const { context } = older.snapshot as unknown as {
+      context: Record<string, unknown>;
+    };
+    delete context.starter;
+    delete context.players;
+    delete context.locked;
+    expect(JSON.stringify(older)).not.toMatch(/starter|players|locked/u);
+
+    const restored = restore(older);
+    const timer = viewOf(restored).context.deadline;
+    expect(vote(restored, `ann`, 1).outcome).toBe(`recorded`);
+    expect(lock(restored, `ann`, 2000).outcome).toBe(`not-player`);
+    expect(viewOf(restored).context.deadline).toBe(timer);
   });
 });

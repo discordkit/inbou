@@ -45,7 +45,8 @@ const input = (channelId: string, introUntil: number) => ({
   test: `bunpou` as const,
   questions: [question(1), question(2)],
   introUntil,
-  introId: null
+  introId: null,
+  starter: `teacher`
 });
 
 describe(`the exam session`, () => {
@@ -70,6 +71,25 @@ describe(`the exam session`, () => {
 
     await stub.end();
     await expect(stub.pendingAlarm()).resolves.toBeNull();
+  });
+
+  it(`brings its alarm to now when the starter starts, and when the last player locks in`, async () => {
+    // WHY: the alarm is what opens question one and closes a card. Start and the last lock-in decide "now" in the rules, but only the alarm makes it happen: if it stayed on the old time, Start would do nothing and every card would still wait out its timer.
+    const stub = session(`early-${String(Math.random())}`);
+    await stub.begin(input(`chan`, Date.now() + 600_000));
+    await expect(stub.join(`ann`, `t1`)).resolves.toBe(`joined`);
+    await expect(stub.start(`teacher`, `t1`)).resolves.toBe(`started`);
+    await expect(stub.pendingAlarm()).resolves.toBeLessThanOrEqual(Date.now());
+
+    const opened = await stub.resume();
+    await expect(stub.pendingAlarm()).resolves.toBe(opened?.context.deadline);
+    await stub.vote(`ann`, `tok1`, 2);
+    await expect(stub.lock(`ann`, `tok1`)).resolves.toMatchObject({
+      outcome: `locked`,
+      everyone: true
+    });
+    await expect(stub.pendingAlarm()).resolves.toBeLessThanOrEqual(Date.now());
+    await stub.end();
   });
 
   it(`keeps votes across calls, and drops a stale one`, async () => {
