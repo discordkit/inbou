@@ -2394,7 +2394,7 @@
 
 - id: n5-g1-0159
   type: kanji
-  status: draft
+  status: reviewed
   word: 鳥肉
   sentence: "ひるごはんに __鳥肉__を たべました。"
   en: "I had chicken for lunch."
@@ -2411,7 +2411,7 @@
 
 - id: n5-g1-0160
   type: kanji
-  status: draft
+  status: reviewed
   word: 一月
   sentence: "なつやすみは __一月__ ぐらい あります。"
   en: "The summer holidays are about a month long."

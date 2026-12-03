@@ -18211,6 +18211,56 @@
       "sentence": "この __小さな__ はこに なにが はいって いますか。"
     },
     {
+      "id": "n5-g1-0159",
+      "status": "reviewed",
+      "en": "I had chicken for lunch.",
+      "answer": "とりにく",
+      "wrong": [
+        {
+          "option": "とおりにく",
+          "why": "とり has a short お: とり, not とおり."
+        },
+        {
+          "option": "どりにく",
+          "why": "とりにく has no dakuten: とり."
+        },
+        {
+          "option": "とりじく",
+          "why": "肉 is にく here."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 鳥肉, chicken: とり, then にく.",
+      "type": "kanji",
+      "word": "鳥肉",
+      "sentence": "ひるごはんに __鳥肉__を たべました。"
+    },
+    {
+      "id": "n5-g1-0160",
+      "status": "reviewed",
+      "en": "The summer holidays are about a month long.",
+      "answer": "ひとつき",
+      "wrong": [
+        {
+          "option": "いっつき",
+          "why": "一 is ひと here, as in ひとつ: ひとつき."
+        },
+        {
+          "option": "ひとがつ",
+          "why": "がつ is 月 in the names of months, such as いちがつ, January. For one month, 月 is つき."
+        },
+        {
+          "option": "ひとづき",
+          "why": "つき has no dakuten here: ひとつき."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks the reading of 一月 when it means one month: ひとつき. As the name of a month, January, it is いちがつ.",
+      "type": "kanji",
+      "word": "一月",
+      "sentence": "なつやすみは __一月__ ぐらい あります。"
+    },
+    {
       "id": "n5-g4-0001",
       "status": "reviewed",
       "en": "This room is small.",
@@ -23390,6 +23440,55 @@
       "type": "spelling",
       "word": "ストーブ",
       "sentence": "さむいですから、__すとーぶ__を つけましょう。"
+    },
+    {
+      "id": "n5-g2-0141",
+      "status": "reviewed",
+      "en": "This dress shirt is a little small.",
+      "answer": "ワイシャツ",
+      "wrong": [
+        {
+          "option": "ウイシャツ",
+          "why": "わ is ワ. ウ, with a short stroke on top, is う."
+        },
+        {
+          "option": "ワイシャシ",
+          "why": "つ is ツ, its strokes coming down from the top. シ is し."
+        },
+        {
+          "option": "ワイツャツ",
+          "why": "し is シ, its strokes rising from the left. ツ is つ."
+        }
+      ],
+      "difficulty": 2,
+      "note": "This asks how わいしゃつ, a dress shirt, is written: ワイシャツ, with シャツ at the end.",
+      "type": "spelling",
+      "word": "ワイシャツ",
+      "sentence": "この __わいしゃつ__は すこし ちいさいです。"
+    },
+    {
+      "id": "n5-g2-0142",
+      "status": "reviewed",
+      "en": "This parcel weighs five kilograms.",
+      "answer": "キログラム",
+      "wrong": ["キロクラム", "ギログラム", "キログラン"],
+      "difficulty": 1,
+      "note": "This asks how きろぐらむ, a kilogram, is written: キログラム.",
+      "type": "spelling",
+      "word": "キログラム",
+      "sentence": "この にもつは 5 __きろぐらむ__ です。"
+    },
+    {
+      "id": "n5-g2-0143",
+      "status": "reviewed",
+      "en": "It's about thirty kilometres to the sea.",
+      "answer": "キロメートル",
+      "wrong": ["キロメードル", "キロメートレ", "ギロメートル"],
+      "difficulty": 1,
+      "note": "This asks how きろめーとる, a kilometre, is written: キロメートル.",
+      "type": "spelling",
+      "word": "キロメートル",
+      "sentence": "うみまで 30 __きろめーとる__ ぐらいです。"
     }
   ],
   "conflicts": {
@@ -23641,8 +23740,8 @@
     "n5-g1-0145": ["n5-g3-0166", "n5-g1-0001"],
     "n5-g3-0169": ["n5-g1-0010", "n5-g1-0027"],
     "n5-g1-0010": ["n5-g3-0169", "n5-g1-0027"],
-    "n5-g1-0027": ["n5-g3-0169", "n5-g1-0010"],
-    "n5-g1-0012": ["n5-g3-0173", "n5-g1-0019"],
+    "n5-g1-0027": ["n5-g3-0169", "n5-g1-0010", "n5-g1-0159"],
+    "n5-g1-0012": ["n5-g3-0173", "n5-g1-0019", "n5-g1-0159"],
     "n5-g1-0035": ["n5-g3-0179", "n5-g2-0130"],
     "n5-g3-0196": ["n5-g3-0190", "n5-g3-0192"],
     "n5-g1-0080": ["n5-g3-0190"],
@@ -23690,6 +23789,7 @@
     "n5-g1-0022": ["n5-g1-0009"],
     "n5-g1-0028": ["n5-g1-0009", "n5-g2-0019", "n5-g2-0133"],
     "n5-g1-0019": ["n5-g1-0012"],
+    "n5-g1-0159": ["n5-g1-0012", "n5-g1-0027"],
     "n5-g1-0014": ["n5-g1-0058", "n5-g1-0138", "n5-g2-0012"],
     "n5-g2-0012": [
       "n5-g1-0014",
@@ -23799,10 +23899,17 @@
     "n5-g2-0065": ["n5-g2-0086"],
     "n5-g2-0086": ["n5-g2-0065"],
     "n5-g2-0067": ["n5-g2-0125"],
+    "n5-g2-0070": ["n5-g2-0141"],
+    "n5-g2-0141": ["n5-g2-0070"],
     "n5-g2-0080": ["n5-g2-0128"],
     "n5-g2-0081": ["n5-g2-0123"],
     "n5-g2-0085": ["n5-g2-0136"],
-    "n5-g2-0136": ["n5-g2-0085"]
+    "n5-g2-0136": ["n5-g2-0085"],
+    "n5-g2-0108": ["n5-g2-0143"],
+    "n5-g2-0143": ["n5-g2-0108", "n5-g2-0135"],
+    "n5-g2-0112": ["n5-g2-0142"],
+    "n5-g2-0142": ["n5-g2-0112", "n5-g2-0135"],
+    "n5-g2-0135": ["n5-g2-0142", "n5-g2-0143"]
   },
   "review": {
     "particle-wa-topic": {
