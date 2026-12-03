@@ -2,7 +2,7 @@
 
 Practice tests in the shape of the real JLPT, played in a Discord channel. The bot asks one question at a time with numbered buttons, everyone answers privately, and everyone who is right scores. Students repeat the tests until they can hold a steady score before the real exam.
 
-Status: **draft 4**, 2026-11-22. Decisions here are settled unless marked open; section 10 lists what is not. Phases 1 to 3 of section 9 are built, and so are the reading half of phase 5 and phase 6: `/bunpou` ships with 230 reviewed items, `/dokkai` with 94 reading items (258 questions), and `/goi` with 490 vocabulary items. Results history and full-section tests (`/moshi`) come next.
+Status: **draft 4**, 2026-11-22. Decisions here are settled unless marked open; section 10 lists what is not. Phases 1 to 3 of section 9 are built, and so are the reading half of phase 5 and phase 6: `/bunpou` ships with 230 reviewed items, `/dokkai` with 94 reading items (258 questions), and `/goi` with 608 vocabulary items. Results history and full-section tests (`/moshi`) come next.
 
 ## Why a poll and not a race
 
@@ -339,7 +339,7 @@ Phases 1 to 3 are done, and so are `/dokkai` from phase 5 and `/goi` (phase 6).
 3. **Content.** Complete the grammar point list, then draft batches of about 20 items per category for review. `exam:build` reports how many items each deck holds at each difficulty. A deck is playable when each difficulty level holds at least twice what one test draws. Targets: 150 or more for 問題1 (weighted to particles), 60 ★ sentences, 15 passages.
 4. **Results, history and calibration.** A player's results are stored only if they have not opted out of tracking, and `/privacy forget` erases them. Item statistics hold no user ids. `/moshi history`, `exam:stats`, and an update to `docs/PRIVACY.md`.
 5. **`/dokkai` and `/moshi section:2`.** `/dokkai` is built: the reading item types, 問題6 pictures drawn in code and hosted on `inbou-assets`, and private explanations. `/moshi section:2`, grammar then reading in one sitting, is next.
-6. **`/goi`, Section 1.** Questions keyed by type rather than 問題 number, the four vocabulary item types, the word list from JMdict, the give-away rule, and 490 reviewed items. An earlier draft said JMdict could generate the 漢字読み and 表記 items. It cannot: the word corpus keeps only words that conjugate, and JMdict's example sentences are often unnatural. So JMdict checks items, and people write them (section 4).
+6. **`/goi`, Section 1.** Questions keyed by type rather than 問題 number, the four vocabulary item types, the word list from JMdict, the give-away rule, and 608 reviewed items. An earlier draft said JMdict could generate the 漢字読み and 表記 items. It cannot: the word corpus keeps only words that conjugate, and JMdict's example sentences are often unnatural. So JMdict checks items, and people write them (section 4).
 
 Later: N4; then `/choukai`, which needs audio.
 
@@ -349,7 +349,13 @@ Later: N4; then `/choukai`, which needs audio.
 - **Timer constants.** The pair is set to the real paper's 40 minutes; how that time is spread across 問題 is a first guess, to tune in play. So is /goi's 35-second base for every vocabulary type.
 - **The difficulty mix.** 3 / 4 / 2 for 問題1, 2 / 2 / 1 for reading and the four vocabulary mixes are first guesses. Students' real results (phase 4) should decide them: a test that feels beyond students is a reason to shift the mix, not to rewrite items.
 - **More than 40 wrong voters on one reading card.** Past the cap, follow-ups would need a second invocation; for now those students read their whys in My results.
-- **Vocabulary coverage.** The decks test 465 of the 667 N5 words: 295 of the 355 the paper could write in kanji, 50 of the 80 katakana words and 120 of the 232 words written only in kana. New batches should aim at the words not yet asked.
+- **Vocabulary coverage.** The decks test 603 of the 667 N5 words: 337 of the 355 the paper could write in kanji, 73 of the 80 katakana words and 193 of the 232 words written only in kana. The rest are left out on purpose, and N5 batches stop here:
+  - grammar words (こそあど words, conjunctions, set replies), which `/bunpou` tests;
+  - dated words: はいざら, まんねんひつ, 字引, テープレコーダー, ラジカセ, フィルム, マッチ, せびろ and タバコ;
+  - JMdict spellings the paper never prints: 何れ, 何方, 何所, 何の, 画, 円い and 下さい;
+  - 私 read わたくし, because わたし is just as right;
+  - the plain number readings いち to じゅう, and はん. 26 number words already ask every irregular reading, such as ついたち, なのか and やおや;
+  - words a reviewed sentence already shows in their only natural frame (は for a tooth, さとう, さく, すう), and words no sentence can single out (つくえ, ぶんしょう, みなさん, れい, ぶたにく, ふろ, きいろ, まるい).
 - **Writing the 問題6 templates as JSX.** takumi takes React elements, which would give typed styles in place of CSS strings. Worth doing when the templates next change much; proved by comparing every drawn picture before and after.
 
 ## 11. Sources and licensing
