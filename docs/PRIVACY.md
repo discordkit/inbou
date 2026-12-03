@@ -65,6 +65,8 @@ wrong, once the question closes. A question with no explanations keeps no
 tokens. Discord makes such a token useless after 15 minutes, and the session
 drops every token when the next question opens.
 
+In any mock test (`/bunpou`, `/dokkai`, `/goi`), the session also holds who pressed **Join** and who ran the command, and, for the question on screen only, which players have locked in their answers. That is what lets a question close early once every player has locked in.
+
 **It is replaced when the next session starts in that channel.** A finished
 session's state stays there until then, so the most recent game in a channel is
 readable by the bot until somebody plays another. Nothing outside that channel

@@ -717,8 +717,8 @@ export const introMessage = ({
       {
         type: ComponentType.TextDisplay,
         content: [
-          `${started ? `` : `Press **Join** to play. `}When you are sure of an answer, lock it in: once every player has, the question closes early.`,
-          `You can also answer without joining. Your vote is private, and you can change it until you lock it in or the question closes.`,
+          `${started ? `` : `Press **Join** to play. `}Lock in each answer when you are sure: once every player has, the question closes early.`,
+          `Anyone can answer without joining. Votes are private, and you can change yours until you lock it in or the question closes.`,
           `Everyone who is right scores; speed does not matter. Harder questions are worth more.`
         ].join(`\n`)
       },
